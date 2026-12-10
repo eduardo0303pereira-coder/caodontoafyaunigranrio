@@ -10,33 +10,180 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AgendamentosRouteImport } from './routes/agendamentos'
+import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as EditaisRouteImport } from './routes/editais'
+import { Route as OdontoDayRouteImport } from './routes/odonto-day'
+import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as EventosIndexRouteImport } from './routes/eventos.index'
+import { Route as EventosIdRouteImport } from './routes/eventos.$id'
+import { Route as LigasIndexRouteImport } from './routes/ligas.index'
+import { Route as LigasIdRouteImport } from './routes/ligas.$id'
+import { Route as MateriaisIndexRouteImport } from './routes/materiais.index'
+import { Route as MateriaisIdRouteImport } from './routes/materiais.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AgendamentosRoute = AgendamentosRouteImport.update({
+  id: '/agendamentos',
+  path: '/agendamentos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditaisRoute = EditaisRouteImport.update({
+  id: '/editais',
+  path: '/editais',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OdontoDayRoute = OdontoDayRouteImport.update({
+  id: '/odonto-day',
+  path: '/odonto-day',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreRoute = SobreRouteImport.update({
+  id: '/sobre',
+  path: '/sobre',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventosIndexRoute = EventosIndexRouteImport.update({
+  id: '/eventos/',
+  path: '/eventos/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventosIdRoute = EventosIdRouteImport.update({
+  id: '/eventos/$id',
+  path: '/eventos/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LigasIndexRoute = LigasIndexRouteImport.update({
+  id: '/ligas/',
+  path: '/ligas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LigasIdRoute = LigasIdRouteImport.update({
+  id: '/ligas/$id',
+  path: '/ligas/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MateriaisIndexRoute = MateriaisIndexRouteImport.update({
+  id: '/materiais/',
+  path: '/materiais/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MateriaisIdRoute = MateriaisIdRouteImport.update({
+  id: '/materiais/$id',
+  path: '/materiais/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agendamentos': typeof AgendamentosRoute
+  '/contato': typeof ContatoRoute
+  '/editais': typeof EditaisRoute
+  '/odonto-day': typeof OdontoDayRoute
+  '/sobre': typeof SobreRoute
+  '/eventos/$id': typeof EventosIdRoute
+  '/ligas/$id': typeof LigasIdRoute
+  '/materiais/$id': typeof MateriaisIdRoute
+  '/eventos/': typeof EventosIndexRoute
+  '/ligas/': typeof LigasIndexRoute
+  '/materiais/': typeof MateriaisIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agendamentos': typeof AgendamentosRoute
+  '/contato': typeof ContatoRoute
+  '/editais': typeof EditaisRoute
+  '/odonto-day': typeof OdontoDayRoute
+  '/sobre': typeof SobreRoute
+  '/eventos/$id': typeof EventosIdRoute
+  '/ligas/$id': typeof LigasIdRoute
+  '/materiais/$id': typeof MateriaisIdRoute
+  '/eventos': typeof EventosIndexRoute
+  '/ligas': typeof LigasIndexRoute
+  '/materiais': typeof MateriaisIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agendamentos': typeof AgendamentosRoute
+  '/contato': typeof ContatoRoute
+  '/editais': typeof EditaisRoute
+  '/odonto-day': typeof OdontoDayRoute
+  '/sobre': typeof SobreRoute
+  '/eventos/$id': typeof EventosIdRoute
+  '/ligas/$id': typeof LigasIdRoute
+  '/materiais/$id': typeof MateriaisIdRoute
+  '/eventos/': typeof EventosIndexRoute
+  '/ligas/': typeof LigasIndexRoute
+  '/materiais/': typeof MateriaisIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/agendamentos'
+    | '/contato'
+    | '/editais'
+    | '/odonto-day'
+    | '/sobre'
+    | '/eventos/$id'
+    | '/ligas/$id'
+    | '/materiais/$id'
+    | '/eventos/'
+    | '/ligas/'
+    | '/materiais/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/agendamentos'
+    | '/contato'
+    | '/editais'
+    | '/odonto-day'
+    | '/sobre'
+    | '/eventos/$id'
+    | '/ligas/$id'
+    | '/materiais/$id'
+    | '/eventos'
+    | '/ligas'
+    | '/materiais'
+  id:
+    | '__root__'
+    | '/'
+    | '/agendamentos'
+    | '/contato'
+    | '/editais'
+    | '/odonto-day'
+    | '/sobre'
+    | '/eventos/$id'
+    | '/ligas/$id'
+    | '/materiais/$id'
+    | '/eventos/'
+    | '/ligas/'
+    | '/materiais/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgendamentosRoute: typeof AgendamentosRoute
+  ContatoRoute: typeof ContatoRoute
+  EditaisRoute: typeof EditaisRoute
+  OdontoDayRoute: typeof OdontoDayRoute
+  SobreRoute: typeof SobreRoute
+  EventosIdRoute: typeof EventosIdRoute
+  LigasIdRoute: typeof LigasIdRoute
+  MateriaisIdRoute: typeof MateriaisIdRoute
+  EventosIndexRoute: typeof EventosIndexRoute
+  LigasIndexRoute: typeof LigasIndexRoute
+  MateriaisIndexRoute: typeof MateriaisIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +195,99 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/agendamentos': {
+      id: '/agendamentos'
+      path: '/agendamentos'
+      fullPath: '/agendamentos'
+      preLoaderRoute: typeof AgendamentosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/editais': {
+      id: '/editais'
+      path: '/editais'
+      fullPath: '/editais'
+      preLoaderRoute: typeof EditaisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/odonto-day': {
+      id: '/odonto-day'
+      path: '/odonto-day'
+      fullPath: '/odonto-day'
+      preLoaderRoute: typeof OdontoDayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre': {
+      id: '/sobre'
+      path: '/sobre'
+      fullPath: '/sobre'
+      preLoaderRoute: typeof SobreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/eventos/': {
+      id: '/eventos/'
+      path: '/eventos'
+      fullPath: '/eventos/'
+      preLoaderRoute: typeof EventosIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/eventos/$id': {
+      id: '/eventos/$id'
+      path: '/eventos/$id'
+      fullPath: '/eventos/$id'
+      preLoaderRoute: typeof EventosIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ligas/': {
+      id: '/ligas/'
+      path: '/ligas'
+      fullPath: '/ligas/'
+      preLoaderRoute: typeof LigasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ligas/$id': {
+      id: '/ligas/$id'
+      path: '/ligas/$id'
+      fullPath: '/ligas/$id'
+      preLoaderRoute: typeof LigasIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/materiais/': {
+      id: '/materiais/'
+      path: '/materiais'
+      fullPath: '/materiais/'
+      preLoaderRoute: typeof MateriaisIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/materiais/$id': {
+      id: '/materiais/$id'
+      path: '/materiais/$id'
+      fullPath: '/materiais/$id'
+      preLoaderRoute: typeof MateriaisIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgendamentosRoute: AgendamentosRoute,
+  ContatoRoute: ContatoRoute,
+  EditaisRoute: EditaisRoute,
+  OdontoDayRoute: OdontoDayRoute,
+  SobreRoute: SobreRoute,
+  EventosIdRoute: EventosIdRoute,
+  LigasIdRoute: LigasIdRoute,
+  MateriaisIdRoute: MateriaisIdRoute,
+  EventosIndexRoute: EventosIndexRoute,
+  LigasIndexRoute: LigasIndexRoute,
+  MateriaisIndexRoute: MateriaisIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

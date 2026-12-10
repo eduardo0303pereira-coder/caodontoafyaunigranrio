@@ -1,0 +1,114 @@
+import { useQueryClient } from "@tanstack/react-query";
+import { CalendarDays, MapPin, Users, Clock, Award } from "lucide-react";
+import { Container, StatusPill } from "./PublicPage";
+import { SignupForm } from "./SignupForm";
+import { supabase, fmtDateTime, fmtTime, asList, registrationState, type Row } from "@/lib/portal";
+
+export function EventDetail({ e, queryKey }: { e: Row<"events">; queryKey: unknown[] }) {
+  const qc = useQueryClient();
+  const st = registrationState(e);
+  const schedule = asList(e.schedule);
+  const speakers = asList(e.speakers);
+  const sponsors = asList(e.sponsors);
+  const gallery = asList(e.gallery);
+  const remaining = e.capacity !== null ? Math.max(e.capacity - e.registered_count, 0) : null;
+
+  return (
+    <>
+      <section className="bg-navy text-navy-foreground">
+        {e.cover_url && <img src={e.cover_url} alt="" className="max-h-[420px] w-full object-cover" fetchPriority="high" />}
+        <Container className="py-10">
+          {e.edition && <p className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-foreground/60">{e.edition}</p>}
+          <h1 className="mt-2 text-4xl font-semibold md:text-5xl">{e.title}</h1>
+          {e.speaker && <p className="mt-2 text-navy-foreground/80">{e.speaker}</p>}
+          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-navy-foreground/80">
+            {e.starts_at && <span className="flex items-center gap-2"><CalendarDays className="size-4" /> {fmtDateTime(e.starts_at)}{e.ends_at ? ` – ${fmtTime(e.ends_at)}` : ""}</span>}
+            {e.location && <span className="flex items-center gap-2"><MapPin className="size-4" /> {e.location}</span>}
+            {remaining !== null && <span className="flex items-center gap-2"><Users className="size-4" /> {remaining} vagas restantes</span>}
+            {e.registration_deadline && <span className="flex items-center gap-2"><Clock className="size-4" /> Inscrições até {fmtDateTime(e.registration_deadline)}</span>}
+          </div>
+        </Container>
+      </section>
+      <Container className="grid gap-10 py-10 lg:grid-cols-[1.5fr_1fr]">
+        <div className="space-y-10">
+          {e.description && (
+            <section><h2 className="text-3xl font-semibold text-navy">Apresentação</h2><p className="mt-3 whitespace-pre-line text-muted-foreground">{e.description}</p></section>
+          )}
+          {schedule.length > 0 && (
+            <section>
+              <h2 className="text-3xl font-semibold text-navy">Programação</h2>
+              <ol className="mt-4 divide-y divide-border rounded-lg border border-border bg-card">
+                {schedule.map((s, i) => (
+                  <li key={i} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-4 p-4">
+                    <span className="font-semibold text-primary">{s.time}</span>
+                    <div className="min-w-0"><p className="font-medium text-navy">{s.title}</p>{s.subtitle && <p className="text-sm text-muted-foreground">{s.subtitle}</p>}</div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+          {speakers.length > 0 && (
+            <section>
+              <h2 className="text-3xl font-semibold text-navy">Palestrantes</h2>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                {speakers.map((s, i) => (
+                  <div key={i} className="flex items-center gap-4 rounded-lg border border-border bg-card p-4">
+                    {s.image ? <img src={s.image} alt="" loading="lazy" className="size-14 shrink-0 rounded-full object-cover" /> : <span className="size-14 shrink-0 rounded-full bg-accent" />}
+                    <div className="min-w-0"><p className="font-semibold text-navy">{s.title}</p>{s.subtitle && <p className="text-sm text-muted-foreground">{s.subtitle}</p>}</div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+          {sponsors.length > 0 && (
+            <section>
+              <h2 className="text-3xl font-semibold text-navy">Patrocinadores e apoiadores</h2>
+              <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                {sponsors.map((s, i) => (
+                  <div key={i} className="grid aspect-[3/2] place-items-center rounded-lg border border-border bg-card p-3 text-center text-sm font-medium text-navy">
+                    {s.image ? <img src={s.image} alt={s.title ?? ""} loading="lazy" className="max-h-full object-contain" /> : s.title}
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+          {gallery.length > 0 && (
+            <section>
+              <h2 className="text-3xl font-semibold text-navy">Galeria</h2>
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {gallery.map((g, i) => g.image && <img key={i} src={g.image} alt={g.title ?? ""} loading="lazy" className="aspect-square w-full rounded-md object-cover" />)}
+              </div>
+            </section>
+          )}
+          {e.certificate_info && (
+            <section className="rounded-lg border border-border bg-card p-5">
+              <h2 className="flex items-center gap-2 font-sans text-base font-semibold text-navy"><Award className="size-5 text-primary" /> Certificados</h2>
+              <p className="mt-2 whitespace-pre-line text-sm text-muted-foreground">{e.certificate_info}</p>
+            </section>
+          )}
+        </div>
+        <aside className="h-fit rounded-lg border border-border bg-card p-5 lg:sticky lg:top-32">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-2xl font-semibold text-navy">Inscrição</h2>
+            <StatusPill tone={st.open ? "ok" : "off"}>{st.label}</StatusPill>
+          </div>
+          <div className="mt-4">
+            {st.open ? (
+              <SignupForm
+                submitLabel="Confirmar inscrição"
+                onSubmit={async (v) => {
+                  const { error } = await supabase.from("event_registrations").insert({ event_id: e.id, name: v.name, email: v.email, registration: v.registration, phone: v.phone || null });
+                  if (error) throw error;
+                  void qc.invalidateQueries({ queryKey });
+                }}
+                success={() => <p className="font-semibold">Inscrição confirmada! Até lá.</p>}
+              />
+            ) : (
+              <p className="text-sm text-muted-foreground">As inscrições para este evento não estão disponíveis.</p>
+            )}
+          </div>
+        </aside>
+      </Container>
+    </>
+  );
+}
