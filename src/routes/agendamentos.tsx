@@ -119,7 +119,7 @@ function Booker() {
                   success={(code) => (
                     <>
                       <p className="font-semibold">Solicitação enviada! Aguarde a confirmação da diretoria.</p>
-                      <p className="mt-1">Seu código: <strong className="font-mono text-base">{code}</strong>. Guarde-o para acompanhar ou cancelar em “Meus agendamentos”.</p>
+                      <p className="mt-1">Seu código: <strong className="font-mono text-base">{String(code ?? "")}</strong>. Guarde-o para acompanhar ou cancelar em “Meus agendamentos”.</p>
                     </>
                   )}
                 />

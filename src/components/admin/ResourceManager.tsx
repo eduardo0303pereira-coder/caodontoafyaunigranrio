@@ -63,12 +63,13 @@ export function ResourceManager({
   const [editing, setEditing] = useState<Rec | null>(null);
 
   async function remove(r: Rec) {
-    if (!confirm("Excluir este registro? Esta ação não pode ser desfeita.")) return;
+    if (!confirm("Excluir este registro? Esta ação não pode ser desfeita.")) return undefined;
     const { error } = await db.from(table).delete().eq("id", r["id"]);
     if (error) return toast.error(errorMessage(error));
     await logAction("excluiu", table, String(r["title"] ?? r["name"] ?? r["service"] ?? r["id"]));
     toast.success("Excluído");
     void qc.invalidateQueries({ queryKey: ["admin"] });
+    return undefined;
   }
 
   return (
@@ -138,6 +139,7 @@ function RecordForm({ table, fields, initial, onDone }: { table: string; fields:
     await logAction(id ? "editou" : "criou", table, String(payload["title"] ?? payload["name"] ?? payload["service"] ?? ""));
     toast.success("Salvo");
     onDone();
+    return undefined;
   }
 
   return (
