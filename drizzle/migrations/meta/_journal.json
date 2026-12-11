@@ -8,6 +8,13 @@
       "when": 1796913508326,
       "tag": "0000_portal_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796959053551,
+      "tag": "0001_restrict_media_listing",
+      "breakpoints": true
     }
   ]
 }
