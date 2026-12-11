@@ -58,11 +58,11 @@ function Page(){
  }
 
  return <PublicPage>
-  <section className="w-full bg-white p-0"><div className="grid w-full overflow-hidden bg-[#1D2643] text-white md:grid-cols-[.88fr_1.12fr]"><div className="flex flex-col justify-center px-6 py-7 sm:px-10 sm:py-9 lg:px-14 lg:py-12">
+  <section className="w-full bg-white p-0"><div className="grid w-full overflow-hidden bg-[#1D2643] text-white md:grid-cols-1"><div className="flex flex-col justify-center px-6 py-7 sm:px-10 sm:py-9 lg:px-14 lg:py-12">
    <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#B9C7E0]">Apoio ao estudante</p>
    <h1 className="mt-2 text-3xl font-extrabold tracking-[-.04em] sm:text-4xl">Banco de Materiais</h1>
    <p className="mt-2 max-w-xl text-sm text-white/75">Peça os materiais que precisa para sua formação. É rápido e a diretoria analisa seu pedido.</p>
-  </div><div className="relative flex min-h-[150px] items-center justify-center overflow-hidden bg-[#31487A] px-6 py-8 text-center sm:min-h-[190px]"><div className="absolute -right-12 -top-16 size-56 rounded-full border border-white/10"></div><div className="absolute -bottom-20 -left-10 size-48 rounded-full border border-white/10"></div><div className="relative"><p className="text-[10px] font-bold uppercase tracking-[.28em] text-white/55">CENTRO ACADÊMICO</p><p className="mt-2 text-5xl font-extrabold tracking-[-.08em] text-white sm:text-6xl">ELO</p><p className="mt-1 text-[10px] font-semibold uppercase tracking-[.2em] text-white/65">Odontologia · AFYA UNIGRANRIO</p></div></div></div></section>
+  </div></div></section>
   <Container className="max-w-3xl bg-[#F7F5F0] py-6 sm:py-8">
    <div className="rounded-md border border-[#1D2643]/10 bg-white p-4 sm:p-6">
     {done?<div className="py-7 text-center"><CheckCircle2 className="mx-auto size-10 text-success"/><h2 className="mt-3 text-xl font-bold text-[#1D2643]">Pedido enviado!</h2><p className="mt-2 text-sm text-muted-foreground">A diretoria vai analisar sua solicitação.</p><p className="mt-3 text-xs text-muted-foreground">Protocolo</p><p className="font-mono text-lg font-bold">{done}</p></div>:<>
