@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { errorMessage } from "@/lib/portal";
 
-export type Extra = { name: string; label: string; type?: "text" | "textarea" | "number" | "select"; required?: boolean; min?: number; max?: number; options?: { value: string; label: string }[] };
+export type Extra = { name: string; label: string; type?: "text" | "textarea" | "number" | "select" | "date"; required?: boolean; min?: number; max?: number; options?: { value: string; label: string }[] };
 export type SignupValues = { name: string; email: string; registration: string; phone: string } & Record<string, string>;
 
 /** Shared identification form used by every public submission. */
