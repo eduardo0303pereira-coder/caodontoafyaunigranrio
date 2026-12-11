@@ -59,7 +59,7 @@ export function SiteFooter() {
 
           <div>
             <span className="mb-4 block h-[3px] w-12 bg-[#6D8FEA]" />
-            <h3 className="mb-6 text-sm font-bold uppercase tracking-[.18em] text-white">Fale com o ELO</h3>
+            <h3 className="mb-6 text-sm font-bold uppercase tracking-[.18em] text-white">Fale com a gente</h3>
             <div className="space-y-5">
               <a href="mailto:caodontodc@gmail.com" className="flex items-start gap-3 text-sm text-white/70 transition-colors hover:text-white">
                 <Mail className="mt-0.5 size-5 shrink-0 text-[#6D8FEA]" />
