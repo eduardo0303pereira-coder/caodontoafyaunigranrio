@@ -51,81 +51,100 @@ function Index() {
 
   return (
     <PublicPage>
-      <section className="relative overflow-hidden bg-navy text-navy-foreground">
-        <Container className="grid items-center gap-10 py-16 md:grid-cols-[1.4fr_1fr] md:py-24">
-          <div className="fade-up">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-navy-foreground/60">AFYA UNIGRANRIO · Duque de Caxias</p>
-            <h1 className="mt-4 text-5xl font-semibold leading-[1.05] md:text-6xl">Centro Acadêmico de Odontologia</h1>
-            <p className="mt-5 max-w-lg text-lg text-navy-foreground/80">O seu centro acadêmico, mais perto de você.</p>
-            <a href="#servicos" className="mt-8 inline-flex h-12 items-center gap-2 rounded-md bg-navy-foreground px-6 text-sm font-semibold text-navy transition-opacity hover:opacity-90">
-              Explorar serviços <ArrowRight className="size-4" />
-            </a>
+      <section aria-label="Diretoria acadêmica ELO" className="overflow-hidden bg-[#35191F]">
+        <img
+          src="/images/elo-diretoria.jpeg"
+          alt="Diretoria Acadêmica ELO de Odontologia reunida, com a mensagem Conectar, Representar, Transformar."
+          fetchPriority="high"
+          className="mx-auto block h-auto max-h-[820px] w-full object-contain object-center"
+        />
+      </section>
+
+      <section id="servicos" className="scroll-mt-24 py-16 md:py-24">
+        <Container>
+          <div className="mb-10 grid gap-5 border-b border-border pb-7 md:grid-cols-[1fr_auto] md:items-end">
+            <SectionTitle eyebrow="Portal do estudante" title="A vida acadêmica, em um só lugar." />
+            <p className="max-w-sm text-sm leading-6 text-muted-foreground">Acesse os serviços do Centro Acadêmico e encontre, com clareza, o que precisa para participar e aproveitar a universidade.</p>
           </div>
-          <div className="mx-auto hidden w-full max-w-xs md:block">
-            <div className="rounded-full bg-navy-foreground p-3">
-              <Brasao className="w-full" />
+          <div className="grid gap-x-12 lg:grid-cols-[1.15fr_.85fr]">
+            <div className="border-t-2 border-navy">
+              {SERVICES.slice(0, 3).map((s, i) => (
+                <Link key={s.to} to={s.to} className="group grid grid-cols-[42px_1fr_24px] items-start gap-4 border-b border-border py-7 transition-colors hover:bg-[#F2EADF] sm:grid-cols-[54px_1fr_28px] sm:gap-5 sm:px-3">
+                  <span className="pt-1 font-serif text-xl text-slate-blue/70">0{i + 1}</span>
+                  <span>
+                    <span className="flex items-center gap-3">
+                      <s.icon className="size-4 text-primary" />
+                      <span className="font-serif text-2xl font-semibold text-navy sm:text-3xl">{s.title}</span>
+                    </span>
+                    <span className="mt-2 block max-w-md text-sm leading-6 text-muted-foreground">{s.text}</span>
+                  </span>
+                  <ArrowRight className="mt-2 size-5 text-primary transition-transform group-hover:translate-x-1" />
+                </Link>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-col border-t border-border lg:mt-0">
+              <p className="pb-5 pt-1 text-[11px] font-semibold uppercase tracking-[.22em] text-slate-blue">Mais do Centro Acadêmico</p>
+              {SERVICES.slice(3).map((s, i) => (
+                <Link key={s.to} to={s.to} className="group flex items-center justify-between gap-4 border-b border-border py-5 transition-colors hover:pl-2">
+                  <span className="flex items-center gap-4">
+                    <s.icon className="size-4 shrink-0 text-slate-blue" />
+                    <span>
+                      <span className="block font-semibold text-navy">{s.title}</span>
+                      <span className="mt-1 block text-xs leading-5 text-muted-foreground">{s.text}</span>
+                    </span>
+                  </span>
+                  <ArrowRight className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
+                </Link>
+              ))}
+              <div className="mt-auto bg-[#E9EDF4] px-6 py-5">
+                <p className="text-[10px] font-semibold uppercase tracking-[.2em] text-slate-blue">Participação estudantil</p>
+                <p className="mt-2 font-serif text-xl leading-snug text-navy">A universidade também se constrói com a sua voz.</p>
+              </div>
             </div>
           </div>
         </Container>
       </section>
 
-      <section id="servicos" className="scroll-mt-24 py-16">
-        <Container>
-          <SectionTitle eyebrow="Acesso rápido" title="Serviços do Centro Acadêmico" />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((s) => (
-              <Link key={s.to} to={s.to} className="group rounded-lg border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
-                <span className="grid size-11 place-items-center rounded-md bg-accent text-primary">
-                  <s.icon className="size-5" />
-                </span>
-                <h3 className="mt-4 text-2xl font-semibold text-navy">{s.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{s.text}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
-                  Acessar <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </Container>
-      </section>
-
       {(openEvents.length > 0 || (leagues.data ?? []).length > 0) && (
-        <section className="border-y border-border bg-card py-12">
+        <section className="border-y border-border bg-[#E9EDF4] py-10">
           <Container>
-            <SectionTitle eyebrow="Não perca" title="Inscrições abertas" />
-            <ul className="mt-6 grid gap-3 md:grid-cols-2">
-              {openEvents.map((e) => (
-                <li key={e.id}>
-                  <Link to="/eventos/$id" params={{ id: e.id }} className="flex items-center justify-between gap-3 rounded-md border border-border bg-background px-4 py-3 hover:border-primary/40">
-                    <span className="min-w-0 truncate font-medium text-navy">{e.title}</span>
-                    <span className="shrink-0 text-xs text-muted-foreground">Evento</span>
-                  </Link>
-                </li>
-              ))}
-              {(leagues.data ?? []).map((l) => (
-                <li key={l.id}>
-                  <Link to="/ligas/$id" params={{ id: l.id }} className="flex items-center justify-between gap-3 rounded-md border border-border bg-background px-4 py-3 hover:border-primary/40">
-                    <span className="min-w-0 truncate font-medium text-navy">{l.name}</span>
-                    <span className="shrink-0 text-xs text-muted-foreground">Processo seletivo</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[.22em] text-slate-blue">Oportunidades em andamento</p>
+                <h2 className="mt-1 font-serif text-3xl text-navy">Inscrições abertas</h2>
+              </div>
+              <ul className="grid flex-1 gap-x-8 gap-y-2 md:ml-12 md:grid-cols-2">
+                {openEvents.map((e) => (
+                  <li key={e.id}>
+                    <Link to="/eventos/$id" params={{ id: e.id }} className="group flex items-center justify-between gap-3 border-b border-navy/15 py-3 text-sm font-medium text-navy hover:text-primary">
+                      <span className="min-w-0 truncate">{e.title}</span><ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1" />
+                    </Link>
+                  </li>
+                ))}
+                {(leagues.data ?? []).map((l) => (
+                  <li key={l.id}>
+                    <Link to="/ligas/$id" params={{ id: l.id }} className="group flex items-center justify-between gap-3 border-b border-navy/15 py-3 text-sm font-medium text-navy hover:text-primary">
+                      <span className="min-w-0 truncate">{l.name}</span><ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </Container>
         </section>
       )}
 
-      <section className="py-16">
+      <section className="py-16 md:py-24">
         <Container>
-          <div className="flex items-end justify-between gap-4">
-            <SectionTitle eyebrow="Agenda" title="Próximos eventos" />
-            <Link to="/eventos" className="shrink-0 text-sm font-medium text-primary hover:underline">Ver todos</Link>
+          <div className="flex items-end justify-between gap-4 border-b border-border pb-6">
+            <SectionTitle eyebrow="Agenda acadêmica" title="Próximos eventos" />
+            <Link to="/eventos" className="shrink-0 text-sm font-semibold text-primary hover:underline">Ver agenda <ArrowRight className="ml-1 inline size-4" /></Link>
           </div>
           <div className="mt-8">
             {(events.data ?? []).length === 0 ? (
               <EmptyState title="Nenhum evento agendado" text="Os próximos eventos aparecerão aqui assim que forem publicados pela diretoria." />
             ) : (
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {(events.data ?? []).map((e) => <EventCard key={e.id} e={e} />)}
               </div>
             )}
@@ -133,17 +152,17 @@ function Index() {
         </Container>
       </section>
 
-      <section className="pb-4">
+      <section className="bg-[#F1EADF] py-16 md:py-20">
         <Container>
-          <div className="flex items-end justify-between gap-4">
-            <SectionTitle eyebrow="Fique por dentro" title="Notícias e comunicados" />
-            <Link to="/editais" className="shrink-0 text-sm font-medium text-primary hover:underline">Ver todos</Link>
+          <div className="flex items-end justify-between gap-4 border-b border-navy/15 pb-6">
+            <SectionTitle eyebrow="Atualizações oficiais" title="Notícias e comunicados" />
+            <Link to="/editais" className="shrink-0 text-sm font-semibold text-primary hover:underline">Todos os comunicados <ArrowRight className="ml-1 inline size-4" /></Link>
           </div>
           <div className="mt-8">
             {(posts.data ?? []).length === 0 ? (
               <EmptyState title="Nenhum comunicado publicado" text="Os comunicados oficiais da diretoria aparecerão aqui." />
             ) : (
-              <div className="grid gap-4 md:grid-cols-3">
+              <div className="grid gap-0 divide-y divide-navy/15 md:grid-cols-3 md:divide-x md:divide-y-0">
                 {(posts.data ?? []).map((p) => <PostItem key={p.id} p={p} />)}
               </div>
             )}
@@ -157,8 +176,8 @@ function Index() {
 function SectionTitle({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
     <div>
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-blue">{eyebrow}</p>
-      <h2 className="mt-1 text-3xl font-semibold text-navy md:text-4xl">{title}</h2>
+      <p className="text-[11px] font-semibold uppercase tracking-[.22em] text-slate-blue">{eyebrow}</p>
+      <h2 className="mt-2 font-serif text-3xl font-semibold leading-tight text-navy md:text-4xl">{title}</h2>
     </div>
   );
 }
