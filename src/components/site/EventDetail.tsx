@@ -3,6 +3,7 @@ import { CalendarDays, MapPin, Users, Clock, Award } from "lucide-react";
 import { Container, StatusPill } from "./PublicPage";
 import { SignupForm } from "./SignupForm";
 import { supabase, fmtDateTime, fmtTime, asList, registrationState, type Row } from "@/lib/portal";
+import heroFoto from "@/assets/elo-diretoria-capa.jpeg.asset.json";
 
 export function EventDetail({ e, queryKey }: { e: Row<"events">; queryKey: unknown[] }) {
   const qc = useQueryClient();
@@ -15,29 +16,33 @@ export function EventDetail({ e, queryKey }: { e: Row<"events">; queryKey: unkno
 
   return (
     <>
-      <section className="bg-navy text-navy-foreground">
-        {e.cover_url && <img src={e.cover_url} alt="" className="max-h-[420px] w-full object-cover" fetchPriority="high" />}
-        <Container className="py-10">
-          {e.edition && <p className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-foreground/60">{e.edition}</p>}
-          <h1 className="mt-2 text-4xl font-semibold md:text-5xl">{e.title}</h1>
-          {e.speaker && <p className="mt-2 text-navy-foreground/80">{e.speaker}</p>}
-          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-navy-foreground/80">
-            {e.starts_at && <span className="flex items-center gap-2"><CalendarDays className="size-4" /> {fmtDateTime(e.starts_at)}{e.ends_at ? ` – ${fmtTime(e.ends_at)}` : ""}</span>}
-            {e.location && <span className="flex items-center gap-2"><MapPin className="size-4" /> {e.location}</span>}
-            {remaining !== null && <span className="flex items-center gap-2"><Users className="size-4" /> {remaining} vagas restantes</span>}
-            {e.registration_deadline && <span className="flex items-center gap-2"><Clock className="size-4" /> Inscrições até {fmtDateTime(e.registration_deadline)}</span>}
+      <section className="w-full bg-white p-0">
+        <div className="grid w-full overflow-hidden bg-[#1D2643] text-white md:grid-cols-[.88fr_1.12fr]">
+          <div className="flex flex-col justify-center px-6 py-7 sm:px-10 sm:py-9 lg:px-14 lg:py-12">
+            {e.edition && <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#B9C7E0]">{e.edition}</p>}
+            <h1 className="mt-3 max-w-[520px] text-[2.2rem] font-extrabold leading-[1.02] tracking-[-.055em] text-white sm:text-5xl">{e.title}</h1>
+            {e.speaker && <p className="mt-3 text-sm text-white/75">{e.speaker}</p>}
+            <div className="mt-5 flex flex-col gap-2 text-xs text-white/75">
+              {e.starts_at && <span className="flex items-center gap-2"><CalendarDays className="size-4" /> {fmtDateTime(e.starts_at)}{e.ends_at ? ` – ${fmtTime(e.ends_at)}` : ""}</span>}
+              {e.location && <span className="flex items-center gap-2"><MapPin className="size-4" /> {e.location}</span>}
+              {remaining !== null && <span className="flex items-center gap-2"><Users className="size-4" /> {remaining} vagas restantes</span>}
+              {e.registration_deadline && <span className="flex items-center gap-2"><Clock className="size-4" /> Inscrições até {fmtDateTime(e.registration_deadline)}</span>}
+            </div>
           </div>
-        </Container>
+          <div className="relative bg-[#101522]">
+            <img src={e.cover_url || heroFoto.url} alt={e.cover_url ? `Imagem de capa de ${e.title}` : "Diretoria Acadêmica ELO de Odontologia reunida"} fetchPriority="high" className="block h-auto max-h-[440px] w-full object-cover" />
+          </div>
+        </div>
       </section>
-      <Container className="grid gap-10 py-10 lg:grid-cols-[1.5fr_1fr]">
+      <Container className="grid gap-8 bg-[#F7F5F0] py-8 sm:py-10 lg:grid-cols-[1.5fr_1fr]">
         <div className="space-y-10">
           {e.description && (
-            <section><h2 className="text-3xl font-semibold text-navy">Apresentação</h2><p className="mt-3 whitespace-pre-line text-muted-foreground">{e.description}</p></section>
+            <section><h2 className="text-[26px] font-semibold leading-[1.12] tracking-[-.045em] text-[#1D2643] sm:text-3xl">Apresentação</h2><p className="mt-3 whitespace-pre-line text-muted-foreground">{e.description}</p></section>
           )}
           {schedule.length > 0 && (
             <section>
               <h2 className="text-3xl font-semibold text-navy">Programação</h2>
-              <ol className="mt-4 divide-y divide-border rounded-lg border border-border bg-card">
+              <ol className="mt-4 divide-y divide-border rounded-md border border-[#1D2643]/10 bg-white">
                 {schedule.map((s, i) => (
                   <li key={i} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-4 p-4">
                     <span className="font-semibold text-primary">{s.time}</span>
