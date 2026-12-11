@@ -14,12 +14,12 @@ export const Route = createFileRoute("/")({
 });
 
 const SERVICES = [
-  { to: "/agendamentos", icon: CalendarClock, title: "Agendamentos", text: "Reserve um horário com o Centro Acadêmico.", number: "01" },
-  { to: "/materiais", icon: Package, title: "Banco de Materiais", text: "Consulte e solicite materiais para empréstimo.", number: "02" },
-  { to: "/odonto-day", icon: Sparkles, title: "Odonto Day", text: "Programação, palestrantes e inscrições do evento.", number: "03" },
-  { to: "/eventos", icon: Mic, title: "Palestras e Eventos", text: "Atividades acadêmicas com inscrição on-line.", number: "04" },
-  { to: "/ligas", icon: Users, title: "Ligas Acadêmicas", text: "Conheça as ligas e participe dos processos seletivos.", number: "05" },
-  { to: "/editais", icon: FileText, title: "Editais e Comunicados", text: "Avisos oficiais, editais e prazos importantes.", number: "06" },
+  { to: "/agendamentos", icon: CalendarClock, title: "Agendamentos", text: "Reserve um horário com o Centro Acadêmico.", number: "01", featured: true },
+  { to: "/materiais", icon: Package, title: "Banco de Materiais", text: "Consulte e solicite materiais para empréstimo.", number: "02", featured: true },
+  { to: "/odonto-day", icon: Sparkles, title: "Odonto Day", text: "Programação, palestrantes e inscrições do evento.", number: "03", featured: true },
+  { to: "/eventos", icon: Mic, title: "Palestras e Eventos", text: "Acompanhe a agenda acadêmica.", number: "04" },
+  { to: "/ligas", icon: Users, title: "Ligas Acadêmicas", text: "Conheça as ligas e oportunidades.", number: "05" },
+  { to: "/editais", icon: FileText, title: "Editais e Comunicados", text: "Avisos oficiais e prazos importantes.", number: "06" },
 ] as const;
 
 function Index() {
@@ -51,60 +51,81 @@ function Index() {
 
   return (
     <PublicPage>
-      <section aria-label="Diretoria acadêmica ELO" className="bg-[#35191F]">
+      <section aria-label="Diretoria acadêmica ELO" className="relative overflow-hidden bg-[#35191F]">
         <img
           src={heroFoto.url}
           alt="Diretoria Acadêmica ELO de Odontologia reunida. Conectar, representar e transformar."
           fetchPriority="high"
           className="mx-auto block h-auto max-h-[680px] w-full object-contain object-center"
         />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#35191F]/20 to-transparent pointer-events-none" />
       </section>
 
-      <section className="py-12 md:py-16">
-        <Container>
-          <div className="grid gap-8 lg:grid-cols-[1fr_.9fr] lg:items-center">
-            <div className="max-w-2xl">
-              <p className="text-[10px] font-bold uppercase tracking-[.24em] text-[#43557E]">Diretório acadêmico · AFYA UNIGRANRIO</p>
-              <h1 className="mt-3 font-serif text-4xl font-semibold leading-[1.02] tracking-tight text-[#1D2643] sm:text-5xl lg:text-[3.6rem]">A vida acadêmica acontece quando estamos juntos.</h1>
-              <p className="mt-5 max-w-xl text-sm leading-7 text-[#59647B] sm:text-base">Um espaço de conexão, representação e participação para os estudantes de Odontologia. Encontre serviços, acompanhe oportunidades e fique por dentro do que movimenta nosso curso.</p>
-              <a href="#servicos" className="mt-7 inline-flex items-center gap-3 border-b border-[#31487A] pb-2 text-xs font-bold uppercase tracking-[.14em] text-[#31487A] hover:text-[#1D2643]">Explore o portal <ArrowRight className="size-4" /></a>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-              {SERVICES.slice(0, 3).map((s) => (
-                <Link key={s.to} to={s.to} className="group flex items-center gap-4 bg-[#E9EDF4] px-4 py-4 transition-colors hover:bg-[#DDE4EF] sm:items-start lg:px-5">
-                  <span className="grid size-11 shrink-0 place-items-center bg-[#31487A] text-white"><s.icon className="size-5" /></span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-serif text-lg font-semibold text-[#1D2643]">{s.title}</span>
-                    <span className="mt-1 block text-xs leading-5 text-[#59647B]">{s.text}</span>
-                  </span>
-                  <ArrowUpRight className="mt-1 size-4 shrink-0 text-[#43557E] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
-              ))}
-            </div>
+      <section className="relative overflow-hidden bg-[#FAF2E8]">
+        <div className="mx-auto grid max-w-7xl gap-6 px-5 py-9 sm:px-8 md:grid-cols-[1.25fr_.75fr] md:items-end md:gap-12 md:px-10 md:py-14">
+          <div>
+            <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.23em] text-[#7A3B46]">
+              <span className="h-px w-8 bg-[#7A3B46]" /> Diretório acadêmico · AFYA UNIGRANRIO
+            </p>
+            <h1 className="mt-4 max-w-3xl font-serif text-[2.25rem] font-medium leading-[1.06] tracking-[-.035em] text-[#1D2643] sm:text-5xl lg:text-[3.65rem]">
+              A vida acadêmica se transforma quando caminhamos juntos.
+            </h1>
           </div>
-        </Container>
+          <div className="md:pb-1">
+            <p className="max-w-md text-sm leading-7 text-[#59647B]">
+              Somos a representação estudantil da Odontologia AFYA UNIGRANRIO. Um espaço para conectar pessoas, fortalecer iniciativas e tornar a jornada universitária mais participativa.
+            </p>
+            <a href="#servicos" className="mt-5 inline-flex items-center gap-3 border-b border-[#7A3B46] pb-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#6D303C] transition-colors hover:text-[#1D2643]">
+              Conheça o portal <ArrowRight className="size-4" />
+            </a>
+          </div>
+        </div>
+        <div className="h-1 w-full bg-[#7A3B46]" />
       </section>
 
-      <section id="servicos" className="scroll-mt-24 bg-[#EEF0F4] py-10 md:py-14">
+      <section id="servicos" className="scroll-mt-20 bg-white py-12 sm:py-16">
         <Container>
-          <div className="mb-7 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <SectionTitle eyebrow="Acesso rápido" title="Tudo o que você precisa, em um só lugar." />
-            <p className="max-w-md text-xs leading-6 text-[#59647B]">Serviços e informações do Centro Acadêmico reunidos para facilitar sua rotina universitária.</p>
+          <div className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#7A3B46]">Acesso direto</p>
+              <h2 className="mt-2 max-w-xl font-serif text-3xl font-medium leading-tight tracking-tight text-[#1D2643] sm:text-4xl">O que você precisa para viver o curso.</h2>
+            </div>
+            <p className="max-w-sm text-xs leading-6 text-[#667085]">Serviços, oportunidades e informações do Centro Acadêmico em um só lugar.</p>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((s) => (
-              <Link key={s.to} to={s.to} className="group flex min-h-[150px] flex-col justify-between bg-white p-5 transition-shadow hover:shadow-[0_8px_24px_rgba(29,38,67,.09)] sm:p-6">
+
+          <div className="grid gap-3 md:grid-cols-12">
+            {SERVICES.slice(0, 3).map((s, i) => (
+              <Link
+                key={s.to}
+                to={s.to}
+                className={`group relative flex min-h-[190px] flex-col justify-between overflow-hidden p-5 transition-transform hover:-translate-y-1 sm:min-h-[210px] sm:p-6 ${i === 0 ? "bg-[#1D2643] text-white md:col-span-5" : i === 1 ? "bg-[#E9EDF4] text-[#1D2643] md:col-span-4" : "bg-[#F3E7E4] text-[#512832] md:col-span-3"}`}
+              >
                 <div className="flex items-start justify-between">
-                  <span className="grid size-10 place-items-center bg-[#E9EDF4] text-[#31487A]"><s.icon className="size-5" /></span>
-                  <span className="font-serif text-lg text-[#9AA5B8]">{s.number}</span>
-                </div>
-                <div className="mt-6 flex items-end justify-between gap-3">
-                  <span>
-                    <span className="block font-serif text-xl font-semibold text-[#1D2643]">{s.title}</span>
-                    <span className="mt-1 block text-xs leading-5 text-[#667085]">{s.text}</span>
+                  <span className={`grid size-11 place-items-center ${i === 0 ? "bg-white/10 text-white" : i === 1 ? "bg-[#31487A] text-white" : "bg-[#7A3B46] text-white"}`}>
+                    <s.icon className="size-5" />
                   </span>
-                  <ArrowUpRight className="mb-1 size-4 shrink-0 text-[#31487A] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                  <span className={`font-serif text-2xl ${i === 0 ? "text-white/35" : "opacity-40"}`}>{s.number}</span>
                 </div>
+                <div className="mt-8">
+                  <h3 className="font-serif text-[1.45rem] font-medium leading-tight">{s.title}</h3>
+                  <p className={`mt-2 text-xs leading-5 ${i === 0 ? "text-white/70" : "opacity-70"}`}>{s.text}</p>
+                  <span className="mt-4 inline-flex items-center gap-2 text-[9px] font-bold uppercase tracking-[.15em]">
+                    Acessar <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-3 grid border-y border-[#1D2643]/15 sm:grid-cols-3 sm:divide-x sm:divide-[#1D2643]/15">
+            {SERVICES.slice(3).map((s) => (
+              <Link key={s.to} to={s.to} className="group flex items-center gap-4 border-b border-[#1D2643]/15 py-5 sm:border-b-0 sm:px-5 sm:first:pl-0 sm:last:pr-0">
+                <span className="font-serif text-sm text-[#9AA5B8]">{s.number}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-serif text-lg font-medium text-[#1D2643]">{s.title}</span>
+                  <span className="mt-1 block text-[11px] leading-5 text-[#667085]">{s.text}</span>
+                </span>
+                <ArrowUpRight className="size-4 shrink-0 text-[#7A3B46] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </Link>
             ))}
           </div>
@@ -112,25 +133,25 @@ function Index() {
       </section>
 
       {(openEvents.length > 0 || (leagues.data ?? []).length > 0) && (
-        <section className="py-10 md:py-12">
+        <section className="bg-[#1D2643] py-10 text-white md:py-12">
           <Container>
-            <div className="grid gap-6 bg-[#43557E] px-6 py-7 text-white md:grid-cols-[.7fr_1.3fr] md:items-center md:px-9">
+            <div className="grid gap-6 md:grid-cols-[.7fr_1.3fr] md:items-center">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[.2em] text-white/65">Participe</p>
-                <h2 className="mt-2 font-serif text-3xl leading-tight">Inscrições abertas</h2>
-                <p className="mt-2 text-xs leading-5 text-white/75">Oportunidades para fazer parte da vida acadêmica.</p>
+                <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#E8BFC0]">Participe</p>
+                <h2 className="mt-2 font-serif text-3xl leading-tight sm:text-4xl">O próximo passo começa aqui.</h2>
+                <p className="mt-3 max-w-xs text-xs leading-6 text-white/65">Inscrições e oportunidades abertas na comunidade acadêmica.</p>
               </div>
-              <ul className="grid gap-x-8 md:grid-cols-2">
+              <ul className="grid gap-x-8 sm:grid-cols-2">
                 {openEvents.map((e) => (
                   <li key={e.id}>
-                    <Link to="/eventos/$id" params={{ id: e.id }} className="group flex items-center justify-between gap-3 border-b border-white/25 py-3 text-sm font-medium hover:text-white/75">
+                    <Link to="/eventos/$id" params={{ id: e.id }} className="group flex items-center justify-between gap-3 border-b border-white/20 py-4 text-sm hover:text-[#E8BFC0]">
                       <span className="min-w-0 truncate">{e.title}</span><ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1" />
                     </Link>
                   </li>
                 ))}
                 {(leagues.data ?? []).map((l) => (
                   <li key={l.id}>
-                    <Link to="/ligas/$id" params={{ id: l.id }} className="group flex items-center justify-between gap-3 border-b border-white/25 py-3 text-sm font-medium hover:text-white/75">
+                    <Link to="/ligas/$id" params={{ id: l.id }} className="group flex items-center justify-between gap-3 border-b border-white/20 py-4 text-sm hover:text-[#E8BFC0]">
                       <span className="min-w-0 truncate">{l.name}</span><ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1" />
                     </Link>
                   </li>
@@ -141,11 +162,14 @@ function Index() {
         </section>
       )}
 
-      <section className="py-12 md:py-16">
+      <section className="py-12 sm:py-16">
         <Container>
           <div className="flex items-end justify-between gap-4 border-b border-[#1D2643]/15 pb-5">
-            <SectionTitle eyebrow="Agenda acadêmica" title="Próximos eventos" />
-            <Link to="/eventos" className="shrink-0 text-xs font-bold uppercase tracking-wider text-[#31487A] hover:underline">Ver agenda <ArrowRight className="ml-1 inline size-4" /></Link>
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#7A3B46]">Agenda acadêmica</p>
+              <h2 className="mt-2 font-serif text-3xl font-medium leading-tight text-[#1D2643] sm:text-4xl">Encontros que movimentam.</h2>
+            </div>
+            <Link to="/eventos" className="shrink-0 text-[9px] font-bold uppercase tracking-[.12em] text-[#6D303C] hover:underline">Ver agenda <ArrowRight className="ml-1 inline size-3.5" /></Link>
           </div>
           <div className="mt-7">
             {(events.data ?? []).length === 0 ? (
@@ -159,11 +183,14 @@ function Index() {
         </Container>
       </section>
 
-      <section className="bg-[#FAF2E8] py-12 md:py-16">
+      <section className="bg-[#FAF2E8] py-12 sm:py-16">
         <Container>
           <div className="flex items-end justify-between gap-4 border-b border-[#1D2643]/15 pb-5">
-            <SectionTitle eyebrow="Informação oficial" title="Notícias e comunicados" />
-            <Link to="/editais" className="shrink-0 text-xs font-bold uppercase tracking-wider text-[#31487A] hover:underline">Todos os comunicados <ArrowRight className="ml-1 inline size-4" /></Link>
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#7A3B46]">Informação oficial</p>
+              <h2 className="mt-2 font-serif text-3xl font-medium leading-tight text-[#1D2643] sm:text-4xl">Da diretoria para você.</h2>
+            </div>
+            <Link to="/editais" className="shrink-0 text-[9px] font-bold uppercase tracking-[.12em] text-[#6D303C] hover:underline">Todos os comunicados <ArrowRight className="ml-1 inline size-3.5" /></Link>
           </div>
           <div className="mt-7">
             {(posts.data ?? []).length === 0 ? (
@@ -177,14 +204,5 @@ function Index() {
         </Container>
       </section>
     </PublicPage>
-  );
-}
-
-function SectionTitle({ eyebrow, title }: { eyebrow: string; title: string }) {
-  return (
-    <div>
-      <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#43557E]">{eyebrow}</p>
-      <h2 className="mt-2 font-serif text-3xl font-semibold leading-tight text-[#1D2643] md:text-4xl">{title}</h2>
-    </div>
   );
 }
