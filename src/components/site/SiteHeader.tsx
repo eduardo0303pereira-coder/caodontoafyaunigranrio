@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, Lock, ArrowLeft } from "lucide-react";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -7,12 +7,13 @@ import { NAV } from "./nav";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   return (
     <header className="sticky top-0 z-40 border-b border-[#1D2643]/10 bg-[#FFFEFC]/95 text-[#1D2643] backdrop-blur">
       <div className="mx-auto flex min-h-[68px] max-w-7xl items-center gap-3 px-4 py-2.5 sm:px-6 md:min-h-[76px]">
-        <Link to="/" aria-label="Voltar para a página inicial" title="Voltar para a página inicial" className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-[#43557E] transition-colors hover:bg-[#F0F2F6] hover:text-[#1D2643]">
+        {pathname !== "/" && <Link to="/" aria-label="Voltar para a página inicial" title="Voltar para a página inicial" className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-[#43557E] transition-colors hover:bg-[#F0F2F6] hover:text-[#1D2643]">
           <ArrowLeft className="size-5" />
-        </Link>
+        </Link>}
         <Link to="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
           <span className="grid size-10 shrink-0 place-items-center sm:size-11">
             <Brasao className="size-full object-contain" priority />
