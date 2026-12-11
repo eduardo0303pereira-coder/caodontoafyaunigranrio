@@ -52,9 +52,7 @@ function Index() {
               A vida acadêmica acontece aqui.
             </h1>
             <p className="mt-4 text-xs font-semibold uppercase tracking-[.16em] text-white/65">Odontologia · Duque de Caxias</p>
-            <a href="#servicos" className="mt-6 inline-flex w-fit items-center gap-2 rounded-sm bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#1D2643] transition-colors hover:bg-[#E8EDF5]">
-              Explorar o portal <ArrowRight className="size-4" />
-            </a>
+
           </div>
           <div className="relative bg-[#101522]">
             <img src={heroFoto.url} alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="block h-auto w-full object-contain" />
