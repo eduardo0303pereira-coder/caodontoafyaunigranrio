@@ -51,37 +51,13 @@ function Index() {
 
   return (
     <PublicPage>
-      <section className="relative overflow-hidden bg-navy text-navy-foreground">
-        <Container className="relative grid min-h-[510px] items-center gap-12 py-16 md:grid-cols-[1.2fr_.8fr] md:py-20 lg:min-h-[570px]">
-          <div className="fade-up relative z-10 max-w-3xl">
-            <p className="mb-7 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[.28em] text-navy-foreground/65">
-              <span className="h-px w-10 bg-navy-foreground/55" /> AFYA UNIGRANRIO <span className="text-navy-foreground/35">/</span> Duque de Caxias
-            </p>
-            <h1 className="max-w-3xl font-serif text-5xl font-medium leading-[.98] tracking-tight sm:text-6xl lg:text-7xl">
-              Um espaço de <span className="text-[#D8E0EF]">representação,</span> encontro e construção acadêmica.
-            </h1>
-            <p className="mt-7 max-w-xl text-base leading-7 text-navy-foreground/75 md:text-lg">
-              Portal do Centro Acadêmico de Odontologia. Serviços, oportunidades e informações para acompanhar a vida universitária.
-            </p>
-            <a href="#servicos" className="mt-9 inline-flex items-center gap-4 border-b border-navy-foreground/55 pb-3 text-sm font-semibold tracking-wide transition-colors hover:border-navy-foreground">
-              Conheça nossos serviços <ArrowRight className="size-4" />
-            </a>
-          </div>
-          <div className="relative mx-auto flex w-full max-w-[360px] items-center justify-center md:justify-end">
-            <div className="absolute -left-8 top-1/2 hidden h-px w-20 bg-navy-foreground/30 md:block" />
-            <div className="relative flex aspect-[4/5] w-full max-w-[300px] flex-col items-center justify-between border border-navy-foreground/25 px-7 py-8 sm:px-10">
-              <span className="self-start text-[10px] uppercase tracking-[.24em] text-navy-foreground/55">Centro Acadêmico</span>
-              <div className="w-[72%] bg-[#FAF2E8] p-3">
-                <Brasao className="w-full" />
-              </div>
-              <div className="self-end text-right">
-                <p className="font-serif text-3xl leading-none">Odontologia</p>
-                <p className="mt-2 text-[10px] uppercase tracking-[.22em] text-navy-foreground/55">AFYA · UNIGRANRIO</p>
-              </div>
-            </div>
-            <span className="absolute -bottom-7 right-0 hidden font-serif text-7xl text-navy-foreground/[.07] lg:block">CA</span>
-          </div>
-        </Container>
+      <section aria-label="Diretoria acadêmica ELO" className="overflow-hidden bg-[#35191F]">
+        <img
+          src="/images/elo-diretoria.jpeg"
+          alt="Diretoria Acadêmica ELO de Odontologia reunida, com a mensagem Conectar, Representar, Transformar."
+          fetchPriority="high"
+          className="mx-auto block h-auto max-h-[820px] w-full object-contain object-center"
+        />
       </section>
 
       <section id="servicos" className="scroll-mt-24 py-16 md:py-24">
