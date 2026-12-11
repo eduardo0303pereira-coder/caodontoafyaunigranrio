@@ -44,8 +44,8 @@ function Index() {
 
   return (
     <PublicPage>
-      <section aria-label="Apresentação do Diretório Acadêmico ELO" className="bg-white px-3 py-3 sm:px-5 sm:py-5">
-        <div className="mx-auto grid max-w-[1440px] overflow-hidden bg-[#1D2643] text-white md:min-h-[540px] md:grid-cols-[.88fr_1.12fr]">
+      <section aria-label="Apresentação do Diretório Acadêmico ELO" className="w-full bg-white p-0">
+        <div className="grid w-full overflow-hidden bg-[#1D2643] text-white md:min-h-[540px] md:grid-cols-[.88fr_1.12fr]">
           <div className="flex flex-col justify-center px-6 py-9 sm:px-10 sm:py-12 lg:px-14 lg:py-16">
             <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#B9C7E0]">AFYA UNIGRANRIO · ODONTOLOGIA</p>
             <h1 className="mt-5 max-w-[520px] text-[2.5rem] font-extrabold leading-[1.04] tracking-[-.055em] text-white sm:text-5xl lg:text-[4.35rem]">
@@ -74,64 +74,64 @@ function Index() {
             <p className="max-w-md text-sm leading-7 text-[#667085]">Acesse serviços, encontre oportunidades e acompanhe o que acontece na comunidade de Odontologia.</p>
           </div>
 
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-            <Link to="/agendamentos" className="group flex min-h-[148px] flex-col justify-between bg-[#1D2643] px-5 py-4 text-white transition-all duration-200 hover:bg-[#26365F] hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31487A] sm:min-h-[158px] sm:px-5 sm:py-4">
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <Link to="/agendamentos" className="group flex min-h-[104px] flex-col justify-between bg-[#1D2643] px-4 py-3 text-white transition-all duration-200 hover:bg-[#26365F] hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31487A] sm:min-h-[112px] sm:px-4 sm:py-3">
               <div className="flex items-center justify-between">
-                <span className="text-[9px] font-semibold uppercase tracking-[.17em] text-[#B9C7E0]">01 / ATENDIMENTO</span>
-                <CalendarClock className="size-[18px] text-[#B9C7E0]" />
+                <span className="text-[8px] font-semibold uppercase tracking-[.15em] text-[#B9C7E0]">01 / ATENDIMENTO</span>
+                <CalendarClock className="size-4 text-[#B9C7E0]" />
               </div>
               <div className="flex items-end justify-between gap-3">
-                <div className="min-w-0"><h3 className="text-[17px] font-semibold leading-tight tracking-[-.025em] text-white">Agendamentos</h3><p className="mt-1.5 max-w-[250px] text-[11px] leading-[1.45] text-white/65">Reserve um horário com o Centro Acadêmico.</p></div>
+                <div className="min-w-0"><h3 className="text-[15px] font-semibold leading-tight tracking-[-.025em] text-white">Agendamentos</h3><p className="mt-1 max-w-[250px] text-[10px] leading-[1.4] text-white/65">Reserve um horário com o Centro Acadêmico.</p></div>
                 <ArrowUpRight className="mb-0.5 size-4 shrink-0 text-[#B9C7E0] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
             </Link>
-            <Link to="/materiais" className="group flex min-h-[148px] flex-col justify-between bg-[#1D2643] px-5 py-4 text-white transition-all duration-200 hover:bg-[#26365F] hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31487A] sm:min-h-[158px] sm:px-5 sm:py-4">
+            <Link to="/materiais" className="group flex min-h-[104px] flex-col justify-between bg-[#1D2643] px-4 py-3 text-white transition-all duration-200 hover:bg-[#26365F] hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31487A] sm:min-h-[112px] sm:px-4 sm:py-3">
               <div className="flex items-center justify-between">
-                <span className="text-[9px] font-semibold uppercase tracking-[.17em] text-[#B9C7E0]">02 / APOIO ACADÊMICO</span>
-                <Package className="size-[18px] text-[#B9C7E0]" />
+                <span className="text-[8px] font-semibold uppercase tracking-[.15em] text-[#B9C7E0]">02 / APOIO ACADÊMICO</span>
+                <Package className="size-4 text-[#B9C7E0]" />
               </div>
               <div className="flex items-end justify-between gap-3">
-                <div className="min-w-0"><h3 className="text-[17px] font-semibold leading-tight tracking-[-.025em] text-white">Banco de Materiais</h3><p className="mt-1.5 max-w-[250px] text-[11px] leading-[1.45] text-white/65">Consulte materiais disponíveis para empréstimo.</p></div>
+                <div className="min-w-0"><h3 className="text-[15px] font-semibold leading-tight tracking-[-.025em] text-white">Banco de Materiais</h3><p className="mt-1 max-w-[250px] text-[10px] leading-[1.4] text-white/65">Consulte materiais disponíveis para empréstimo.</p></div>
                 <ArrowUpRight className="mb-0.5 size-4 shrink-0 text-[#B9C7E0] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
             </Link>
-            <Link to="/odonto-day" className="group flex min-h-[148px] flex-col justify-between bg-[#1D2643] px-5 py-4 text-white transition-all duration-200 hover:bg-[#26365F] hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31487A] sm:min-h-[158px] sm:px-5 sm:py-4">
+            <Link to="/odonto-day" className="group flex min-h-[104px] flex-col justify-between bg-[#1D2643] px-4 py-3 text-white transition-all duration-200 hover:bg-[#26365F] hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31487A] sm:min-h-[112px] sm:px-4 sm:py-3">
               <div className="flex items-center justify-between">
-                <span className="text-[9px] font-semibold uppercase tracking-[.17em] text-[#B9C7E0]">03 / EVENTO</span>
-                <Sparkles className="size-[18px] text-[#B9C7E0]" />
+                <span className="text-[8px] font-semibold uppercase tracking-[.15em] text-[#B9C7E0]">03 / EVENTO</span>
+                <Sparkles className="size-4 text-[#B9C7E0]" />
               </div>
               <div className="flex items-end justify-between gap-3">
-                <div className="min-w-0"><h3 className="text-[17px] font-semibold leading-tight tracking-[-.025em] text-white">Odonto Day</h3><p className="mt-1.5 max-w-[250px] text-[11px] leading-[1.45] text-white/65">Programação, palestrantes e inscrições.</p></div>
+                <div className="min-w-0"><h3 className="text-[15px] font-semibold leading-tight tracking-[-.025em] text-white">Odonto Day</h3><p className="mt-1 max-w-[250px] text-[10px] leading-[1.4] text-white/65">Programação, palestrantes e inscrições.</p></div>
                 <ArrowUpRight className="mb-0.5 size-4 shrink-0 text-[#B9C7E0] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
             </Link>
-            <Link to="/eventos" className="group flex min-h-[148px] flex-col justify-between bg-[#1D2643] px-5 py-4 text-white transition-all duration-200 hover:bg-[#26365F] hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31487A] sm:min-h-[158px] sm:px-5 sm:py-4">
+            <Link to="/eventos" className="group flex min-h-[104px] flex-col justify-between bg-[#1D2643] px-4 py-3 text-white transition-all duration-200 hover:bg-[#26365F] hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31487A] sm:min-h-[112px] sm:px-4 sm:py-3">
               <div className="flex items-center justify-between">
-                <span className="text-[9px] font-semibold uppercase tracking-[.17em] text-[#B9C7E0]">04 / COMUNIDADE</span>
-                <Mic className="size-[18px] text-[#B9C7E0]" />
+                <span className="text-[8px] font-semibold uppercase tracking-[.15em] text-[#B9C7E0]">04 / COMUNIDADE</span>
+                <Mic className="size-4 text-[#B9C7E0]" />
               </div>
               <div className="flex items-end justify-between gap-3">
-                <div className="min-w-0"><h3 className="text-[17px] font-semibold leading-tight tracking-[-.025em] text-white">Palestras e Eventos</h3><p className="mt-1.5 max-w-[250px] text-[11px] leading-[1.45] text-white/65">Acompanhe encontros e atividades acadêmicas.</p></div>
+                <div className="min-w-0"><h3 className="text-[15px] font-semibold leading-tight tracking-[-.025em] text-white">Palestras e Eventos</h3><p className="mt-1 max-w-[250px] text-[10px] leading-[1.4] text-white/65">Acompanhe encontros e atividades acadêmicas.</p></div>
                 <ArrowUpRight className="mb-0.5 size-4 shrink-0 text-[#B9C7E0] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
             </Link>
-            <Link to="/ligas" className="group flex min-h-[148px] flex-col justify-between bg-[#1D2643] px-5 py-4 text-white transition-all duration-200 hover:bg-[#26365F] hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31487A] sm:min-h-[158px] sm:px-5 sm:py-4">
+            <Link to="/ligas" className="group flex min-h-[104px] flex-col justify-between bg-[#1D2643] px-4 py-3 text-white transition-all duration-200 hover:bg-[#26365F] hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31487A] sm:min-h-[112px] sm:px-4 sm:py-3">
               <div className="flex items-center justify-between">
-                <span className="text-[9px] font-semibold uppercase tracking-[.17em] text-[#B9C7E0]">05 / FORMAÇÃO</span>
-                <FileText className="size-[18px] text-[#B9C7E0]" />
+                <span className="text-[8px] font-semibold uppercase tracking-[.15em] text-[#B9C7E0]">05 / FORMAÇÃO</span>
+                <FileText className="size-4 text-[#B9C7E0]" />
               </div>
               <div className="flex items-end justify-between gap-3">
-                <div className="min-w-0"><h3 className="text-[17px] font-semibold leading-tight tracking-[-.025em] text-white">Ligas Acadêmicas</h3><p className="mt-1.5 max-w-[250px] text-[11px] leading-[1.45] text-white/65">Conheça grupos, áreas de atuação e oportunidades.</p></div>
+                <div className="min-w-0"><h3 className="text-[15px] font-semibold leading-tight tracking-[-.025em] text-white">Ligas Acadêmicas</h3><p className="mt-1 max-w-[250px] text-[10px] leading-[1.4] text-white/65">Conheça grupos, áreas de atuação e oportunidades.</p></div>
                 <ArrowUpRight className="mb-0.5 size-4 shrink-0 text-[#B9C7E0] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
             </Link>
-            <Link to="/editais" className="group flex min-h-[148px] flex-col justify-between bg-[#1D2643] px-5 py-4 text-white transition-all duration-200 hover:bg-[#26365F] hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31487A] sm:min-h-[158px] sm:px-5 sm:py-4">
+            <Link to="/editais" className="group flex min-h-[104px] flex-col justify-between bg-[#1D2643] px-4 py-3 text-white transition-all duration-200 hover:bg-[#26365F] hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31487A] sm:min-h-[112px] sm:px-4 sm:py-3">
               <div className="flex items-center justify-between">
-                <span className="text-[9px] font-semibold uppercase tracking-[.17em] text-[#B9C7E0]">06 / INFORMAÇÃO</span>
-                <FileText className="size-[18px] text-[#B9C7E0]" />
+                <span className="text-[8px] font-semibold uppercase tracking-[.15em] text-[#B9C7E0]">06 / INFORMAÇÃO</span>
+                <FileText className="size-4 text-[#B9C7E0]" />
               </div>
               <div className="flex items-end justify-between gap-3">
-                <div className="min-w-0"><h3 className="text-[17px] font-semibold leading-tight tracking-[-.025em] text-white">Editais e Comunicados</h3><p className="mt-1.5 max-w-[250px] text-[11px] leading-[1.45] text-white/65">Avisos oficiais e prazos importantes.</p></div>
+                <div className="min-w-0"><h3 className="text-[15px] font-semibold leading-tight tracking-[-.025em] text-white">Editais e Comunicados</h3><p className="mt-1 max-w-[250px] text-[10px] leading-[1.4] text-white/65">Avisos oficiais e prazos importantes.</p></div>
                 <ArrowUpRight className="mb-0.5 size-4 shrink-0 text-[#B9C7E0] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
             </Link>
