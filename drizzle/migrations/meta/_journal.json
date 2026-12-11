@@ -15,6 +15,13 @@
       "when": 1796959053551,
       "tag": "0001_restrict_media_listing",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796959102487,
+      "tag": "0002_tighten_public_submissions",
+      "breakpoints": true
     }
   ]
 }
