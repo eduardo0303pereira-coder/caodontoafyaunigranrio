@@ -51,35 +51,32 @@ function Index() {
 
   return (
     <PublicPage>
-      <section aria-label="Diretoria acadêmica ELO" className="relative overflow-hidden bg-[#35191F]">
-        <img
-          src={heroFoto.url}
-          alt="Diretoria Acadêmica ELO de Odontologia reunida. Conectar, representar e transformar."
-          fetchPriority="high"
-          className="mx-auto block h-auto max-h-[680px] w-full object-contain object-center"
-        />
-      </section>
-
-      <section className="relative overflow-hidden bg-[#FAF2E8]">
-        <div className="mx-auto grid max-w-7xl gap-6 px-5 py-9 sm:px-8 md:grid-cols-[1.25fr_.75fr] md:items-end md:gap-12 md:px-10 md:py-14">
-          <div>
+      <section aria-label="Apresentação do Diretório Acadêmico ELO" className="overflow-hidden bg-[#FAF2E8]">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-8 sm:px-8 sm:py-12 md:grid-cols-[.9fr_1.1fr] md:gap-10 md:px-10 md:py-14 lg:gap-16">
+          <div className="order-1">
             <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.23em] text-[#7A3B46]">
               <span className="h-px w-8 bg-[#7A3B46]" /> Diretório acadêmico · AFYA UNIGRANRIO
             </p>
-            <h1 className="mt-4 max-w-3xl font-serif text-[2.25rem] font-medium leading-[1.06] tracking-[-.035em] text-[#1D2643] sm:text-5xl lg:text-[3.65rem]">
-              A vida acadêmica se transforma quando caminhamos juntos.
+            <h1 className="mt-4 max-w-xl font-serif text-[2.45rem] font-medium leading-[1.02] tracking-[-.04em] text-[#1D2643] sm:text-5xl lg:text-[4.15rem]">
+              Conectar. Representar. <span className="text-[#7A3B46]">Transformar.</span>
             </h1>
-          </div>
-          <div className="md:pb-1">
-            <p className="max-w-md text-sm leading-7 text-[#59647B]">
-              Somos a representação estudantil da Odontologia AFYA UNIGRANRIO. Um espaço para conectar pessoas, fortalecer iniciativas e tornar a jornada universitária mais participativa.
+            <p className="mt-5 max-w-md text-sm leading-7 text-[#59647B] sm:text-base">
+              Somos a representação estudantil da Odontologia AFYA UNIGRANRIO. Um espaço para aproximar pessoas, fortalecer iniciativas e transformar a experiência universitária.
             </p>
-            <a href="#servicos" className="mt-5 inline-flex items-center gap-3 border-b border-[#7A3B46] pb-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#6D303C] transition-colors hover:text-[#1D2643]">
-              Conheça o portal <ArrowRight className="size-4" />
+            <a href="#servicos" className="mt-6 inline-flex items-center gap-3 border-b border-[#7A3B46] pb-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#6D303C] transition-colors hover:text-[#1D2643]">
+              Explore o portal <ArrowRight className="size-4" />
             </a>
+            <p className="mt-8 hidden text-[9px] font-semibold uppercase tracking-[.2em] text-[#43557E]/65 md:block">Odontologia · Duque de Caxias · RJ</p>
+          </div>
+          <div className="order-2 relative bg-[#35191F]">
+            <img
+              src={heroFoto.url}
+              alt="Diretoria Acadêmica ELO de Odontologia reunida. Conectar, representar e transformar."
+              fetchPriority="high"
+              className="block h-auto max-h-[620px] w-full object-contain object-center"
+            />
           </div>
         </div>
-        <div className="h-1 w-full bg-[#7A3B46]" />
       </section>
 
       <section id="servicos" className="scroll-mt-20 bg-white py-12 sm:py-16">
