@@ -36,6 +36,13 @@
       "when": 1797000000002,
       "tag": "0004_atomic_material_request_submission",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797000000003,
+      "tag": "0005_demo_reservation_rooms",
+      "breakpoints": true
     }
   ]
 }
