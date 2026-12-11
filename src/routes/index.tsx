@@ -58,7 +58,6 @@ function Index() {
           fetchPriority="high"
           className="mx-auto block h-auto max-h-[680px] w-full object-contain object-center"
         />
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#35191F]/20 to-transparent pointer-events-none" />
       </section>
 
       <section className="relative overflow-hidden bg-[#FAF2E8]">
