@@ -15,7 +15,7 @@ export const Route = createFileRoute("/admin")({
 
 const MENU = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/admin/agendamentos", label: "Agendamentos", icon: CalendarClock },
+  { to: "/admin/agendamentos", label: "Reservas de espaços", icon: CalendarClock },
   { to: "/admin/materiais", label: "Banco de materiais", icon: Package },
   { to: "/admin/emprestimos", label: "Empréstimos e devoluções", icon: Repeat },
   { to: "/admin/odonto-day", label: "Odonto Day", icon: Sparkles },
