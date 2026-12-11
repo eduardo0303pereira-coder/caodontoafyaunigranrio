@@ -24,7 +24,7 @@ function Page() {
   <section className="bg-[#1D2643] text-white"><Container className="py-8 sm:py-10">
    <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#B9C7E0]">ELO · espaços acadêmicos</p>
    <h1 className="mt-2 max-w-2xl text-3xl font-extrabold tracking-[-.045em] sm:text-4xl">Encontre o espaço ideal para sua atividade.</h1>
-   <p className="mt-3 max-w-xl text-sm leading-6 text-white/75">Veja os ambientes disponíveis, escolha um horário e envie sua solicitação.</p>
+   <p className="mt-3 max-w-xl text-sm leading-6 text-white/75">Escolha o bloco e a sala, consulte os horários e envie seu pedido.</p>
   </Container></section>
   <Container className="py-6 sm:py-8"><Tabs defaultValue="solicitar">
    <TabsList className="grid h-auto w-full max-w-md grid-cols-2"><TabsTrigger value="solicitar" className="py-2.5">Reservar espaço</TabsTrigger><TabsTrigger value="minhas" className="py-2.5">Minhas reservas</TabsTrigger></TabsList>
@@ -46,13 +46,13 @@ function ReservationRequest(){
  if(spaces.isError)return <div className="rounded-xl border border-[#E7C9C4] bg-[#FFF8F6] p-5 text-sm text-[#8A3D32]"><AlertCircle className="mr-2 inline size-4"/>Não foi possível carregar os espaços. Atualize a página ou tente novamente. <Button variant="outline" size="sm" className="ml-2" onClick={()=>void spaces.refetch()}>Tentar novamente</Button><p className="mt-2 text-xs opacity-80">{errorMessage(spaces.error)}</p></div>;
  if(!spaces.data?.length)return <EmptyState title="Espaços em organização" text="A diretoria ainda está cadastrando os espaços disponíveis para reserva."/>;
  return <div className="grid gap-7 lg:grid-cols-[.9fr_1.1fr]">
-  <section><div className="mb-3 flex items-center justify-between"><div><h2 className="text-lg font-bold text-[#1D2643]">1. Escolha um ambiente</h2><p className="text-xs text-muted-foreground">Selecione uma sala ou laboratório.</p></div><span className="text-xs text-muted-foreground">{spaces.data.length} opções</span></div>
+  <section><div className="mb-3 flex items-center justify-between"><div><h2 className="text-lg font-bold text-[#1D2643]">1. Escolha um ambiente</h2><p className="text-xs text-muted-foreground">Identifique pelo bloco e número da sala.</p></div><span className="text-xs text-muted-foreground">{spaces.data.length} opções</span></div><div className="mb-3 rounded-lg bg-[#F7F5F0] px-3 py-2 text-xs text-[#43557E]">Ambientes e horários ilustrativos para demonstração do sistema.</div>
    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">{spaces.data.map((s:any)=><button key={s.id} onClick={()=>{setSpaceId(s.id);setDay(undefined);setSlotId("");}} className={`group overflow-hidden rounded-xl border text-left transition hover:border-[#9AA8C4] ${spaceId===s.id?"border-[#31487A] bg-[#F5F6F9] ring-1 ring-[#31487A]":"border-border bg-card"}`}>
-    {s.photo_url?<img src={s.photo_url} alt={s.name} className="h-32 w-full object-cover"/>:<div className="grid h-20 place-items-center bg-[#F1F3F7] text-[#43557E]">{s.kind==="laboratorio"?<FlaskConical className="size-7"/>:<Building2 className="size-7"/>}</div>}
-    <div className="p-3.5"><div className="flex items-start justify-between gap-2"><div><span className="text-[10px] font-bold uppercase tracking-wider text-[#657697]">{s.kind==="laboratorio"?"Laboratório":"Sala"}</span><p className="mt-0.5 font-semibold text-[#1D2643]">{s.name}</p></div><span className={`mt-1 size-3 shrink-0 rounded-full ${spaceId===s.id?"bg-[#31487A]":"border border-[#B8C1D0]"}`}/></div>
+    <div className="flex items-center justify-between bg-[#F1F3F7] px-4 py-3 text-[#43557E]"><span className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider">{s.kind==="laboratorio"?<FlaskConical className="size-4"/>:<Building2 className="size-4"/>}{s.kind==="laboratorio"?"Laboratório":"Sala"}</span><span className="rounded-md bg-white px-2 py-1 text-[11px] font-semibold text-[#31487A]">{s.location||"Bloco não informado"}</span></div>
+    <div className="p-3.5"><div className="flex items-start justify-between gap-2"><div><p className="font-semibold text-[#1D2643]">{s.name}</p></div><span className={`mt-1 size-3 shrink-0 rounded-full ${spaceId===s.id?"bg-[#31487A]":"border border-[#B8C1D0]"}`}/></div>
      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">{s.location&&<span><MapPin className="mr-1 inline size-3"/>{s.location}</span>}{s.capacity&&<span><Users className="mr-1 inline size-3"/>Até {s.capacity} pessoas</span>}</div>
      {s.description&&<p className="mt-2 line-clamp-2 text-xs leading-5 text-muted-foreground">{s.description}</p>}
-     {s.equipment&&<p className="mt-2 text-xs text-[#43557E]">Equipamentos: {s.equipment}</p>}
+     
     </div>
    </button>)}</div>
    {space?.rules&&<div className="mt-3 rounded-lg bg-[#F7F5F0] p-3"><p className="text-[10px] font-bold uppercase tracking-wider text-[#43557E]">Orientações de uso</p><p className="mt-1 whitespace-pre-line text-xs leading-5 text-[#43557E]">{space.rules}</p></div>}
