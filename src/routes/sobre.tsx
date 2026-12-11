@@ -13,6 +13,7 @@ import foto0760 from "@/assets/diretoria-0760.jpeg.asset.json";
 import foto0761 from "@/assets/diretoria-0761.jpeg.asset.json";
 import foto0762 from "@/assets/diretoria-0762.jpeg.asset.json";
 import foto0763 from "@/assets/diretoria-0763.jpeg.asset.json";
+import heroFoto from "@/assets/elo-diretoria-capa.jpeg.asset.json";
 import { ArrowDown, ArrowUpRight, BookOpen, Handshake, Users } from "lucide-react";
 
 export const Route = createFileRoute("/sobre")({
@@ -45,23 +46,26 @@ function Page() {
   const photos = new Map((board.data ?? []).map((m) => [m.name.trim().toLocaleLowerCase("pt-BR"), m.photo_url]));
   return (
     <PublicPage>
-      <section className="relative overflow-hidden bg-[#1D2643] text-[#FAF2E8]">
-        <div className="absolute -right-24 -top-32 size-[28rem] rounded-full border border-white/10" />
-        <div className="absolute -right-8 -top-16 size-[20rem] rounded-full border border-white/10" />
-        <Container className="relative py-16 md:py-24">
-          <p className="text-[11px] font-bold uppercase tracking-[.28em] text-[#B9C7E0]">ELO · AFYA UNIGRANRIO</p>
-          <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-.045em] text-white md:text-6xl">Conectar.<br />Representar.<br /><span className="text-[#D8C7B9]">Transformar.</span></h1>
-          <p className="mt-6 max-w-xl text-sm leading-7 text-white/70 md:text-base">Conheça o Centro Acadêmico de Odontologia e as pessoas que compõem a diretoria do ELO.</p>
-          <a href="#diretoria" className="mt-9 inline-flex items-center gap-3 border-b border-[#D8C7B9]/70 pb-2 text-xs font-bold uppercase tracking-[.16em] text-[#FAF2E8] hover:text-white">Conheça a diretoria <ArrowDown className="size-4" /></a>
-        </Container>
+      <section aria-label="Apresentação do Centro Acadêmico ELO" className="w-full bg-white p-0">
+        <div className="grid w-full overflow-hidden bg-[#1D2643] text-white md:grid-cols-[.88fr_1.12fr]">
+          <div className="flex flex-col justify-center px-6 py-7 sm:px-10 sm:py-9 lg:px-14 lg:py-12">
+            <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#B9C7E0]">ELO · AFYA UNIGRANRIO</p>
+            <h1 className="mt-3 max-w-[520px] text-[2.35rem] font-extrabold leading-[1.02] tracking-[-.055em] text-white sm:text-5xl lg:text-[3.9rem]">Conheça quem representa você.</h1>
+            <p className="mt-4 text-xs font-semibold uppercase tracking-[.16em] text-white/65">Centro Acadêmico de Odontologia · Duque de Caxias</p>
+            <a href="#diretoria" className="mt-7 inline-flex w-fit items-center gap-2 border-b border-white/40 pb-2 text-[10px] font-bold uppercase tracking-[.14em] text-white hover:border-white">Nossa diretoria <ArrowDown className="size-3.5" /></a>
+          </div>
+          <div className="relative bg-[#101522]">
+            <img src={heroFoto.url} alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="block h-auto w-full object-contain" />
+          </div>
+        </div>
       </section>
 
-      <section className="bg-[#F7F5F0] py-16 md:py-20">
+      <section className="bg-[#F7F5F0] py-9 sm:py-12">
         <Container>
           <div className="grid gap-10 md:grid-cols-[.7fr_1.3fr] md:gap-20">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[.22em] text-[#43557E]">Sobre nós</p>
-              <h2 className="mt-4 max-w-sm text-3xl font-semibold leading-tight text-[#1D2643] md:text-4xl">Um espaço de voz e participação estudantil.</h2>
+              <h2 className="mt-2 max-w-sm text-2xl font-bold tracking-[-.04em] text-[#1D2643] sm:text-3xl">Um espaço de voz e participação estudantil.</h2>
             </div>
             <div className="max-w-2xl">
               <p className="text-base leading-8 text-[#43506B]">O Centro Acadêmico de Odontologia da AFYA UNIGRANRIO é uma representação dos estudantes do curso. O ELO reúne uma diretoria dedicada à representação discente e à aproximação entre os estudantes e a vida acadêmica.</p>
@@ -88,12 +92,12 @@ function Page() {
         </Container>
       </section>
 
-      <section id="diretoria" className="bg-white py-16 md:py-20">
+      <section id="diretoria" className="bg-white py-8 sm:py-10">
         <Container>
           <div className="flex flex-col justify-between gap-5 border-b border-[#E7E2DA] pb-8 md:flex-row md:items-end">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[.22em] text-[#43557E]">Quem faz acontecer</p>
-              <h2 className="mt-3 text-3xl font-semibold text-[#1D2643] md:text-4xl">Nossa diretoria</h2>
+              <h2 className="mt-3 text-[26px] font-semibold leading-[1.12] tracking-[-.045em] text-[#1D2643] sm:text-3xl">Nossa diretoria</h2>
               <p className="mt-3 max-w-xl text-sm leading-6 text-[#697184]">Conheça os integrantes e suas funções na gestão do ELO.</p>
             </div>
             <span className="text-xs font-semibold uppercase tracking-[.16em] text-[#7B8190]">10 integrantes</span>
