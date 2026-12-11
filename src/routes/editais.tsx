@@ -8,6 +8,8 @@ import { PostItem } from "@/components/site/PostItem";
 import { supabase } from "@/lib/portal";
 import { seo } from "@/lib/seo";
 import { POST_CATEGORIES } from "@/lib/content-keys";
+import heroFoto from "@/assets/elo-diretoria-capa.jpeg.asset.json";
+
 
 
 export const Route = createFileRoute("/editais")({
@@ -31,17 +33,27 @@ function Page() {
   const list = (data.data ?? []).filter((p) => (!cat || p.category === cat) && (!term || `${p.title} ${p.body ?? ""}`.toLowerCase().includes(term)));
   return (
     <PublicPage>
-      <PageHeader eyebrow="Transparência" title="Editais e Comunicados" description="Publicações oficiais da diretoria, organizadas por categoria e data." />
-      <Container className="py-10">
+      <section aria-label="Editais e Comunicados" className="w-full bg-white p-0">
+        <div className="grid w-full overflow-hidden bg-[#1D2643] text-white md:grid-cols-[.88fr_1.12fr]">
+          <div className="flex flex-col justify-center px-6 py-7 sm:px-10 sm:py-9 lg:px-14 lg:py-12">
+            <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#B9C7E0]">TRANSPARÊNCIA · INFORMAÇÃO OFICIAL</p>
+            <h1 className="mt-3 max-w-[520px] text-[2.35rem] font-extrabold leading-[1.02] tracking-[-.055em] text-white sm:text-5xl lg:text-[3.9rem]">Editais e Comunicados</h1>
+            <p className="mt-4 max-w-md text-xs leading-6 text-white/70 sm:text-sm">Publicações oficiais da diretoria, organizadas por categoria e data.</p>
+          </div>
+          <div className="relative bg-[#101522]"><img src={heroFoto.url} alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="block h-auto w-full object-contain" /></div>
+        </div>
+      </section>
+
+      <Container className="bg-[#F7F5F0] py-8 sm:py-10">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input aria-label="Pesquisar publicações" placeholder="Pesquisar publicações…" defaultValue={q ?? ""} className="h-11 pl-9"
+          <Input aria-label="Pesquisar publicações" placeholder="Pesquisar publicações…" defaultValue={q ?? ""} className="h-11 rounded-md border-[#1D2643]/15 bg-white pl-9"
             onChange={(e) => navigate({ to: ".", search: (p) => ({ ...p, q: e.target.value || undefined }), replace: true })} />
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           {[undefined, ...POST_CATEGORIES].map((c) => (
             <button key={c ?? "all"} onClick={() => navigate({ to: ".", search: (p) => ({ ...p, cat: c }) })}
-              className={`rounded-full border px-3.5 py-1.5 text-sm ${cat === c ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-primary/40"}`}>
+              className={`rounded-md border px-3.5 py-1.5 text-xs font-semibold ${cat === c ? "border-[#1D2643] bg-[#1D2643] text-white" : "border-[#1D2643]/15 bg-white text-[#31487A] hover:border-[#43557E]/50"}`}>
               {c ?? "Todas"}
             </button>
           ))}
