@@ -1,57 +1,115 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { PublicPage, PageHeader, Container, EmptyState } from "@/components/site/PublicPage";
-import { useSiteContent } from "@/lib/use-content";
-import { ABOUT_KEYS } from "@/lib/content-keys";
+import { PublicPage, Container } from "@/components/site/PublicPage";
 import { supabase } from "@/lib/portal";
 import { seo } from "@/lib/seo";
+import { ArrowDown, ArrowUpRight, BookOpen, Handshake, Users } from "lucide-react";
 
 export const Route = createFileRoute("/sobre")({
-  head: () => seo("Sobre o Centro Acadêmico", "História, missão, valores e diretoria do Centro Acadêmico de Odontologia da AFYA UNIGRANRIO."),
+  head: () => seo("Sobre o Centro Acadêmico", "Conheça o Centro Acadêmico de Odontologia da AFYA UNIGRANRIO e sua diretoria."),
   component: Page,
 });
 
+const team = [
+  { name: "Thaynna Leite", role: "Presidente" },
+  { name: "Eduardo Pereira", role: "Vice-presidente" },
+  { name: "Júlia Galvão", role: "Secretária" },
+  { name: "Nathaly Galvão", role: "Secretária" },
+  { name: "Barbara Simões", role: "Tesoureira" },
+  { name: "Kauã Assis", role: "Tesoureiro" },
+  { name: "Renan Diego", role: "Relações Públicas" },
+  { name: "Maria Clara", role: "Relações Socioculturais" },
+  { name: "Lorrayne Mamprim", role: "Relações Empresa-Escola" },
+  { name: "Giovanna Gigot", role: "Representante Discente no Colegiado" },
+];
+
 function Page() {
-  const c = useSiteContent();
   const board = useQuery({
     queryKey: ["board"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("board_members").select("*").order("sort_order");
+      const { data, error } = await supabase.from("board_members").select("name, photo_url");
       if (error) throw error;
-      return data;
+      return data ?? [];
     },
   });
-  const sections = ABOUT_KEYS.filter((k) => (c.data?.[k.key] ?? "").trim());
+  const photos = new Map((board.data ?? []).map((m) => [m.name.trim().toLocaleLowerCase("pt-BR"), m.photo_url]));
   return (
     <PublicPage>
-      <PageHeader eyebrow="Institucional" title="Sobre o Centro Acadêmico" description="Representação estudantil do curso de Odontologia da AFYA UNIGRANRIO – Duque de Caxias." />
-      <Container className="py-10">
-        {sections.length === 0 && !c.isLoading && <EmptyState title="Conteúdo em preparação" text="A diretoria publicará aqui a história, missão e valores do Centro Acadêmico." />}
-        <div className="grid gap-6 md:grid-cols-2">
-          {sections.map((s) => (
-            <section key={s.key} className={`rounded-lg border border-border bg-card p-6 ${s.key === "about_history" ? "md:col-span-2" : ""}`}>
-              <h2 className="text-2xl font-semibold text-navy">{s.label}</h2>
-              <p className="mt-2 whitespace-pre-line text-muted-foreground">{c.data?.[s.key]}</p>
-            </section>
-          ))}
-        </div>
-        <section className="mt-14">
-          <h2 className="text-3xl font-semibold text-navy">Diretoria</h2>
-          <div className="mt-6">
-            {(board.data ?? []).length === 0 ? <EmptyState title="Composição da diretoria em breve" /> : (
-              <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-                {(board.data ?? []).map((m) => (
-                  <div key={m.id} className="rounded-lg border border-border bg-card p-4 text-center">
-                    {m.photo_url ? <img src={m.photo_url} alt={m.name} loading="lazy" className="mx-auto size-24 rounded-full object-cover" /> : <span className="mx-auto block size-24 rounded-full bg-accent" />}
-                    <p className="mt-3 font-semibold text-navy">{m.name}</p>
-                    <p className="text-sm text-muted-foreground">{m.position}</p>
-                  </div>
-                ))}
-              </div>
-            )}
+      <section className="relative overflow-hidden bg-[#1D2643] text-[#FAF2E8]">
+        <div className="absolute -right-24 -top-32 size-[28rem] rounded-full border border-white/10" />
+        <div className="absolute -right-8 -top-16 size-[20rem] rounded-full border border-white/10" />
+        <Container className="relative py-16 md:py-24">
+          <p className="text-[11px] font-bold uppercase tracking-[.28em] text-[#B9C7E0]">ELO · AFYA UNIGRANRIO</p>
+          <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-.045em] text-white md:text-6xl">Conectar.<br />Representar.<br /><span className="text-[#D8C7B9]">Transformar.</span></h1>
+          <p className="mt-6 max-w-xl text-sm leading-7 text-white/70 md:text-base">Conheça o Centro Acadêmico de Odontologia e as pessoas que compõem a diretoria do ELO.</p>
+          <a href="#diretoria" className="mt-9 inline-flex items-center gap-3 border-b border-[#D8C7B9]/70 pb-2 text-xs font-bold uppercase tracking-[.16em] text-[#FAF2E8] hover:text-white">Conheça a diretoria <ArrowDown className="size-4" /></a>
+        </Container>
+      </section>
+
+      <section className="bg-[#F7F5F0] py-16 md:py-20">
+        <Container>
+          <div className="grid gap-10 md:grid-cols-[.7fr_1.3fr] md:gap-20">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[.22em] text-[#43557E]">Sobre nós</p>
+              <h2 className="mt-4 max-w-sm text-3xl font-semibold leading-tight text-[#1D2643] md:text-4xl">Um espaço de voz e participação estudantil.</h2>
+            </div>
+            <div className="max-w-2xl">
+              <p className="text-base leading-8 text-[#43506B]">O Centro Acadêmico de Odontologia da AFYA UNIGRANRIO é uma representação dos estudantes do curso. O ELO reúne uma diretoria dedicada à representação discente e à aproximação entre os estudantes e a vida acadêmica.</p>
+              <p className="mt-5 text-base leading-8 text-[#43506B]">Este espaço apresenta a composição da diretoria e facilita o acesso às iniciativas, informações e canais de contato do Centro Acadêmico.</p>
+            </div>
           </div>
-        </section>
-      </Container>
+          <div className="mt-14 grid gap-4 md:grid-cols-3">
+            <div className="border-t-2 border-[#31487A] bg-white p-6">
+              <Users className="size-6 text-[#31487A]" />
+              <h3 className="mt-5 text-lg font-semibold text-[#1D2643]">Representação</h3>
+              <p className="mt-2 text-sm leading-6 text-[#5C6475]">Dar espaço à participação e às demandas dos estudantes.</p>
+            </div>
+            <div className="border-t-2 border-[#31487A] bg-white p-6">
+              <Handshake className="size-6 text-[#31487A]" />
+              <h3 className="mt-5 text-lg font-semibold text-[#1D2643]">Conexão</h3>
+              <p className="mt-2 text-sm leading-6 text-[#5C6475]">Aproximar a comunidade acadêmica e fortalecer o diálogo.</p>
+            </div>
+            <div className="border-t-2 border-[#31487A] bg-white p-6">
+              <BookOpen className="size-6 text-[#31487A]" />
+              <h3 className="mt-5 text-lg font-semibold text-[#1D2643]">Vida acadêmica</h3>
+              <p className="mt-2 text-sm leading-6 text-[#5C6475]">Compartilhar iniciativas, oportunidades e informações do curso.</p>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section id="diretoria" className="bg-white py-16 md:py-20">
+        <Container>
+          <div className="flex flex-col justify-between gap-5 border-b border-[#E7E2DA] pb-8 md:flex-row md:items-end">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[.22em] text-[#43557E]">Quem faz acontecer</p>
+              <h2 className="mt-3 text-3xl font-semibold text-[#1D2643] md:text-4xl">Nossa diretoria</h2>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-[#697184]">Conheça os integrantes e suas funções na gestão do ELO.</p>
+            </div>
+            <span className="text-xs font-semibold uppercase tracking-[.16em] text-[#7B8190]">10 integrantes</span>
+          </div>
+          <div className="mt-9 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-6">
+            {team.map((member, index) => {
+              const photo = photos.get(member.name.toLocaleLowerCase("pt-BR"));
+              return (
+                <article key={member.name} className="group min-w-0">
+                  <div className="aspect-[4/5] overflow-hidden bg-[#F1EEE8]">
+                    {photo ? <img src={photo} alt={member.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" /> : (
+                      <div className="flex h-full w-full items-center justify-center bg-[#E9E5DE] text-3xl font-semibold tracking-tight text-[#31487A]">{member.name.split(" ").map((part) => part[0]).slice(0,2).join("")}</div>
+                    )}
+                  </div>
+                  <p className="mt-4 text-base font-semibold leading-snug text-[#1D2643]">{member.name}</p>
+                  <p className="mt-1 min-h-10 text-[11px] font-semibold uppercase leading-5 tracking-[.12em] text-[#68738B]">{member.role}</p>
+                </article>
+              );
+            })}
+          </div>
+          <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#E7E2DA] pt-7 sm:flex-row sm:items-center">
+            <p className="max-w-lg text-sm leading-6 text-[#697184]">Quer falar com o Centro Acadêmico? Estamos disponíveis pelos nossos canais oficiais.</p>
+            <a href="/contato" className="inline-flex items-center gap-2 text-sm font-bold text-[#31487A] hover:text-[#1D2643]">Entre em contato <ArrowUpRight className="size-4" /></a>
+          </div>
+        </Container>
+      </section>
     </PublicPage>
   );
 }
