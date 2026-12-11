@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project routing
+- Keep administrative child pages in `src/routes/admin.<section>.tsx` and the dashboard in `src/routes/admin.index.tsx`, so file-based routing registers every sidebar destination beneath the staff layout.

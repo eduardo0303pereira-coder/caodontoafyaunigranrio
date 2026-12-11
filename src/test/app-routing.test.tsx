@@ -14,4 +14,25 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it.each([
+    ["/admin", "/admin/"],
+    ["/admin/agendamentos", "/admin/agendamentos"],
+    ["/admin/configuracoes", "/admin/configuracoes"],
+    ["/admin/diretoria", "/admin/diretoria"],
+    ["/admin/editais", "/admin/editais"],
+    ["/admin/emprestimos", "/admin/emprestimos"],
+    ["/admin/eventos", "/admin/eventos"],
+    ["/admin/inscricoes", "/admin/inscricoes"],
+    ["/admin/ligas", "/admin/ligas"],
+    ["/admin/materiais", "/admin/materiais"],
+    ["/admin/odonto-day", "/admin/odonto-day"],
+  ])("matches %s inside the staff layout", (path, routeId) => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes(path);
+
+    expect(matches.at(-1)?.routeId).toBe(routeId);
+    expect(matches.map((match) => match.routeId)).toContain("/admin");
+  });
 });
