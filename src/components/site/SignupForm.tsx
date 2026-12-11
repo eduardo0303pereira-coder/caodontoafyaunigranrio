@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { errorMessage } from "@/lib/portal";
 
-export type Extra = { name: string; label: string; type?: "text" | "textarea" | "number" | "select" | "date" | "time" | "counter"; required?: boolean; min?: number; max?: number; options?: { value: string; label: string }[] };
+export type Extra = { name: string; label: string; type?: "text" | "textarea" | "number" | "select" | "date" | "time" | "counter"; required?: boolean; min?: number; max?: number; defaultValue?: string; options?: { value: string; label: string }[] };
 export type SignupValues = { name: string; email: string; registration: string; phone: string } & Record<string, string>;
 
 /** Shared identification form used by every public submission. */
@@ -89,7 +89,7 @@ export function SignupForm({
             <Textarea id={x.name} name={x.name} required={x.required} rows={3} />
           </div>
         ) : (
-          <Field key={x.name} label={x.label} name={x.name} type={x.type ?? "text"} required={x.required} min={x.min} max={x.max} />
+          <Field key={x.name} label={x.label} name={x.name} type={x.type ?? "text"} required={x.required} min={x.min} max={x.max} defaultValue={x.defaultValue} />
         ),
       )}
       {err && <p className="text-sm text-destructive" role="alert">{err}</p>}
@@ -100,14 +100,14 @@ export function SignupForm({
   );
 }
 
-function Field({ label, name, type = "text", required, min, max }: { label: string; name: string; type?: string; required?: boolean | undefined; min?: number | undefined; max?: number | undefined }) {
+function Field({ label, name, type = "text", required, min, max, defaultValue }: { label: string; name: string; type?: string; required?: boolean | undefined; min?: number | undefined; max?: number | undefined; defaultValue?: string | undefined }) {
   return (
     <div className="grid gap-1.5">
       <Label htmlFor={name}>
         {label}
         {required && <span className="text-destructive"> *</span>}
       </Label>
-      <Input id={name} name={name} type={type} required={required} min={min} max={max} className="h-11" />
+      <Input id={name} name={name} type={type} required={required} min={min} max={max} defaultValue={defaultValue} className="h-11" />
     </div>
   );
 }
