@@ -11,6 +11,8 @@ import { PublicPage, Container, EmptyState, StatusPill } from "@/components/site
 import { SignupForm } from "@/components/site/SignupForm";
 import { supabase, fmtDate, fmtTime, fmtDateTime, errorMessage } from "@/lib/portal";
 import { seo } from "@/lib/seo";
+import heroFoto from "@/assets/elo-diretoria-capa.jpeg.asset.json";
+
 
 export const Route = createFileRoute("/agendamentos")({
   head: () => seo("Reservas de espaços", "Consulte salas e laboratórios e solicite uma reserva para atividades acadêmicas."),
@@ -19,13 +21,12 @@ export const Route = createFileRoute("/agendamentos")({
 const db = supabase as any;
 function Page() {
  return <PublicPage>
-  <section className="w-full bg-[#1D2643] text-white">
+  <section className="w-full bg-white p-0"><div className="grid w-full overflow-hidden bg-[#1D2643] text-white md:grid-cols-[.88fr_1.12fr]"><div className="flex flex-col justify-center px-6 py-7 sm:px-10 sm:py-9 lg:px-14 lg:py-12">
    <Container className="px-6 py-7 sm:px-10 sm:py-9 lg:px-14">
     <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#B9C7E0]">ELO · espaços acadêmicos</p>
     <h1 className="mt-3 max-w-[620px] text-[2rem] font-extrabold leading-[1.04] tracking-[-.05em] text-white sm:text-4xl">Solicite um espaço para sua atividade.</h1>
     <p className="mt-3 max-w-xl text-xs leading-5 text-white/70 sm:text-sm">Informe os detalhes da atividade. A diretoria avaliará o pedido e definirá a sala ou o laboratório adequado.</p>
-   </Container>
-  </section>
+   </div><div className="relative bg-[#101522]"><img src={heroFoto.url} alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="block h-auto w-full object-contain"/></div></div></section>
   <section className="bg-[#F7F5F0] py-5 sm:py-7">
    <Container>
     <Tabs defaultValue="solicitar">
