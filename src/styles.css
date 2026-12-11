@@ -67,7 +67,7 @@
   --color-slate-blue: var(--slate-blue);
   --color-success: var(--success);
   --color-warning: var(--warning);
-  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -133,8 +133,9 @@
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3 {
-    font-family: var(--font-serif);
-    letter-spacing: -0.01em;
+    font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.035em;
+    font-weight: 600;
   }
 }
 
