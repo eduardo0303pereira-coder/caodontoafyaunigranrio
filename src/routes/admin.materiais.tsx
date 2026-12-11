@@ -1,12 +1,50 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState, type ReactNode } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Plus, Pencil, Trash2, Package, ClipboardList, Check, X, FileText, ExternalLink } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { StatusPill } from "@/components/site/PublicPage";
+import { supabase, logAction, errorMessage } from "@/lib/portal";
+import { toast } from "sonner";
 
-export const Route = createFileRoute("/admin/materiais")({ component: Page });
-
-function Page() {
-  return (
-    <div>
-      <h1 className="text-3xl font-semibold text-navy">Banco de materiais</h1>
-      <p className="mt-2 text-muted-foreground">Gerenciamento desta seção em construção.</p>
-    </div>
-  );
+export const Route=createFileRoute("/admin/materiais")({component:Page});
+const db=supabase as any;
+type Material={id:string;name:string;description:string|null;category_id:string|null;photo_url:string|null;quantity_total:number;quantity_available:number;conditions:string|null;unavailable:boolean;material_categories?:{name:string}|null};
+function Page(){
+ const qc=useQueryClient();const [edit,setEdit]=useState<any>(null);const [busy,setBusy]=useState(false);const [proofUrl,setProofUrl]=useState<string|null>(null);
+ const materials=useQuery({queryKey:["admin","materials"],queryFn:async()=>{const{data,error}=await db.from("materials").select("*,material_categories(name)").order("name");if(error)throw error;return data as Material[];}});
+ const categories=useQuery({queryKey:["admin","material-categories"],queryFn:async()=>{const{data,error}=await db.from("material_categories").select("*").order("name");if(error)throw error;return data??[];}});
+ const requests=useQuery({queryKey:["admin","material-requests"],queryFn:async()=>{const{data,error}=await db.from("material_requests").select("*,material_request_items(*)").order("created_at",{ascending:false});if(error)throw error;return data??[];}});
+ async function refresh(){await qc.invalidateQueries({queryKey:["admin"]});}
+ async function save(){if(!edit?.name?.trim())return toast.error("Informe o nome do material.");setBusy(true);const p={name:edit.name.trim(),description:edit.description||null,category_id:edit.category_id||null,quantity_total:Number(edit.quantity_total||0),quantity_available:Number(edit.quantity_available||0),conditions:edit.conditions||null,unavailable:!!edit.unavailable,photo_url:edit.photo_url||null};const r=edit.id?await db.from("materials").update(p).eq("id",edit.id):await db.from("materials").insert(p);setBusy(false);if(r.error)return toast.error(errorMessage(r.error));await logAction(edit.id?"editou":"cadastrou","material",p.name);toast.success("Material salvo.");setEdit(null);await refresh();}
+ async function remove(m:Material){if(!confirm("Excluir este material do estoque?"))return;const{error}=await db.from("materials").delete().eq("id",m.id);if(error)return toast.error(errorMessage(error));toast.success("Material excluído.");await refresh();}
+ async function setStatus(r:any,status:string){const{error}=await db.from("material_requests").update({status,reviewed_at:new Date().toISOString()}).eq("id",r.id);if(error)return toast.error(errorMessage(error));await logAction("alterou status","solicitação de materiais",r.protocol||r.id);toast.success("Solicitação atualizada.");await refresh();}
+ async function viewProof(path:string){const{data,error}=await supabase.storage.from("student-proofs").createSignedUrl(path,300);if(error||!data)return toast.error(errorMessage(error));setProofUrl(data.signedUrl);}
+ const pending=(requests.data??[]).filter((r:any)=>["recebido","em_analise"].includes(r.status)).length;
+ return <div className="space-y-8">
+  <header><p className="text-xs font-bold uppercase tracking-[.18em] text-[#43557E]">Gestão de apoio ao estudante</p><h1 className="mt-2 text-3xl font-bold tracking-tight text-[#1D2643]">Banco de Materiais</h1><p className="mt-2 max-w-2xl text-sm text-muted-foreground">Gerencie o estoque e analise os pedidos de materiais enviados pelos estudantes.</p></header>
+  <div className="grid gap-3 sm:grid-cols-3"><Metric label="Materiais cadastrados" value={materials.data?.length??0}/><Metric label="Solicitações recebidas" value={requests.data?.length??0}/><Metric label="Aguardando análise" value={pending}/></div>
+  <Tabs defaultValue="solicitacoes"><TabsList><TabsTrigger value="solicitacoes"><ClipboardList className="mr-2 size-4"/>Solicitações</TabsTrigger><TabsTrigger value="estoque"><Package className="mr-2 size-4"/>Estoque</TabsTrigger></TabsList>
+   <TabsContent value="solicitacoes" className="mt-5 space-y-3">{(requests.data??[]).map((r:any)=><article key={r.id} className="rounded-xl border border-border bg-card p-4">
+    <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="font-semibold text-[#1D2643]">{r.student_name} · {r.admission_type==="prouni"?"PROUNI":r.admission_type==="sisu"?"SISU":"Ampla concorrência"}</p><p className="mt-1 text-xs text-muted-foreground">Matrícula {r.registration} · {r.email} · {r.semester||"Período não informado"}</p><p className="mt-1 text-xs font-semibold text-[#43557E]">Protocolo: {r.protocol||r.id}</p></div><StatusPill tone={r.status==="atendido"?"ok":r.status==="recebido"||r.status==="em_analise"?"warn":"off"}>{r.status}</StatusPill></div>
+    {r.proof_path&&<Button size="sm" variant="outline" className="mt-3" onClick={()=>void viewProof(r.proof_path)}><FileText className="mr-2 size-4"/>Ver comprovante</Button>}
+    <div className="mt-4 grid gap-2 sm:grid-cols-2">{(r.material_request_items??[]).map((i:any)=><div key={i.id} className="rounded-lg bg-[#F5F6F8] p-3"><p className="font-medium text-[#1D2643]">{i.material_name} · {i.quantity} un.</p>{i.details&&<p className="mt-1 text-xs text-muted-foreground">{i.details}</p>}</div>)}</div>
+    {r.notes&&<p className="mt-3 text-sm text-muted-foreground">{r.notes}</p>}
+    {["recebido","em_analise"].includes(r.status)&&<div className="mt-4 flex flex-wrap justify-end gap-2"><Button size="sm" variant="outline" onClick={()=>void setStatus(r,"em_analise")}>Em análise</Button><Button size="sm" variant="outline" onClick={()=>void setStatus(r,"nao_atendido")}>Não atendido</Button><Button size="sm" onClick={()=>void setStatus(r,"atendido")}>Marcar como atendido</Button></div>}
+   </article>)}{requests.data?.length===0&&<div className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">Nenhuma solicitação recebida até o momento.</div>}</TabsContent>
+   <TabsContent value="estoque" className="mt-5"><div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-xl font-bold text-[#1D2643]">Materiais disponíveis</h2><p className="text-sm text-muted-foreground">Cadastre o estoque real para consulta da diretoria.</p></div><Button onClick={()=>setEdit({quantity_total:0,quantity_available:0,unavailable:false})}><Plus className="mr-2 size-4"/>Adicionar material</Button></div>
+    <div className="mt-4 grid gap-3 md:grid-cols-2">{(materials.data??[]).map(m=><article key={m.id} className="flex gap-3 rounded-xl border border-border bg-card p-4">{m.photo_url?<img src={m.photo_url} alt="" className="size-20 rounded-lg object-cover"/>:<div className="grid size-20 shrink-0 place-items-center rounded-lg bg-[#F1F3F7]"><Package className="size-6 text-[#43557E]"/></div>}<div className="min-w-0 flex-1"><p className="font-semibold text-[#1D2643]">{m.name}</p><p className="text-xs text-muted-foreground">{m.material_categories?.name??"Sem categoria"}</p><p className="mt-1 text-sm">{m.quantity_available} disponíveis de {m.quantity_total}</p><div className="mt-2 flex justify-end gap-1"><Button size="sm" variant="outline" onClick={()=>setEdit(m)}><Pencil className="mr-1 size-3"/>Editar</Button><Button size="sm" variant="ghost" onClick={()=>void remove(m)}><Trash2 className="size-4 text-destructive"/></Button></div></div></article>)}{materials.data?.length===0&&<p className="rounded-lg border border-dashed p-6 text-sm text-muted-foreground md:col-span-2">Nenhum material cadastrado. O estoque está vazio até a diretoria inserir os itens reais.</p>}</div>
+   </TabsContent>
+  </Tabs>
+  <Dialog open={!!edit} onOpenChange={o=>!o&&setEdit(null)}><DialogContent className="max-h-[90vh] overflow-y-auto"><DialogHeader><DialogTitle>{edit?.id?"Editar material":"Cadastrar material"}</DialogTitle></DialogHeader>{edit&&<div className="grid gap-3"><Field label="Nome"><Input value={edit.name??""} onChange={e=>setEdit({...edit,name:e.target.value})}/></Field><Field label="Categoria"><Select value={edit.category_id??"none"} onValueChange={v=>setEdit({...edit,category_id:v==="none"?null:v})}><SelectTrigger><SelectValue placeholder="Selecione"/></SelectTrigger><SelectContent><SelectItem value="none">Sem categoria</SelectItem>{(categories.data??[]).map((c:any)=><SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}</SelectContent></Select></Field><Field label="Descrição"><Textarea value={edit.description??""} onChange={e=>setEdit({...edit,description:e.target.value})}/></Field><Field label="Quantidade total"><Input type="number" min="0" value={edit.quantity_total??0} onChange={e=>setEdit({...edit,quantity_total:Number(e.target.value)})}/></Field><Field label="Quantidade disponível"><Input type="number" min="0" max={edit.quantity_total??undefined} value={edit.quantity_available??0} onChange={e=>setEdit({...edit,quantity_available:Number(e.target.value)})}/></Field><Field label="Condições / observações"><Textarea value={edit.conditions??""} onChange={e=>setEdit({...edit,conditions:e.target.value})}/></Field><Field label="URL da foto (opcional)"><Input value={edit.photo_url??""} onChange={e=>setEdit({...edit,photo_url:e.target.value})}/></Field><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={!!edit.unavailable} onChange={e=>setEdit({...edit,unavailable:e.target.checked})}/> Indisponível para atendimento</label><Button disabled={busy} onClick={()=>void save()}>{busy?"Salvando…":"Salvar material"}</Button></div>}</DialogContent></Dialog>
+  <Dialog open={!!proofUrl} onOpenChange={o=>!o&&setProofUrl(null)}><DialogContent><DialogHeader><DialogTitle>Comprovante do estudante</DialogTitle></DialogHeader>{proofUrl&&<div className="space-y-3"><p className="text-sm text-muted-foreground">Link temporário e privado para análise da diretoria.</p><Button onClick={()=>window.open(proofUrl,"_blank","noopener,noreferrer")}><ExternalLink className="mr-2 size-4"/>Abrir documento</Button></div>}</DialogContent></Dialog>
+ </div>;
 }
+function Field({label,children}:{label:string;children:ReactNode}){return <div className="grid gap-1.5"><Label>{label}</Label>{children}</div>;}
+function Metric({label,value}:{label:string;value:number}){return <div className="rounded-xl border border-border bg-card p-4"><p className="text-sm text-muted-foreground">{label}</p><p className="mt-1 text-3xl font-bold text-[#1D2643]">{value}</p></div>;}
