@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, ArrowUpRight, CalendarClock, Package, Sparkles, Mic, Users, FileText } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarClock, Package, Sparkles, Mic, FileText } from "lucide-react";
 import { PublicPage, Container, EmptyState } from "@/components/site/PublicPage";
 import { EventCard } from "@/components/site/EventCard";
 import { PostItem } from "@/components/site/PostItem";
@@ -13,14 +13,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const SERVICES = [
-  { to: "/agendamentos", icon: CalendarClock, title: "Agendamentos", text: "Reserve um horário com o Centro Acadêmico.", number: "01", featured: true },
-  { to: "/materiais", icon: Package, title: "Banco de Materiais", text: "Consulte e solicite materiais para empréstimo.", number: "02", featured: true },
-  { to: "/odonto-day", icon: Sparkles, title: "Odonto Day", text: "Programação, palestrantes e inscrições do evento.", number: "03", featured: true },
-  { to: "/eventos", icon: Mic, title: "Palestras e Eventos", text: "Acompanhe a agenda acadêmica.", number: "04" },
-  { to: "/ligas", icon: Users, title: "Ligas Acadêmicas", text: "Conheça as ligas e oportunidades.", number: "05" },
-  { to: "/editais", icon: FileText, title: "Editais e Comunicados", text: "Avisos oficiais e prazos importantes.", number: "06" },
-] as const;
+
 
 function Index() {
   const events = useQuery({
@@ -70,8 +63,8 @@ function Index() {
           </div>
           <div className="absolute inset-y-0 right-0 w-full md:relative md:w-auto">
             <img src={heroFoto.url} alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[center_35%] opacity-55 md:opacity-100" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#101522] via-[#101522]/65 to-transparent md:from-[#101522]/80 md:via-[#101522]/15 md:to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#101522]/85 to-transparent md:h-52" />
+            <div className="absolute inset-0 bg-[#101522]/25" />
+            
             <div className="absolute bottom-7 left-6 right-6 flex items-end justify-between border-t border-white/35 pt-4 text-[9px] font-bold uppercase tracking-[.18em] text-white/85 sm:left-10 sm:right-10 md:bottom-8">
               <span>Diretoria acadêmica ELO</span><span>Duque de Caxias · RJ</span>
             </div>
