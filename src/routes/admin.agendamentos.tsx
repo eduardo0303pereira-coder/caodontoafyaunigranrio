@@ -23,16 +23,16 @@ function Page(){
  const bookings=useQuery({queryKey:["admin","space-bookings"],queryFn:async()=>{const{data,error}=await db.from("bookings").select("*,slot:availability_slots(*,space:reservation_spaces(*))").order("created_at",{ascending:false});if(error)throw error;return(data??[]).filter((b:any)=>b.slot?.space_id);}});
  async function refresh(){await qc.invalidateQueries({queryKey:["admin"]});await qc.invalidateQueries({queryKey:["reservation-spaces"]});await qc.invalidateQueries({queryKey:["reservation-slots"]});}
  async function saveSpace(){
-  if(!spaceEdit?.name?.trim()||!spaceEdit.kind)return toast.error("Informe nome e tipo do espaço.");
+  if(!spaceEdit?.name?.trim()||!spaceEdit.kind)return void toast.error("Informe nome e tipo do espaço.");
   setBusy(true);
   const p={name:spaceEdit.name.trim(),kind:spaceEdit.kind,description:spaceEdit.description||null,location:spaceEdit.location||null,capacity:spaceEdit.capacity?Number(spaceEdit.capacity):null,rules:spaceEdit.rules||null,equipment:spaceEdit.equipment||null,active:spaceEdit.active??true};
   const r=spaceEdit.id?await db.from("reservation_spaces").update(p).eq("id",spaceEdit.id):await db.from("reservation_spaces").insert(p);
-  setBusy(false);if(r.error)return toast.error(errorMessage(r.error));
+  setBusy(false);if(r.error)return void toast.error(errorMessage(r.error));
   await logAction(spaceEdit.id?"editou":"cadastrou","espaço de reserva",p.name);toast.success("Espaço salvo.");setSpaceEdit(null);await refresh();
  }
  async function saveSlot(){
-  if(!slotEdit?.space_id||!slotEdit.starts_at||!slotEdit.ends_at)return toast.error("Preencha espaço, início e término.");
-  if(new Date(slotEdit.ends_at)<=new Date(slotEdit.starts_at))return toast.error("O término precisa ser posterior ao início.");
+  if(!slotEdit?.space_id||!slotEdit.starts_at||!slotEdit.ends_at)return void toast.error("Preencha espaço, início e término.");
+  if(new Date(slotEdit.ends_at)<=new Date(slotEdit.starts_at))return void toast.error("O término precisa ser posterior ao início.");
   setBusy(true);
   const start=new Date(slotEdit.starts_at);const end=new Date(slotEdit.ends_at);
   const base={service:"reserva de espaço",space_id:slotEdit.space_id,capacity:Number(slotEdit.capacity||1),blocked:slotEdit.blocked??false,notes:slotEdit.notes||null};
@@ -42,12 +42,12 @@ function Page(){
    const count=slotEdit.repeatWeekly?4:1;
    for(let i=0;i<count;i++){const a=new Date(start);const b=new Date(end);a.setDate(a.getDate()+7*i);b.setDate(b.getDate()+7*i);const r=await db.from("availability_slots").insert({...base,starts_at:a.toISOString(),ends_at:b.toISOString()});if(r.error){error=r.error;break;}}
   }
-  setBusy(false);if(error)return toast.error(errorMessage(error));
+  setBusy(false);if(error)return void toast.error(errorMessage(error));
   await logAction(slotEdit.id?"editou":"criou","horário de reserva",start.toISOString());toast.success(slotEdit.id?"Horário atualizado.":slotEdit.repeatWeekly?"4 horários semanais criados.":"Horário criado.");setSlotEdit(null);await refresh();
  }
- async function status(b:any,value:string){const{error}=await db.from("bookings").update({status:value,reviewed_at:new Date().toISOString()}).eq("id",b.id);if(error)return toast.error(errorMessage(error));await logAction("alterou status","reserva",b.code+" · "+value);toast.success("Solicitação atualizada.");await refresh();}
- async function removeSpace(s:Space){if(!confirm("Excluir este espaço? Só será possível se não houver horários vinculados."))return;const{error}=await db.from("reservation_spaces").delete().eq("id",s.id);if(error)return toast.error(errorMessage(error));toast.success("Espaço excluído.");await refresh();}
- async function removeSlot(s:any){if(s.booked_count>0)return toast.error("Este horário possui reservas vinculadas.");if(!confirm("Excluir este horário?"))return;const{error}=await db.from("availability_slots").delete().eq("id",s.id);if(error)return toast.error(errorMessage(error));toast.success("Horário excluído.");await refresh();}
+ async function status(b:any,value:string){const{error}=await db.from("bookings").update({status:value,reviewed_at:new Date().toISOString()}).eq("id",b.id);if(error)return void toast.error(errorMessage(error));await logAction("alterou status","reserva",b.code+" · "+value);toast.success("Solicitação atualizada.");await refresh();}
+ async function removeSpace(s:Space){if(!confirm("Excluir este espaço? Só será possível se não houver horários vinculados."))return;const{error}=await db.from("reservation_spaces").delete().eq("id",s.id);if(error)return void toast.error(errorMessage(error));toast.success("Espaço excluído.");await refresh();}
+ async function removeSlot(s:any){if(s.booked_count>0)return void toast.error("Este horário possui reservas vinculadas.");if(!confirm("Excluir este horário?"))return;const{error}=await db.from("availability_slots").delete().eq("id",s.id);if(error)return void toast.error(errorMessage(error));toast.success("Horário excluído.");await refresh();}
  const pending=(bookings.data??[]).filter((b:any)=>b.status==="pendente").length;
  const confirmed=(bookings.data??[]).filter((b:any)=>b.status==="confirmado").length;
  return <div className="space-y-7">

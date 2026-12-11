@@ -50,6 +50,13 @@
       "when": 1797000000004,
       "tag": "0006_reservation_request_details",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797017313042,
+      "tag": "0007_refresh_reservation_schema_cache",
+      "breakpoints": true
     }
   ]
 }

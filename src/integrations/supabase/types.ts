@@ -54,7 +54,10 @@ export type Database = {
           ends_at: string
           id: string
           notes: string | null
+          public_note: string | null
+          recurrence_group: string | null
           service: string
+          space_id: string | null
           starts_at: string
         }
         ComputedFields: never
@@ -66,7 +69,10 @@ export type Database = {
           ends_at: string
           id?: string
           notes?: string | null
+          public_note?: string | null
+          recurrence_group?: string | null
           service: string
+          space_id?: string | null
           starts_at: string
         }
         Update: {
@@ -77,10 +83,21 @@ export type Database = {
           ends_at?: string
           id?: string
           notes?: string | null
+          public_note?: string | null
+          recurrence_group?: string | null
           service?: string
+          space_id?: string | null
           starts_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "availability_slots_space_id_fkey"
+            columns: ["space_id"]
+            isOneToOne: false
+            referencedRelation: "reservation_spaces"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       board_members: {
         Row: {
@@ -112,40 +129,64 @@ export type Database = {
       }
       bookings: {
         Row: {
+          activity: string | null
+          advisor_name: string | null
+          attendees: number | null
+          cancellation_reason: string | null
           code: string
           created_at: string
           email: string
           id: string
           name: string
+          organization: string | null
           phone: string | null
           purpose: string | null
           registration: string
+          review_note: string | null
+          reviewed_at: string | null
           slot_id: string
+          space_responsible: string | null
           status: string
         }
         ComputedFields: never
         Insert: {
+          activity?: string | null
+          advisor_name?: string | null
+          attendees?: number | null
+          cancellation_reason?: string | null
           code?: string
           created_at?: string
           email: string
           id?: string
           name: string
+          organization?: string | null
           phone?: string | null
           purpose?: string | null
           registration: string
+          review_note?: string | null
+          reviewed_at?: string | null
           slot_id: string
+          space_responsible?: string | null
           status?: string
         }
         Update: {
+          activity?: string | null
+          advisor_name?: string | null
+          attendees?: number | null
+          cancellation_reason?: string | null
           code?: string
           created_at?: string
           email?: string
           id?: string
           name?: string
+          organization?: string | null
           phone?: string | null
           purpose?: string | null
           registration?: string
+          review_note?: string | null
+          reviewed_at?: string | null
           slot_id?: string
+          space_responsible?: string | null
           status?: string
         }
         Relationships: [
@@ -446,6 +487,119 @@ export type Database = {
         }
         Relationships: []
       }
+      material_request_items: {
+        Row: {
+          created_at: string
+          details: string | null
+          fulfillment_note: string | null
+          id: string
+          material_id: string | null
+          material_name: string
+          quantity: number
+          quantity_approved: number
+          quantity_delivered: number
+          request_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          details?: string | null
+          fulfillment_note?: string | null
+          id?: string
+          material_id?: string | null
+          material_name: string
+          quantity: number
+          quantity_approved?: number
+          quantity_delivered?: number
+          request_id: string
+        }
+        Update: {
+          created_at?: string
+          details?: string | null
+          fulfillment_note?: string | null
+          id?: string
+          material_id?: string | null
+          material_name?: string
+          quantity?: number
+          quantity_approved?: number
+          quantity_delivered?: number
+          request_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "material_request_items_material_id_fkey"
+            columns: ["material_id"]
+            isOneToOne: false
+            referencedRelation: "materials"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "material_request_items_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "material_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      material_requests: {
+        Row: {
+          admission_type: string
+          created_at: string
+          email: string
+          id: string
+          notes: string | null
+          phone: string | null
+          proof_path: string | null
+          protocol: string
+          registration: string
+          review_note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          semester: string | null
+          status: string
+          student_name: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          admission_type: string
+          created_at?: string
+          email: string
+          id?: string
+          notes?: string | null
+          phone?: string | null
+          proof_path?: string | null
+          protocol?: string
+          registration: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          semester?: string | null
+          status?: string
+          student_name: string
+          updated_at?: string
+        }
+        Update: {
+          admission_type?: string
+          created_at?: string
+          email?: string
+          id?: string
+          notes?: string | null
+          phone?: string | null
+          proof_path?: string | null
+          protocol?: string
+          registration?: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          semester?: string | null
+          status?: string
+          student_name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       materials: {
         Row: {
           category_id: string | null
@@ -537,6 +691,52 @@ export type Database = {
         }
         Relationships: []
       }
+      reservation_spaces: {
+        Row: {
+          active: boolean
+          capacity: number | null
+          created_at: string
+          description: string | null
+          equipment: string | null
+          id: string
+          kind: string
+          location: string | null
+          name: string
+          photo_url: string | null
+          rules: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          capacity?: number | null
+          created_at?: string
+          description?: string | null
+          equipment?: string | null
+          id?: string
+          kind: string
+          location?: string | null
+          name: string
+          photo_url?: string | null
+          rules?: string | null
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          capacity?: number | null
+          created_at?: string
+          description?: string | null
+          equipment?: string | null
+          id?: string
+          kind?: string
+          location?: string | null
+          name?: string
+          photo_url?: string | null
+          rules?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       site_content: {
         Row: {
           key: string
@@ -621,6 +821,20 @@ export type Database = {
           status: string
         }[]
       }
+      my_space_bookings: {
+        Args: { _email: string; _registration: string }
+        Returns: {
+          activity: string
+          code: string
+          created_at: string
+          ends_at: string
+          organization: string
+          review_note: string
+          space_name: string
+          starts_at: string
+          status: string
+        }[]
+      }
       submit_booking: {
         Args: {
           _email: string
@@ -629,6 +843,39 @@ export type Database = {
           _purpose: string
           _registration: string
           _slot_id: string
+        }
+        Returns: string
+      }
+      submit_material_request: {
+        Args: {
+          _admission_type: string
+          _email: string
+          _items: Json
+          _notes: string
+          _phone: string
+          _proof_path: string
+          _registration: string
+          _semester: string
+          _student_name: string
+        }
+        Returns: {
+          protocol: string
+          request_id: string
+        }[]
+      }
+      submit_space_booking: {
+        Args: {
+          _activity: string
+          _advisor_name: string
+          _attendees: number
+          _email: string
+          _name: string
+          _organization: string
+          _phone: string
+          _purpose: string
+          _registration: string
+          _slot_id: string
+          _space_responsible: string
         }
         Returns: string
       }

@@ -31,9 +31,9 @@ function Page(){
   const name=String(fd.get("name")||"").trim();
   const email=String(fd.get("email")||"").trim().toLowerCase();
   const registration=String(fd.get("registration")||"").trim();
-  if(!modality)return toast.error("Selecione sua modalidade de ingresso.");
-  if(modality!=="ampla_concorrencia"&&!proof)return toast.error("Anexe o comprovante de ingresso.");
-  if(items.some(i=>!i.name.trim()||!/^\\d+$/.test(i.quantity)||Number(i.quantity)<1))return toast.error("Informe o material e a quantidade.");
+  if(!modality)return void toast.error("Selecione sua modalidade de ingresso.");
+  if(modality!=="ampla_concorrencia"&&!proof)return void toast.error("Anexe o comprovante de ingresso.");
+  if(items.some(i=>!i.name.trim()||!/^\\d+$/.test(i.quantity)||Number(i.quantity)<1))return void toast.error("Informe o material e a quantidade.");
   setBusy(true);
   try{
    let proofPath:string|null=null;

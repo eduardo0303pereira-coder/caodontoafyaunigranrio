@@ -66,7 +66,7 @@ export function SignupForm({
         x.type === "select" ? (
           <div key={x.name} className="grid gap-1.5">
             <Label htmlFor={x.name}>{x.label}{x.required && <span className="text-destructive"> *</span>}</Label>
-            <Select name={x.name} required={x.required} onValueChange={(value) => setExtraValues((current) => ({ ...current, [x.name]: value }))}>
+            <Select name={x.name} required={x.required ?? false} onValueChange={(value) => setExtraValues((current) => ({ ...current, [x.name]: value }))}>
               <SelectTrigger id={x.name} className="h-11"><SelectValue placeholder="Selecione uma opção" /></SelectTrigger>
               <SelectContent>{(x.options ?? []).map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent>
             </Select>
