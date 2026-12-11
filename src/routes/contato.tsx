@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Mail, Phone, Instagram, MapPin, Clock } from "lucide-react";
-import { PublicPage, PageHeader, Container, EmptyState } from "@/components/site/PublicPage";
+import { Mail, Phone, Instagram, MapPin, Clock, ArrowUpRight } from "lucide-react";
+import { PublicPage, Container } from "@/components/site/PublicPage";
 import { useSiteContent } from "@/lib/use-content";
 import { seo } from "@/lib/seo";
 
@@ -21,25 +21,40 @@ function Page() {
   ].filter((i) => i.value);
   return (
     <PublicPage>
-      <PageHeader eyebrow="Fale conosco" title="Contato" description="Canais oficiais de atendimento do Centro Acadêmico." />
-      <Container className="py-10">
-        {items.length === 0 && !c.isLoading ? <EmptyState title="Canais de contato em breve" text="A diretoria publicará aqui os canais oficiais." /> : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="w-full bg-[#1D2643] text-white">
+        <Container className="px-6 py-8 sm:px-10 sm:py-10 lg:px-14">
+          <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#B9C7E0]">ELO · AFYA UNIGRANRIO</p>
+          <h1 className="mt-3 text-[2.35rem] font-extrabold leading-[1.02] tracking-[-.055em] text-white sm:text-4xl lg:text-5xl">Estamos por aqui.</h1>
+          <p className="mt-3 max-w-xl text-xs leading-5 text-white/70 sm:text-sm">Entre em contato com o Centro Acadêmico de Odontologia. Estes são nossos canais oficiais de comunicação.</p>
+        </Container>
+      </section>
+      <section className="bg-[#F7F5F0] py-7 sm:py-10">
+        <Container>
+          <div className="mb-5">
+            <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#43557E]">Canais oficiais</p>
+            <h2 className="mt-1 text-2xl font-bold tracking-[-.04em] text-[#1D2643] sm:text-3xl">Fale com o ELO</h2>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
             {items.map((i) => {
               const inner = (
-                <>
-                  <span className="grid size-11 place-items-center rounded-md bg-accent text-primary"><i.icon className="size-5" /></span>
-                  <p className="mt-4 text-sm text-muted-foreground">{i.label}</p>
-                  <p className="mt-0.5 whitespace-pre-line break-words font-semibold text-navy">{i.value}</p>
-                </>
+                <div className="flex min-h-[104px] items-center gap-4">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-sm bg-[#F0F2F6] text-[#43557E]"><i.icon className="size-5" /></span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[10px] font-bold uppercase tracking-[.15em] text-[#667085]">{i.label}</p>
+                    <p className="mt-1 break-words text-sm font-semibold text-[#1D2643]">{i.value}</p>
+                  </div>
+                  {i.href && <ArrowUpRight className="size-4 shrink-0 text-[#667085]" />}
+                </div>
               );
               return i.href ? (
-                <a key={i.label} href={i.href} target="_blank" rel="noreferrer" className="rounded-lg border border-border bg-card p-6 hover:border-primary/40">{inner}</a>
-              ) : <div key={i.label} className="rounded-lg border border-border bg-card p-6">{inner}</div>;
+                <a key={i.label} href={i.href} target={i.label === "E-mail" ? undefined : "_blank"} rel="noreferrer" className="group border border-[#1D2643]/10 bg-white px-4 py-2 transition-colors hover:border-[#43557E]/40 hover:shadow-sm sm:px-5">{inner}</a>
+              ) : <div key={i.label} className="border border-[#1D2643]/10 bg-white px-4 py-2 sm:px-5">{inner}</div>;
             })}
           </div>
-        )}
-      </Container>
+          <div className="mt-6 border-t border-[#1D2643]/15 pt-4">
+            <p className="text-[10px] font-semibold uppercase tracking-[.16em] text-[#667085]">Centro Acadêmico de Odontologia · AFYA UNIGRANRIO</p>
+          </div>
+        </Container>
+      </section>
     </PublicPage>
-  );
-}
+  );}
