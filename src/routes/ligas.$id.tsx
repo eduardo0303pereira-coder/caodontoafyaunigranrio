@@ -5,7 +5,6 @@ import { PublicPage, Container, Loading, EmptyState, StatusPill } from "@/compon
 import { SignupForm } from "@/components/site/SignupForm";
 import { supabase } from "@/lib/portal";
 import { seo } from "@/lib/seo";
-import heroFoto from "@/assets/elo-diretoria-capa.jpeg.asset.json";
 
 export const Route = createFileRoute("/ligas/$id")({
   head: () => seo("Liga Acadêmica", "Informações e processo seletivo da liga acadêmica."),
