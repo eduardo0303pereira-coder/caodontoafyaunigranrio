@@ -19,7 +19,7 @@ const DIRECTORY = [
   { acronym: "LIASBC", name: "Liga de Saúde Bucal Coletiva", instagram: "liasbc" },
   { acronym: "LAATO", name: "Liga Acadêmica de Anestesiologia", instagram: "laatounigranrio" },
   { acronym: "LAHOF", name: "Liga Acadêmica de Harmonização Orofacial", instagram: "lahof.unigranrio" },
-  { acronym: "LIACOU", name: "Liga Acadêmica de Cirurgia Oral", instagram: "liacounigranio" },
+  { acronym: "LIACO", name: "Liga Acadêmica de Cirurgia Oral", instagram: "liacounigranio" },
   { acronym: "LAORTO", name: "Liga Acadêmica de Ortodontia", instagram: "laortounigrario" },
 ];
 
