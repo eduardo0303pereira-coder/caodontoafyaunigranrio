@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, MapPin, GraduationCap } from "lucide-react";
+import { ArrowUpRight, MapPin, GraduationCap, Mail, Instagram } from "lucide-react";
 import { Brasao } from "./Brasao";
 import { NAV } from "./nav";
 
@@ -22,7 +22,7 @@ export function SiteFooter() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-10 border-t border-white/10 pt-9 sm:grid-cols-2 sm:gap-12 lg:grid-cols-[1.2fr_.8fr] lg:gap-20">
+        <div className="mt-12 grid gap-10 border-t border-white/10 pt-9 sm:grid-cols-2 sm:gap-12 lg:grid-cols-[1.1fr_.9fr_1fr] lg:gap-12">
           <div>
             <span className="mb-4 block h-[3px] w-12 bg-[#6D8FEA]" />
             <h3 className="mb-6 text-sm font-bold uppercase tracking-[.18em] text-white">Navegue pelo portal</h3>
@@ -54,6 +54,22 @@ export function SiteFooter() {
               <p className="pt-1 text-[10px] font-semibold uppercase tracking-[.16em] text-[#B9C7E0]">
                 Conectar · Representar · Transformar
               </p>
+            </div>
+          </div>
+
+          <div>
+            <span className="mb-4 block h-[3px] w-12 bg-[#6D8FEA]" />
+            <h3 className="mb-6 text-sm font-bold uppercase tracking-[.18em] text-white">Fale com o ELO</h3>
+            <div className="space-y-5">
+              <a href="mailto:caodontodc@gmail.com" className="flex items-start gap-3 text-sm text-white/70 transition-colors hover:text-white">
+                <Mail className="mt-0.5 size-5 shrink-0 text-[#6D8FEA]" />
+                <span className="break-all">caodontodc@gmail.com</span>
+              </a>
+              <a href="https://www.instagram.com/caodontodc/" target="_blank" rel="noreferrer" className="flex items-start gap-3 text-sm text-white/70 transition-colors hover:text-white">
+                <Instagram className="mt-0.5 size-5 shrink-0 text-[#6D8FEA]" />
+                <span>@caodontodc</span>
+                <ArrowUpRight className="size-3.5 shrink-0 text-[#8FA9F2]" />
+              </a>
             </div>
           </div>
         </div>
