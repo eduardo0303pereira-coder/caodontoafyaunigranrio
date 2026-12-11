@@ -11,12 +11,12 @@ export const Route = createFileRoute("/ligas/")({
 });
 
 const DIRECTORY = [
-  { acronym: "LIOPED", name: "Liga de Odontopediatria", instagram: "lioped.unigranriodc" },
-  { acronym: "LIOG", name: "Liga de Geriatria", instagram: "liog.unigranrio" },
+  { acronym: "LIOPED", name: "Liga Acadêmica de Odontopediatria", instagram: "lioped.unigranriodc" },
+  { acronym: "LIOG", name: "Liga Acadêmica de Geriatria", instagram: "liog.unigranrio" },
   { acronym: "LAIMP", name: "Liga Acadêmica de Implantodontia", instagram: "laimp.unigranrio" },
-  { acronym: "LEROD", name: "Liga de Estomatologia", instagram: "lerod.unigranrio" },
+  { acronym: "LEROD", name: "Liga Acadêmica de Estomatologia", instagram: "lerod.unigranrio" },
   { acronym: "LADOR", name: "Liga Acadêmica de Dor Orofacial", instagram: "lador.unigranrio_oficial" },
-  { acronym: "LIASBC", name: "Liga de Saúde Bucal Coletiva", instagram: "liasbc" },
+  { acronym: "LIASBC", name: "Liga Acadêmica de Saúde Bucal Coletiva", instagram: "liasbc" },
   { acronym: "LAATO", name: "Liga Acadêmica de Anestesiologia", instagram: "laatounigranrio" },
   { acronym: "LAHOF", name: "Liga Acadêmica de Harmonização Orofacial", instagram: "lahof.unigranrio" },
   { acronym: "LIACO", name: "Liga Acadêmica de Cirurgia Oral", instagram: "liacounigranio" },
