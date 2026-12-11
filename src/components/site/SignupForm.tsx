@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { errorMessage } from "@/lib/portal";
 
-export type Extra = { name: string; label: string; type?: "text" | "textarea" | "number" | "select" | "date" | "time"; required?: boolean; min?: number; max?: number; options?: { value: string; label: string }[] };
+export type Extra = { name: string; label: string; type?: "text" | "textarea" | "number" | "select" | "date" | "time" | "counter"; required?: boolean; min?: number; max?: number; options?: { value: string; label: string }[] };
 export type SignupValues = { name: string; email: string; registration: string; phone: string } & Record<string, string>;
 
 /** Shared identification form used by every public submission. */
@@ -63,7 +63,18 @@ export function SignupForm({
         <Field label="Telefone" name="phone" type="tel" />
       </div>
       {extras.map((x) =>
-        x.type === "select" ? (
+        x.type === "counter" ? (
+          <div key={x.name} className="grid gap-1.5">
+            <Label htmlFor={x.name}>{x.label}{x.required && <span className="text-destructive"> *</span>}</Label>
+            <div className="flex h-12 w-fit items-center overflow-hidden rounded-xl border border-input bg-background">
+              <Button type="button" variant="ghost" className="h-full w-12 rounded-none text-xl" aria-label="Diminuir quantidade" disabled={Number(extraValues[x.name] ?? 0) <= (x.min ?? 0)} onClick={() => setExtraValues(current => ({...current,[x.name]:String(Math.max(x.min ?? 0, Number(current[x.name] ?? 0)-1))}))}>−</Button>
+              <output id={x.name} className="min-w-14 px-2 text-center text-lg font-semibold tabular-nums">{extraValues[x.name] ?? String(x.min ?? 0)}</output>
+              <Button type="button" variant="ghost" className="h-full w-12 rounded-none text-xl" aria-label="Aumentar quantidade" disabled={Number(extraValues[x.name] ?? 0) >= (x.max ?? 200)} onClick={() => setExtraValues(current => ({...current,[x.name]:String(Math.min(x.max ?? 200, Number(current[x.name] ?? 0)+1))}))}>+</Button>
+            </div>
+            <input type="hidden" name={x.name} value={extraValues[x.name] ?? String(x.min ?? 0)} />
+            <p className="text-xs text-muted-foreground">De {x.min ?? 0} até {x.max ?? 200} pessoas.</p>
+          </div>
+        ) : x.type === "select" ? (
           <div key={x.name} className="grid gap-1.5">
             <Label htmlFor={x.name}>{x.label}{x.required && <span className="text-destructive"> *</span>}</Label>
             <Select name={x.name} required={x.required ?? false} onValueChange={(value) => setExtraValues((current) => ({ ...current, [x.name]: value }))}>
