@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, ArrowUpRight, CalendarClock, Package, Sparkles, Mic, Users, FileText, CalendarDays, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarClock, Package, Sparkles, Mic, Users, FileText } from "lucide-react";
 import { PublicPage, Container, EmptyState } from "@/components/site/PublicPage";
 import { EventCard } from "@/components/site/EventCard";
 import { PostItem } from "@/components/site/PostItem";
-import { supabase, registrationState, fmtDateTime } from "@/lib/portal";
+import { supabase, registrationState } from "@/lib/portal";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
