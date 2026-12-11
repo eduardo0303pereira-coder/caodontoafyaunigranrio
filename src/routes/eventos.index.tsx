@@ -4,7 +4,6 @@ import { PublicPage, PageHeader, Container, EmptyState, Loading } from "@/compon
 import { EventCard } from "@/components/site/EventCard";
 import { supabase } from "@/lib/portal";
 import { seo } from "@/lib/seo";
-import heroFoto from "@/assets/elo-diretoria-capa.jpeg.asset.json";
 
 
 export const Route = createFileRoute("/eventos/")({
@@ -33,7 +32,7 @@ function Page() {
             <h1 className="mt-3 max-w-[520px] text-[2.35rem] font-extrabold leading-[1.02] tracking-[-.055em] text-white sm:text-5xl lg:text-[3.9rem]">Palestras e Eventos</h1>
             <p className="mt-4 max-w-md text-xs leading-6 text-white/70 sm:text-sm">Acompanhe as atividades promovidas pelo Centro Acadêmico e faça sua inscrição.</p>
           </div>
-          <div className="relative bg-[#101522]"><img src={heroFoto.url} alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="block h-auto w-full object-contain" /></div>
+          <div className="relative flex min-h-[150px] items-center justify-center overflow-hidden bg-[#31487A] px-6 py-8 text-center sm:min-h-[190px]"><div className="absolute -right-12 -top-16 size-56 rounded-full border border-white/10"></div><div className="absolute -bottom-20 -left-10 size-48 rounded-full border border-white/10"></div><div className="relative"><p className="text-[10px] font-bold uppercase tracking-[.28em] text-white/55">CENTRO ACADÊMICO</p><p className="mt-2 text-5xl font-extrabold tracking-[-.08em] text-white sm:text-6xl">ELO</p><p className="mt-1 text-[10px] font-semibold uppercase tracking-[.2em] text-white/65">Odontologia · AFYA UNIGRANRIO</p></div></div>
         </div>
       </section>
 
