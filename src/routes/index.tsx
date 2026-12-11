@@ -140,7 +140,8 @@ function Index() {
                 <ArrowUpRight className="mb-1 size-5 shrink-0 text-[#31487A] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </div>
             </Link>
-          </div>        </Container>
+          </div>
+        </Container>
       </section>
 
       {(openEvents.length > 0 || (leagues.data ?? []).length > 0) && (
