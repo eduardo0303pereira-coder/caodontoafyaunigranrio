@@ -44,44 +44,22 @@ function Index() {
 
   return (
     <PublicPage>
-      <section aria-label="Apresentação do Diretório Acadêmico ELO" className="bg-white px-2 pb-3 pt-2 sm:px-4 sm:pb-5 sm:pt-4">
-        <div className="relative mx-auto grid min-h-[590px] max-w-[1480px] overflow-hidden bg-[#101522] text-white md:min-h-[650px] md:grid-cols-[.92fr_1.08fr]">
-          <div className="relative z-10 flex flex-col justify-center px-6 pb-36 pt-10 sm:px-10 sm:pb-40 sm:pt-14 lg:px-14 lg:pb-44">
-            <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.25em] text-[#C3D0E7]">
-              <span className="h-px w-8 bg-[#C3D0E7]" /> AFYA UNIGRANRIO · ODONTOLOGIA
-            </p>
-            <h1 className="mt-7 max-w-[650px] text-[2.9rem] font-extrabold leading-[.99] tracking-[-.065em] text-white sm:text-6xl lg:text-[5.25rem]">
-              A força de<br />uma comunidade.<br /><span className="text-[#AFC2E6]">A voz de todos.</span>
+      <section aria-label="Apresentação do Diretório Acadêmico ELO" className="bg-white px-3 py-3 sm:px-5 sm:py-5">
+        <div className="mx-auto grid max-w-[1440px] overflow-hidden bg-[#1D2643] text-white md:min-h-[540px] md:grid-cols-[.88fr_1.12fr]">
+          <div className="flex flex-col justify-center px-6 py-9 sm:px-10 sm:py-12 lg:px-14 lg:py-16">
+            <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#B9C7E0]">AFYA UNIGRANRIO · ODONTOLOGIA</p>
+            <h1 className="mt-5 max-w-[520px] text-[2.5rem] font-extrabold leading-[1.04] tracking-[-.055em] text-white sm:text-5xl lg:text-[4.35rem]">
+              Conectar.<br />Representar.<br /><span className="text-[#B9C7E0]">Transformar.</span>
             </h1>
-            <p className="mt-6 max-w-md text-sm leading-7 text-white/70 sm:text-base">
-              O Centro Acadêmico conecta estudantes, representa ideias e cria oportunidades para transformar a experiência na Odontologia.
+            <p className="mt-5 max-w-md text-sm leading-6 text-white/75 sm:text-base sm:leading-7">
+              A representação dos estudantes de Odontologia AFYA UNIGRANRIO.
             </p>
-            <a href="#servicos" className="mt-7 inline-flex w-fit items-center gap-5 bg-[#31487A] px-5 py-3.5 text-[10px] font-extrabold uppercase tracking-[.16em] text-white transition-colors hover:bg-[#43557E]">
-              Explore o portal <ArrowRight className="size-4" />
+            <a href="#servicos" className="mt-7 inline-flex w-fit items-center gap-4 bg-[#31487A] px-5 py-3.5 text-[10px] font-bold uppercase tracking-[.14em] text-white transition-colors hover:bg-[#43557E]">
+              Conheça o portal <ArrowRight className="size-4" />
             </a>
-            <p className="mt-8 text-[9px] font-bold uppercase tracking-[.2em] text-white/40">Conectar · Representar · Transformar</p>
           </div>
-          <div className="absolute inset-y-0 right-0 w-full md:relative md:w-auto">
-            <img src={heroFoto.url} alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[center_35%] opacity-55 md:opacity-100" />
-            <div className="absolute inset-0 bg-[#101522]/25" />
-            
-            <div className="absolute bottom-7 left-6 right-6 flex items-end justify-between border-t border-white/35 pt-4 text-[9px] font-bold uppercase tracking-[.18em] text-white/85 sm:left-10 sm:right-10 md:bottom-8">
-              <span>Diretoria acadêmica ELO</span><span>Duque de Caxias · RJ</span>
-            </div>
-          </div>
-          <div className="absolute bottom-0 left-0 right-0 z-20 grid grid-cols-3 gap-px bg-white/15 md:left-8 md:right-8">
-            <Link to="/agendamentos" className="group flex min-h-[86px] flex-col justify-between bg-[#F8F7F3] p-3 text-[#1D2643] transition-colors hover:bg-[#E8EDF5] sm:min-h-[102px] sm:p-4">
-              <span className="text-[8px] font-extrabold uppercase tracking-[.17em] text-[#65728D]">01 · Serviço</span>
-              <span className="flex items-center justify-between gap-1 text-[11px] font-bold sm:text-sm">Agendamentos <ArrowUpRight className="size-4 shrink-0" /></span>
-            </Link>
-            <Link to="/materiais" className="group flex min-h-[86px] flex-col justify-between bg-[#E8EDF5] p-3 text-[#1D2643] transition-colors hover:bg-white sm:min-h-[102px] sm:p-4">
-              <span className="text-[8px] font-extrabold uppercase tracking-[.17em] text-[#65728D]">02 · Acervo</span>
-              <span className="flex items-center justify-between gap-1 text-[11px] font-bold sm:text-sm">Banco de Materiais <ArrowUpRight className="size-4 shrink-0" /></span>
-            </Link>
-            <Link to="/odonto-day" className="group flex min-h-[86px] flex-col justify-between bg-[#31487A] p-3 text-white transition-colors hover:bg-[#43557E] sm:min-h-[102px] sm:p-4">
-              <span className="text-[8px] font-extrabold uppercase tracking-[.17em] text-white/65">03 · Encontro</span>
-              <span className="flex items-center justify-between gap-1 text-[11px] font-bold sm:text-sm">Odonto Day <ArrowUpRight className="size-4 shrink-0" /></span>
-            </Link>
+          <div className="relative aspect-[4/3] min-h-[260px] bg-[#101522] md:aspect-auto md:min-h-[540px]">
+            <img src={heroFoto.url} alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-center" />
           </div>
         </div>
       </section>
