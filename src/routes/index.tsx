@@ -7,6 +7,7 @@ import { EventCard } from "@/components/site/EventCard";
 import { PostItem } from "@/components/site/PostItem";
 import { supabase, registrationState } from "@/lib/portal";
 import { seo } from "@/lib/seo";
+import heroFoto from "@/assets/elo-diretoria-capa.jpeg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => seo("Início", "Portal do Centro Acadêmico de Odontologia da AFYA UNIGRANRIO – Duque de Caxias: agendamentos, materiais, eventos, ligas e comunicados."),
@@ -53,7 +54,7 @@ function Index() {
     <PublicPage>
       <section aria-label="Diretoria acadêmica ELO" className="overflow-hidden bg-[#35191F]">
         <img
-          src="/images/elo-diretoria.jpeg"
+          src={heroFoto.url}
           alt="Diretoria Acadêmica ELO de Odontologia reunida, com a mensagem Conectar, Representar, Transformar."
           fetchPriority="high"
           className="mx-auto block h-auto max-h-[820px] w-full object-contain object-center"
