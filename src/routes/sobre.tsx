@@ -72,23 +72,7 @@ function Page() {
               <p className="mt-5 text-base leading-8 text-[#43506B]">Este espaço apresenta a composição da diretoria e facilita o acesso às iniciativas, informações e canais de contato do Centro Acadêmico.</p>
             </div>
           </div>
-          <div className="mt-14 grid gap-4 md:grid-cols-3">
-            <div className="border-t-2 border-[#31487A] bg-white p-6">
-              <Users className="size-6 text-[#31487A]" />
-              <h3 className="mt-5 text-lg font-semibold text-[#1D2643]">Representação</h3>
-              <p className="mt-2 text-sm leading-6 text-[#5C6475]">Dar espaço à participação e às demandas dos estudantes.</p>
-            </div>
-            <div className="border-t-2 border-[#31487A] bg-white p-6">
-              <Handshake className="size-6 text-[#31487A]" />
-              <h3 className="mt-5 text-lg font-semibold text-[#1D2643]">Conexão</h3>
-              <p className="mt-2 text-sm leading-6 text-[#5C6475]">Aproximar a comunidade acadêmica e fortalecer o diálogo.</p>
-            </div>
-            <div className="border-t-2 border-[#31487A] bg-white p-6">
-              <BookOpen className="size-6 text-[#31487A]" />
-              <h3 className="mt-5 text-lg font-semibold text-[#1D2643]">Vida acadêmica</h3>
-              <p className="mt-2 text-sm leading-6 text-[#5C6475]">Compartilhar iniciativas, oportunidades e informações do curso.</p>
-            </div>
-          </div>
+
         </Container>
       </section>
 
