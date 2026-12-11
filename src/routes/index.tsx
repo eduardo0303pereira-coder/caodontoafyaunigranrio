@@ -75,7 +75,7 @@ function Index() {
               fetchPriority="high"
               className="absolute inset-0 h-full w-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#1D2643]/35 via-transparent to-transparent md:from-[#1D2643]/15" />
+            <div className="absolute inset-0 bg-[#1D2643]/10" />
             <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between border-t border-white/45 pt-3 text-[9px] font-bold uppercase tracking-[.2em] text-white sm:bottom-6 sm:left-7 sm:right-7">
               <span>ELO · Diretoria acadêmica</span><span>Conectar · Representar · Transformar</span>
             </div>
