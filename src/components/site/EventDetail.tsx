@@ -16,7 +16,7 @@ export function EventDetail({ e, queryKey }: { e: Row<"events">; queryKey: unkno
   return (
     <>
       <section className="w-full bg-white p-0">
-        <div className="grid w-full overflow-hidden bg-[#1D2643] text-white md:grid-cols-[.88fr_1.12fr]">
+        <div className={`grid w-full overflow-hidden bg-[#1D2643] text-white ${e.cover_url ? "md:grid-cols-[.88fr_1.12fr]" : "md:grid-cols-1"}`}>
           <div className="flex flex-col justify-center px-6 py-7 sm:px-10 sm:py-9 lg:px-14 lg:py-12">
             {e.edition && <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#B9C7E0]">{e.edition}</p>}
             <h1 className="mt-3 max-w-[520px] text-[2.2rem] font-extrabold leading-[1.02] tracking-[-.055em] text-white sm:text-5xl">{e.title}</h1>
@@ -28,8 +28,7 @@ export function EventDetail({ e, queryKey }: { e: Row<"events">; queryKey: unkno
               {e.registration_deadline && <span className="flex items-center gap-2"><Clock className="size-4" /> Inscrições até {fmtDateTime(e.registration_deadline)}</span>}
             </div>
           </div>
-          <div className="relative bg-[#101522]">
-            {e.cover_url ? <img src={e.cover_url} alt={`Imagem de capa de ${e.title}`} fetchPriority="high" className="block h-auto max-h-[440px] w-full object-cover" /> : <div className="relative flex min-h-[150px] items-center justify-center overflow-hidden bg-[#31487A] px-6 py-8 text-center sm:min-h-[190px]"><div className="absolute -right-12 -top-16 size-56 rounded-full border border-white/10"></div><div className="absolute -bottom-20 -left-10 size-48 rounded-full border border-white/10"></div><div className="relative"><p className="text-[10px] font-bold uppercase tracking-[.28em] text-white/55">CENTRO ACADÊMICO</p><p className="mt-2 text-5xl font-extrabold tracking-[-.08em] text-white sm:text-6xl">ELO</p><p className="mt-1 text-[10px] font-semibold uppercase tracking-[.2em] text-white/65">Odontologia · AFYA UNIGRANRIO</p></div></div>}
+          {e.cover_url && <div className="relative bg-[#101522]"><img src={e.cover_url} alt={`Imagem de capa de ${e.title}`} fetchPriority="high" className="block h-auto max-h-[440px] w-full object-cover" /></div>}
           </div>
         </div>
       </section>
