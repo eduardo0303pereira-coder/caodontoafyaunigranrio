@@ -4,6 +4,8 @@ import { ArrowUpRight, Instagram } from "lucide-react";
 import { PublicPage, PageHeader, Container, Loading } from "@/components/site/PublicPage";
 import { supabase } from "@/lib/portal";
 import { seo } from "@/lib/seo";
+import heroFoto from "@/assets/elo-diretoria-capa.jpeg.asset.json";
+
 
 export const Route = createFileRoute("/ligas/")({
   head: () => seo("Ligas Acadêmicas", "Conheça as ligas acadêmicas de Odontologia da AFYA UNIGRANRIO."),
@@ -35,8 +37,18 @@ function Page() {
 
   return (
     <PublicPage>
-      <PageHeader eyebrow="Ensino, pesquisa e extensão" title="Ligas Acadêmicas" description="Conheça as ligas de Odontologia da AFYA UNIGRANRIO, suas áreas de atuação e atividades." />
-      <Container className="py-8 sm:py-10">
+      <section aria-label="Ligas Acadêmicas" className="w-full bg-white p-0">
+        <div className="grid w-full overflow-hidden bg-[#1D2643] text-white md:grid-cols-[.88fr_1.12fr]">
+          <div className="flex flex-col justify-center px-6 py-7 sm:px-10 sm:py-9 lg:px-14 lg:py-12">
+            <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#B9C7E0]">ENSINO · PESQUISA · EXTENSÃO</p>
+            <h1 className="mt-3 max-w-[520px] text-[2.35rem] font-extrabold leading-[1.02] tracking-[-.055em] text-white sm:text-5xl lg:text-[3.9rem]">Ligas Acadêmicas</h1>
+            <p className="mt-4 max-w-md text-xs leading-6 text-white/70 sm:text-sm">Conheça as ligas de Odontologia da AFYA UNIGRANRIO, suas áreas de atuação e atividades.</p>
+          </div>
+          <div className="relative bg-[#101522]"><img src={heroFoto.url} alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="block h-auto w-full object-contain" /></div>
+        </div>
+      </section>
+
+      <Container className="bg-[#F7F5F0] py-8 sm:py-10">
         <div className="mb-6 flex items-end justify-between gap-4 border-b border-[#1D2643]/15 pb-4">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#43557E]">Nossa comunidade</p>
