@@ -4,6 +4,8 @@ import { PublicPage, PageHeader, Container, EmptyState, Loading } from "@/compon
 import { EventCard } from "@/components/site/EventCard";
 import { supabase } from "@/lib/portal";
 import { seo } from "@/lib/seo";
+import heroFoto from "@/assets/elo-diretoria-capa.jpeg.asset.json";
+
 
 export const Route = createFileRoute("/eventos/")({
   head: () => seo("Palestras e Eventos", "Palestras, cursos e eventos acadêmicos do Centro Acadêmico de Odontologia, com inscrição on-line."),
@@ -24,12 +26,22 @@ function Page() {
   const past = (q.data ?? []).filter((e) => e.starts_at && new Date(e.starts_at) < now);
   return (
     <PublicPage>
-      <PageHeader eyebrow="Agenda acadêmica" title="Palestras e Eventos" description="Acompanhe as atividades promovidas pelo Centro Acadêmico e faça sua inscrição." />
-      <Container className="space-y-12 py-10">
+      <section aria-label="Palestras e Eventos" className="w-full bg-white p-0">
+        <div className="grid w-full overflow-hidden bg-[#1D2643] text-white md:grid-cols-[.88fr_1.12fr]">
+          <div className="flex flex-col justify-center px-6 py-7 sm:px-10 sm:py-9 lg:px-14 lg:py-12">
+            <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#B9C7E0]">AGENDA ACADÊMICA · ELO</p>
+            <h1 className="mt-3 max-w-[520px] text-[2.35rem] font-extrabold leading-[1.02] tracking-[-.055em] text-white sm:text-5xl lg:text-[3.9rem]">Palestras e Eventos</h1>
+            <p className="mt-4 max-w-md text-xs leading-6 text-white/70 sm:text-sm">Acompanhe as atividades promovidas pelo Centro Acadêmico e faça sua inscrição.</p>
+          </div>
+          <div className="relative bg-[#101522]"><img src={heroFoto.url} alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="block h-auto w-full object-contain" /></div>
+        </div>
+      </section>
+
+      <Container className="space-y-10 bg-[#F7F5F0] py-8 sm:py-10">
         {q.isLoading ? <Loading /> : (
           <>
             <section>
-              <h2 className="text-3xl font-semibold text-navy">Próximos eventos</h2>
+              <h2 className="text-[26px] font-semibold leading-[1.12] tracking-[-.045em] text-[#1D2643] sm:text-3xl">Próximos eventos</h2>
               <div className="mt-6">
                 {upcoming.length === 0 ? <EmptyState title="Nenhum evento futuro publicado" /> : (
                   <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{upcoming.map((e) => <EventCard key={e.id} e={e} />)}</div>
