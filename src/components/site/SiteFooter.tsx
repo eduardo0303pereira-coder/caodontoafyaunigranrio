@@ -7,17 +7,17 @@ export function SiteFooter() {
   return (
     <footer className="bg-[#11182D] text-[#FAF2E8]">
       <div className="mx-auto w-full max-w-7xl px-6 pb-7 pt-12 sm:px-8 sm:pt-14">
-        <div className="mx-auto flex max-w-xl flex-col items-center text-center">
-          <Link to="/" aria-label="Página inicial do Centro Acadêmico de Odontologia" className="grid size-[76px] place-items-center bg-[#FAF2E8] p-3">
-            <Brasao className="size-full" />
+        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <Link to="/" aria-label="Página inicial do Centro Acadêmico de Odontologia" className="inline-flex items-center justify-center gap-4 sm:gap-6">
+            <Brasao className="size-[76px] shrink-0 object-contain brightness-0 invert sm:size-24" />
+            <span className="h-16 w-px shrink-0 bg-white/70 sm:h-20" />
+            <span className="text-left">
+              <span className="block text-[15px] font-extrabold uppercase leading-[1.05] tracking-[-.025em] text-white sm:text-2xl">Centro Acadêmico de</span>
+              <span className="mt-0.5 block text-[19px] font-extrabold uppercase leading-[1.05] tracking-[-.025em] text-white sm:text-3xl">Odontologia</span>
+              <span className="mt-2 block text-[8px] font-semibold uppercase tracking-[.18em] text-[#D5DDF0] sm:text-[10px]">AFYA UNIGRANRIO · DUQUE DE CAXIAS</span>
+            </span>
           </Link>
-          <h2 className="mt-5 text-xl font-semibold leading-tight tracking-[-.03em] text-white sm:text-2xl">
-            Centro Acadêmico de Odontologia
-          </h2>
-          <p className="mt-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#B9C7E0]">
-            AFYA UNIGRANRIO · Duque de Caxias
-          </p>
-          <p className="mt-5 max-w-md text-xs leading-6 text-white/60 sm:text-sm">
+          <p className="mt-6 max-w-md text-xs leading-6 text-white/60 sm:text-sm">
             Representação estudantil, informação e oportunidades para a comunidade acadêmica de Odontologia.
           </p>
         </div>
