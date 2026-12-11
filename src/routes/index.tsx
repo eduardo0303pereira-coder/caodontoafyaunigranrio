@@ -58,8 +58,8 @@ function Index() {
               Conheça o portal <ArrowRight className="size-4" />
             </a>
           </div>
-          <div className="relative aspect-[4/3] min-h-[260px] bg-[#101522] md:aspect-auto md:min-h-[540px]">
-            <img src={heroFoto.url} alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-center" />
+          <div className="relative bg-[#101522]">
+            <img src={heroFoto.url} alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="block h-auto w-full object-contain" />
           </div>
         </div>
       </section>
