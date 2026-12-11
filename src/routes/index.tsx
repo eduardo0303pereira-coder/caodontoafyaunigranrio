@@ -51,30 +51,34 @@ function Index() {
 
   return (
     <PublicPage>
-      <section aria-label="Apresentação do Diretório Acadêmico ELO" className="overflow-hidden bg-[#FAF2E8]">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-8 sm:px-8 sm:py-12 md:grid-cols-[.9fr_1.1fr] md:gap-10 md:px-10 md:py-14 lg:gap-16">
-          <div className="order-1">
-            <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.23em] text-[#7A3B46]">
-              <span className="h-px w-8 bg-[#7A3B46]" /> Diretório acadêmico · AFYA UNIGRANRIO
+      <section aria-label="Apresentação do Diretório Acadêmico ELO" className="bg-white px-3 pb-7 pt-3 sm:px-5 sm:pb-10 sm:pt-5">
+        <div className="relative mx-auto grid max-w-[1440px] overflow-hidden bg-[#1D2643] text-white md:min-h-[510px] md:grid-cols-[.82fr_1.18fr]">
+          <div className="relative z-10 flex flex-col justify-center px-6 py-9 sm:px-10 sm:py-12 lg:px-14 lg:py-16">
+            <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-[#B9C7E0]">
+              <span className="h-px w-8 bg-[#B9C7E0]" /> Diretório acadêmico · AFYA UNIGRANRIO
             </p>
-            <h1 className="mt-4 max-w-xl font-serif text-[2.45rem] font-medium leading-[1.02] tracking-[-.04em] text-[#1D2643] sm:text-5xl lg:text-[4.15rem]">
-              Conectar. Representar. <span className="text-[#7A3B46]">Transformar.</span>
+            <h1 className="mt-6 max-w-xl text-[2.55rem] font-extrabold leading-[1.04] tracking-[-.055em] text-white sm:text-5xl lg:text-[4.4rem]">
+              Conectar.<br />Representar.<br /><span className="text-[#AFC2E6]">Transformar.</span>
             </h1>
-            <p className="mt-5 max-w-md text-sm leading-7 text-[#59647B] sm:text-base">
-              Somos a representação estudantil da Odontologia AFYA UNIGRANRIO. Um espaço para aproximar pessoas, fortalecer iniciativas e transformar a experiência universitária.
+            <p className="mt-5 max-w-md text-sm leading-7 text-white/75 sm:text-base">
+              A voz dos estudantes de Odontologia. Um espaço para aproximar pessoas, fortalecer iniciativas e transformar a experiência universitária.
             </p>
-            <a href="#servicos" className="mt-6 inline-flex items-center gap-3 border-b border-[#7A3B46] pb-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#6D303C] transition-colors hover:text-[#1D2643]">
+            <a href="#servicos" className="mt-7 inline-flex w-fit items-center gap-4 bg-[#31487A] px-5 py-3 text-[10px] font-bold uppercase tracking-[.16em] text-white transition-colors hover:bg-[#43557E]">
               Explore o portal <ArrowRight className="size-4" />
             </a>
-            <p className="mt-8 hidden text-[9px] font-semibold uppercase tracking-[.2em] text-[#43557E]/65 md:block">Odontologia · Duque de Caxias · RJ</p>
+            <p className="mt-8 text-[9px] font-semibold uppercase tracking-[.2em] text-white/50">Odontologia · Duque de Caxias · RJ</p>
           </div>
-          <div className="order-2 relative bg-[#35191F]">
+          <div className="relative min-h-[320px] bg-[#31487A] sm:min-h-[420px] md:min-h-full">
             <img
               src={heroFoto.url}
               alt="Diretoria Acadêmica ELO de Odontologia reunida. Conectar, representar e transformar."
               fetchPriority="high"
-              className="block h-auto max-h-[620px] w-full object-contain object-center"
+              className="absolute inset-0 h-full w-full object-cover object-center"
             />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#1D2643]/35 via-transparent to-transparent md:from-[#1D2643]/15" />
+            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between border-t border-white/45 pt-3 text-[9px] font-bold uppercase tracking-[.2em] text-white sm:bottom-6 sm:left-7 sm:right-7">
+              <span>ELO · Diretoria acadêmica</span><span>Conectar · Representar · Transformar</span>
+            </div>
           </div>
         </div>
       </section>
