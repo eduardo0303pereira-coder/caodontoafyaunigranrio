@@ -9,6 +9,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { supabase, errorMessage } from "@/lib/portal";
 import { seo } from "@/lib/seo";
 import { toast } from "sonner";
+import heroFoto from "@/assets/elo-diretoria-capa.jpeg.asset.json";
+
 
 export const Route=createFileRoute("/materiais/")({
   head:()=>seo("Banco de Materiais","Solicite materiais de apoio para sua formação em Odontologia."),
@@ -57,13 +59,13 @@ function Page(){
  }
 
  return <PublicPage>
-  <section className="bg-[#1D2643] text-white"><Container className="py-8 sm:py-10">
+  <section className="w-full bg-white p-0"><div className="grid w-full overflow-hidden bg-[#1D2643] text-white md:grid-cols-[.88fr_1.12fr]"><div className="flex flex-col justify-center px-6 py-7 sm:px-10 sm:py-9 lg:px-14 lg:py-12">
    <p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#B9C7E0]">Apoio ao estudante</p>
    <h1 className="mt-2 text-3xl font-extrabold tracking-[-.04em] sm:text-4xl">Banco de Materiais</h1>
    <p className="mt-2 max-w-xl text-sm text-white/75">Peça os materiais que precisa para sua formação. É rápido e a diretoria analisa seu pedido.</p>
-  </Container></section>
-  <Container className="max-w-3xl py-6 sm:py-8">
-   <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
+  </div><div className="relative bg-[#101522]"><img src={heroFoto.url} alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="block h-auto w-full object-contain"/></div></div></section>
+  <Container className="max-w-3xl bg-[#F7F5F0] py-6 sm:py-8">
+   <div className="rounded-md border border-[#1D2643]/10 bg-white p-4 sm:p-6">
     {done?<div className="py-7 text-center"><CheckCircle2 className="mx-auto size-10 text-success"/><h2 className="mt-3 text-xl font-bold text-[#1D2643]">Pedido enviado!</h2><p className="mt-2 text-sm text-muted-foreground">A diretoria vai analisar sua solicitação.</p><p className="mt-3 text-xs text-muted-foreground">Protocolo</p><p className="font-mono text-lg font-bold">{done}</p></div>:<>
      <div className="mb-5"><h2 className="text-lg font-bold text-[#1D2643]">Preencha seus dados</h2><p className="text-xs text-muted-foreground">Campos com * são obrigatórios.</p></div>
      <form onSubmit={submit} className="grid gap-5">
