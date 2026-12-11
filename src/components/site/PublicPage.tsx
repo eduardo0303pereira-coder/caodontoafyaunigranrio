@@ -4,8 +4,8 @@ import { SiteFooter } from "./SiteFooter";
 
 export function PublicPage({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-[#C5D5D7] md:px-5 md:py-5">
-      <div className="mx-auto flex min-h-screen max-w-[1440px] flex-col bg-white shadow-[0_12px_50px_rgba(29,38,67,.10)]">
+    <div className="min-h-screen w-full bg-white">
+      <div className="flex min-h-screen w-full flex-col bg-white">
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
