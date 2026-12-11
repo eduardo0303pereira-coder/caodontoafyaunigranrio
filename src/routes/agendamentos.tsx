@@ -11,7 +11,6 @@ import { PublicPage, Container, EmptyState, StatusPill } from "@/components/site
 import { SignupForm } from "@/components/site/SignupForm";
 import { supabase, fmtDate, fmtTime, fmtDateTime, errorMessage } from "@/lib/portal";
 import { seo } from "@/lib/seo";
-import heroFoto from "@/assets/elo-diretoria-capa.jpeg.asset.json";
 
 
 export const Route = createFileRoute("/agendamentos")({
@@ -26,7 +25,7 @@ function Page() {
     <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#B9C7E0]">ELO · espaços acadêmicos</p>
     <h1 className="mt-3 max-w-[620px] text-[2rem] font-extrabold leading-[1.04] tracking-[-.05em] text-white sm:text-4xl">Solicite um espaço para sua atividade.</h1>
     <p className="mt-3 max-w-xl text-xs leading-5 text-white/70 sm:text-sm">Informe os detalhes da atividade. A diretoria avaliará o pedido e definirá a sala ou o laboratório adequado.</p>
-   </div><div className="relative bg-[#101522]"><img src={heroFoto.url} alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="block h-auto w-full object-contain"/></div></div></section>
+   </div><div className="relative flex min-h-[150px] items-center justify-center overflow-hidden bg-[#31487A] px-6 py-8 text-center sm:min-h-[190px]"><div className="absolute -right-12 -top-16 size-56 rounded-full border border-white/10"></div><div className="absolute -bottom-20 -left-10 size-48 rounded-full border border-white/10"></div><div className="relative"><p className="text-[10px] font-bold uppercase tracking-[.28em] text-white/55">CENTRO ACADÊMICO</p><p className="mt-2 text-5xl font-extrabold tracking-[-.08em] text-white sm:text-6xl">ELO</p><p className="mt-1 text-[10px] font-semibold uppercase tracking-[.2em] text-white/65">Odontologia · AFYA UNIGRANRIO</p></div></div></div></section>
   <section className="bg-[#F7F5F0] py-5 sm:py-7">
    <Container>
     <Tabs defaultValue="solicitar">
