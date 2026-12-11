@@ -4,9 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { errorMessage } from "@/lib/portal";
 
-export type Extra = { name: string; label: string; type?: "text" | "textarea" | "number"; required?: boolean; min?: number; max?: number };
+export type Extra = { name: string; label: string; type?: "text" | "textarea" | "number" | "select"; required?: boolean; min?: number; max?: number; options?: { value: string; label: string }[] };
 export type SignupValues = { name: string; email: string; registration: string; phone: string } & Record<string, string>;
 
 /** Shared identification form used by every public submission. */
@@ -61,7 +62,16 @@ export function SignupForm({
         <Field label="Telefone" name="phone" type="tel" />
       </div>
       {extras.map((x) =>
-        x.type === "textarea" ? (
+        x.type === "select" ? (
+          <div key={x.name} className="grid gap-1.5">
+            <Label htmlFor={x.name}>{x.label}{x.required && <span className="text-destructive"> *</span>}</Label>
+            <Select name={x.name} required={x.required} onValueChange={(value) => { const input = document.querySelector<HTMLInputElement>(`input[name="${x.name}"]`); if (input) input.value = value; }}>
+              <SelectTrigger id={x.name} className="h-11"><SelectValue placeholder="Selecione uma opção" /></SelectTrigger>
+              <SelectContent>{(x.options ?? []).map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent>
+            </Select>
+            <input type="hidden" name={x.name} />
+          </div>
+        ) : x.type === "textarea" ? (
           <div key={x.name} className="grid gap-1.5">
             <Label htmlFor={x.name}>{x.label}</Label>
             <Textarea id={x.name} name={x.name} required={x.required} rows={3} />
