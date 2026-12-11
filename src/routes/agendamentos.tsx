@@ -43,7 +43,7 @@ function ReservationRequest(){
    {name:"activity",label:"O que será realizado?",type:"select",required:true,options:[{value:"palestra",label:"Palestra"},{value:"hands-on",label:"Hands-on / atividade prática"},{value:"estudos",label:"Grupo de estudos"},{value:"reuniao",label:"Reunião de liga acadêmica"},{value:"outro",label:"Outra atividade"}]},
    {name:"preferred_date",label:"Data desejada",type:"date",required:true},
    {name:"preferred_time",label:"Horário desejado",type:"time",required:true},
-   {name:"attendees",label:"Quantidade de pessoas",type:"number",required:true,min:1,max:300},
+   {name:"attendees",label:"Quantidade de pessoas",type:"select",required:true,options:Array.from({length:201},(_,i)=>({value:String(i),label:String(i)}))},
    {name:"purpose",label:"Descreva a atividade e a estrutura necessária",type:"textarea",required:true},
    {name:"organization",label:"Liga acadêmica / organização",required:true},
    {name:"advisor_name",label:"Professor(a) orientador(a)",required:true},
