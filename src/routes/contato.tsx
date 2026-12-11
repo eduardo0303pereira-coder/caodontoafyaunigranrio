@@ -13,9 +13,9 @@ function Page() {
   const c = useSiteContent();
   const v = (k: string) => (c.data?.[k] ?? "").trim();
   const items = [
-    { icon: Mail, label: "E-mail", value: v("contact_email"), href: v("contact_email") ? `mailto:${v("contact_email")}` : undefined },
+    { icon: Mail, label: "E-mail", value: v("contact_email") || "caodontodc@gmail.com", href: `mailto:${v("contact_email") || "caodontodc@gmail.com"}` },
     { icon: Phone, label: "Telefone / WhatsApp", value: v("contact_phone"), href: v("contact_phone") ? `https://wa.me/${v("contact_phone").replace(/\D/g, "")}` : undefined },
-    { icon: Instagram, label: "Instagram", value: v("contact_instagram") ? `@${v("contact_instagram")}` : "", href: v("contact_instagram") ? `https://instagram.com/${v("contact_instagram")}` : undefined },
+    { icon: Instagram, label: "Instagram", value: v("contact_instagram") ? `@${v("contact_instagram")}` : "@caodontodc", href: "https://www.instagram.com/caodontodc/" },
     { icon: MapPin, label: "Endereço", value: v("contact_address") },
     { icon: Clock, label: "Atendimento", value: v("contact_hours") },
   ].filter((i) => i.value);
