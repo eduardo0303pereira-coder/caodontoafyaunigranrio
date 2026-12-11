@@ -48,15 +48,13 @@ function Page(){
     if(error)throw error;
     proofPath=path;
    }
-   const {data,error}=await db.from("material_requests").insert({
-    student_name:name,email,registration,phone:phone||null,semester:semester||null,
-    admission_type:modality,proof_path:proofPath,notes:notes||null,status:"recebido"
-   }).select("id,protocol").single();
+   const {data,error}=await db.rpc("submit_material_request",{
+    _student_name:name,_email:email,_registration:registration,_phone:phone||null,
+    _semester:semester||null,_admission_type:modality,_proof_path:proofPath,
+    _notes:notes||null,_items:items.map(i=>({name:i.name.trim(),quantity:Number(i.quantity),details:i.details.trim()||null}))
+   });
    if(error)throw error;
-   const rows=items.map(i=>({request_id:data.id,material_name:i.name.trim(),quantity:Number(i.quantity),details:i.details.trim()||null}));
-   const result=await db.from("material_request_items").insert(rows);
-   if(result.error)throw result.error;
-   setDone(data.protocol||data.id);
+   setDone(data?.[0]?.protocol||"Recebido");
   }catch(err){toast.error(errorMessage(err));}
   finally{setBusy(false);}
  }
