@@ -49,7 +49,7 @@ function ReservationRequest(){
    {name:"advisor_name",label:"Professor(a) orientador(a)",required:true},
    {name:"space_responsible",label:"Responsável pela atividade",required:true}
   ]} onSubmit={async v=>{
-   const{data,error}=await db.rpc("submit_space_request",{_name:v.name,_email:v.email,_registration:v.registration,_phone:v.phone,_organization:v.organization,_activity:v.activity,_attendees:Number(v.attendees),_purpose:v.purpose,_advisor_name:v.advisor_name,_space_responsible:v.space_responsible,_preferred_date:v.preferred_date,_preferred_time:v.preferred_time});
+   const{data,error}=await db.rpc("submit_space_request",{_name:v.name,_email:v.email,_registration:v.registration,_phone:v.phone,_organization:v["organization"],_activity:v["activity"],_attendees:Number(v["attendees"]),_purpose:v["purpose"],_advisor_name:v["advisor_name"],_space_responsible:v["space_responsible"],_preferred_date:v["preferred_date"],_preferred_time:v["preferred_time"]});
    if(error)throw error;return data;
   }} success={code=><><p className="font-semibold">Solicitação enviada para análise!</p><p className="mt-1">Protocolo: <strong className="font-mono">{String(code??"")}</strong></p><p className="mt-2">A diretoria definirá o ambiente e entrará em contato para informar a sala ou laboratório e confirmar o agendamento.</p></>}/>
  </section>;
