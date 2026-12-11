@@ -45,18 +45,15 @@ function Index() {
   return (
     <PublicPage>
       <section aria-label="Apresentação do Diretório Acadêmico ELO" className="w-full bg-white p-0">
-        <div className="grid w-full overflow-hidden bg-[#1D2643] text-white md:min-h-[540px] md:grid-cols-[.88fr_1.12fr]">
-          <div className="flex flex-col justify-center px-6 py-9 sm:px-10 sm:py-12 lg:px-14 lg:py-16">
+        <div className="grid w-full overflow-hidden bg-[#1D2643] text-white md:grid-cols-[.88fr_1.12fr]">
+          <div className="flex flex-col justify-center px-6 py-7 sm:px-10 sm:py-9 lg:px-14 lg:py-12">
             <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#B9C7E0]">AFYA UNIGRANRIO · ODONTOLOGIA</p>
-            <h1 className="mt-5 max-w-[520px] text-[2.5rem] font-extrabold leading-[1.04] tracking-[-.055em] text-white sm:text-5xl lg:text-[4.35rem]">
+            <h1 className="mt-3 max-w-[520px] text-[2.15rem] font-extrabold leading-[1.02] tracking-[-.055em] text-white sm:text-5xl lg:text-[3.9rem]">
               Conectar.<br />Representar.<br /><span className="text-[#B9C7E0]">Transformar.</span>
             </h1>
-            <p className="mt-5 max-w-md text-sm leading-6 text-white/75 sm:text-base sm:leading-7">
+            <p className="mt-3 max-w-md text-sm leading-6 text-white/75 sm:text-base sm:leading-7">
               A representação dos estudantes de Odontologia AFYA UNIGRANRIO.
             </p>
-            <a href="#servicos" className="mt-7 inline-flex w-fit items-center gap-4 bg-[#31487A] px-5 py-3.5 text-[10px] font-bold uppercase tracking-[.14em] text-white transition-colors hover:bg-[#43557E]">
-              Conheça o portal <ArrowRight className="size-4" />
-            </a>
           </div>
           <div className="relative bg-[#101522]">
             <img src={heroFoto.url} alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="block h-auto w-full object-contain" />
@@ -109,18 +106,18 @@ function Index() {
       </section>
 
       {(openEvents.length > 0 || (leagues.data ?? []).length > 0) && (
-        <section className="bg-[#1D2643] py-10 text-white md:py-12">
+        <section className="bg-[#F7F5F0] py-8 text-[#1D2643] md:py-10">
           <Container>
             <div className="grid gap-6 md:grid-cols-[.7fr_1.3fr] md:items-center">
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#E8BFC0]">Participe</p>
-                <h2 className="mt-2 font-serif text-3xl leading-tight sm:text-4xl">O próximo passo começa aqui.</h2>
-                <p className="mt-3 max-w-xs text-xs leading-6 text-white/65">Inscrições e oportunidades abertas na comunidade acadêmica.</p>
+                <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#43557E]">Participe</p>
+                <h2 className="mt-2 text-2xl font-semibold leading-tight tracking-[-.04em] sm:text-3xl">O próximo passo começa aqui.</h2>
+                <p className="mt-3 max-w-xs text-xs leading-6 text-[#667085]">Inscrições e oportunidades abertas na comunidade acadêmica.</p>
               </div>
               <ul className="grid gap-x-8 sm:grid-cols-2">
                 {openEvents.map((e) => (
                   <li key={e.id}>
-                    <Link to="/eventos/$id" params={{ id: e.id }} className="group flex items-center justify-between gap-3 border-b border-white/20 py-4 text-sm hover:text-[#E8BFC0]">
+                    <Link to="/eventos/$id" params={{ id: e.id }} className="group flex items-center justify-between gap-3 border-b border-[#1D2643]/15 py-3.5 text-sm hover:text-[#43557E]">
                       <span className="min-w-0 truncate">{e.title}</span><ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1" />
                     </Link>
                   </li>
@@ -138,14 +135,14 @@ function Index() {
         </section>
       )}
 
-      <section className="bg-white py-9 sm:py-12">
+      <section className="bg-white py-8 sm:py-10">
         <Container>
           <div className="flex flex-col gap-4 border-b border-[#1D2643]/15 pb-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#7A3B46]">Agenda acadêmica</p>
+              <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#43557E]">Agenda acadêmica</p>
               <h2 className="mt-2 text-[26px] font-semibold leading-[1.12] tracking-[-.045em] text-[#1D2643] sm:text-3xl">Encontros que movimentam.</h2>
             </div>
-            <Link to="/eventos" className="inline-flex w-fit items-center gap-2 text-[10px] font-bold uppercase tracking-[.12em] text-[#6D303C] hover:underline">Ver agenda <ArrowRight className="size-3.5" /></Link>
+            <Link to="/eventos" className="inline-flex w-fit items-center gap-2 text-[10px] font-bold uppercase tracking-[.12em] text-[#31487A] hover:underline">Ver agenda <ArrowRight className="size-3.5" /></Link>
           </div>
           <div className="mt-4">
             {(events.data ?? []).length === 0 ? (
@@ -162,14 +159,14 @@ function Index() {
         </Container>
       </section>
 
-      <section className="bg-[#FAF2E8] py-9 sm:py-12">
+      <section className="bg-[#F7F5F0] py-8 sm:py-10">
         <Container>
           <div className="flex flex-col gap-4 border-b border-[#1D2643]/15 pb-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#7A3B46]">Informação oficial</p>
+              <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#43557E]">Informação oficial</p>
               <h2 className="mt-2 text-[26px] font-semibold leading-[1.12] tracking-[-.045em] text-[#1D2643] sm:text-3xl">Da diretoria para você.</h2>
             </div>
-            <Link to="/editais" className="inline-flex w-fit items-center gap-2 text-[10px] font-bold uppercase tracking-[.12em] text-[#6D303C] hover:underline">Todos os comunicados <ArrowRight className="size-3.5" /></Link>
+            <Link to="/editais" className="inline-flex w-fit items-center gap-2 text-[10px] font-bold uppercase tracking-[.12em] text-[#31487A] hover:underline">Todos os comunicados <ArrowRight className="size-3.5" /></Link>
           </div>
           <div className="mt-4">
             {(posts.data ?? []).length === 0 ? (
