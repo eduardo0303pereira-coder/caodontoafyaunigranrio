@@ -3,6 +3,16 @@ import { useQuery } from "@tanstack/react-query";
 import { PublicPage, Container } from "@/components/site/PublicPage";
 import { supabase } from "@/lib/portal";
 import { seo } from "@/lib/seo";
+import foto0753 from "@/assets/diretoria-0753.jpeg.asset.json";
+import foto0754 from "@/assets/diretoria-0754.jpeg.asset.json";
+import foto0756 from "@/assets/diretoria-0756.jpeg.asset.json";
+import foto0757 from "@/assets/diretoria-0757.jpeg.asset.json";
+import foto0758 from "@/assets/diretoria-0758.jpeg.asset.json";
+import foto0759 from "@/assets/diretoria-0759.jpeg.asset.json";
+import foto0760 from "@/assets/diretoria-0760.jpeg.asset.json";
+import foto0761 from "@/assets/diretoria-0761.jpeg.asset.json";
+import foto0762 from "@/assets/diretoria-0762.jpeg.asset.json";
+import foto0763 from "@/assets/diretoria-0763.jpeg.asset.json";
 import { ArrowDown, ArrowUpRight, BookOpen, Handshake, Users } from "lucide-react";
 
 export const Route = createFileRoute("/sobre")({
@@ -11,16 +21,16 @@ export const Route = createFileRoute("/sobre")({
 });
 
 const team = [
-  { name: "Thaynna Leite", role: "Presidente" },
-  { name: "Eduardo Pereira", role: "Vice-presidente" },
-  { name: "Júlia Galvão", role: "Secretária" },
-  { name: "Nathaly Galvão", role: "Secretária" },
-  { name: "Barbara Simões", role: "Tesoureira" },
-  { name: "Kauã Assis", role: "Tesoureiro" },
-  { name: "Renan Diego", role: "Relações Públicas" },
-  { name: "Maria Clara", role: "Relações Socioculturais" },
-  { name: "Lorrayne Mamprim", role: "Relações Empresa-Escola" },
-  { name: "Giovanna Gigot", role: "Representante Discente no Colegiado" },
+  { name: "Thaynna Leite", role: "Presidente", photo: foto0753.url },
+  { name: "Eduardo Pereira", role: "Vice-presidente", photo: foto0754.url },
+  { name: "Júlia Galvão", role: "Secretária", photo: foto0756.url },
+  { name: "Nathaly Galvão", role: "Secretária", photo: foto0757.url },
+  { name: "Barbara Simões", role: "Tesoureira", photo: foto0758.url },
+  { name: "Kauã Assis", role: "Tesoureiro", photo: foto0759.url },
+  { name: "Renan Diego", role: "Relações Públicas", photo: foto0760.url },
+  { name: "Maria Clara", role: "Relações Socioculturais", photo: foto0761.url },
+  { name: "Lorrayne Mamprim", role: "Relações Empresa-Escola", photo: foto0762.url },
+  { name: "Giovanna Gigot", role: "Representante Discente no Colegiado", photo: foto0763.url },
 ];
 
 function Page() {
@@ -90,11 +100,11 @@ function Page() {
           </div>
           <div className="mt-9 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-6">
             {team.map((member, index) => {
-              const photo = photos.get(member.name.toLocaleLowerCase("pt-BR"));
+              const photo = photos.get(member.name.toLocaleLowerCase("pt-BR")) ?? member.photo;
               return (
                 <article key={member.name} className="group min-w-0">
                   <div className="aspect-[4/5] overflow-hidden bg-[#F1EEE8]">
-                    {photo ? <img src={photo} alt={member.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" /> : (
+                    {photo ? <img src={photo} alt={member.name} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" /> : (
                       <div className="flex h-full w-full items-center justify-center bg-[#E9E5DE] text-3xl font-semibold tracking-tight text-[#31487A]">{member.name.split(" ").map((part) => part[0]).slice(0,2).join("")}</div>
                     )}
                   </div>
