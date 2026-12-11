@@ -32,6 +32,15 @@ function Page() {
  </PublicPage>;
 }
 
+function getTomorrowLocalDate(){
+ const date=new Date();
+ date.setDate(date.getDate()+1);
+ const year=date.getFullYear();
+ const month=String(date.getMonth()+1).padStart(2,"0");
+ const day=String(date.getDate()).padStart(2,"0");
+ return year+"-"+month+"-"+day;
+}
+
 function ReservationRequest(){
  const [sent,setSent]=useState(false);
  return <section className="mx-auto max-w-3xl">
@@ -41,8 +50,8 @@ function ReservationRequest(){
   </div>
   <SignupForm submitLabel="Enviar solicitação" extras={[
    {name:"activity",label:"O que será realizado?",type:"select",required:true,options:[{value:"palestra",label:"Palestra"},{value:"hands-on",label:"Hands-on / atividade prática"},{value:"estudos",label:"Grupo de estudos"},{value:"reuniao",label:"Reunião de liga acadêmica"},{value:"outro",label:"Outra atividade"}]},
-   {name:"preferred_date",label:"Data desejada",type:"date",required:true},
-   {name:"preferred_time",label:"Horário desejado",type:"time",required:true},
+   {name:"preferred_date",label:"Data desejada",type:"date",required:true,defaultValue:getTomorrowLocalDate()},
+   {name:"preferred_time",label:"Horário desejado",type:"time",required:true,defaultValue:"09:00"},
    {name:"attendees",label:"Quantidade de pessoas",type:"counter",required:true,min:0,max:200},
    {name:"purpose",label:"Descreva a atividade e a estrutura necessária",type:"textarea",required:true},
    {name:"organization",label:"Liga acadêmica / organização",required:true},
