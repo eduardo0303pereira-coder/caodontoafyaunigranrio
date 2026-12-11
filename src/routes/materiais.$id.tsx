@@ -5,6 +5,8 @@ import { PublicPage, Container, Loading, EmptyState, StatusPill } from "@/compon
 import { SignupForm } from "@/components/site/SignupForm";
 import { supabase, materialStatus } from "@/lib/portal";
 import { seo } from "@/lib/seo";
+import heroFoto from "@/assets/elo-diretoria-capa.jpeg.asset.json";
+
 
 export const Route = createFileRoute("/materiais/$id")({
   head: () => seo("Material", "Detalhes e solicitação de empréstimo de material."),
@@ -24,16 +26,16 @@ function Page() {
   });
   return (
     <PublicPage>
-      <Container className="py-8">
+      <Container className="bg-[#F7F5F0] py-8">
         <Link to="/materiais" className="inline-flex items-center gap-1 text-sm text-primary hover:underline"><ArrowLeft className="size-4" /> Banco de Materiais</Link>
         {m.isLoading ? <Loading /> : !m.data ? <div className="mt-6"><EmptyState title="Material não encontrado" /></div> : (
-          <div className="mt-6 grid gap-8 md:grid-cols-2">
+          <div className="mt-6 grid gap-8 rounded-md border border-[#1D2643]/10 bg-white p-4 sm:p-6 md:grid-cols-2">
             <div className="aspect-square overflow-hidden rounded-lg border border-border bg-accent">
               {m.data.photo_url ? <img src={m.data.photo_url} alt={m.data.name} className="size-full object-cover" /> : <div className="grid size-full place-items-center text-muted-foreground">Sem foto</div>}
             </div>
             <div>
               <p className="text-sm text-muted-foreground">{m.data.material_categories?.name ?? "Sem categoria"}</p>
-              <h1 className="mt-1 text-4xl font-semibold text-navy">{m.data.name}</h1>
+              <h1 className="mt-1 text-3xl font-bold tracking-[-.04em] text-[#1D2643] sm:text-4xl">{m.data.name}</h1>
               <div className="mt-3 flex items-center gap-3">
                 <StatusPill tone={materialStatus(m.data) === "disponível" ? "ok" : "off"}>{materialStatus(m.data)}</StatusPill>
                 <span className="text-sm text-muted-foreground">{m.data.quantity_available} de {m.data.quantity_total} disponíveis</span>
@@ -46,7 +48,7 @@ function Page() {
                 </div>
               )}
               <div className="mt-8">
-                <h2 className="text-2xl font-semibold text-navy">Solicitar empréstimo</h2>
+                <h2 className="text-[26px] font-semibold tracking-[-.04em] text-[#1D2643]">Solicitar empréstimo</h2>
                 {materialStatus(m.data) !== "disponível" ? (
                   <p className="mt-2 text-sm text-muted-foreground">Este material não está disponível para solicitação no momento.</p>
                 ) : (
