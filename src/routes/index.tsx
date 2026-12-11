@@ -51,83 +51,106 @@ function Index() {
 
   return (
     <PublicPage>
-      <section aria-label="Apresentação do Diretório Acadêmico ELO" className="bg-white px-3 pb-7 pt-3 sm:px-5 sm:pb-10 sm:pt-5">
-        <div className="relative mx-auto grid max-w-[1440px] overflow-hidden bg-[#1D2643] text-white md:min-h-[510px] md:grid-cols-[.82fr_1.18fr]">
-          <div className="relative z-10 flex flex-col justify-center px-6 py-9 sm:px-10 sm:py-12 lg:px-14 lg:py-16">
-            <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-[#B9C7E0]">
-              <span className="h-px w-8 bg-[#B9C7E0]" /> Diretório acadêmico · AFYA UNIGRANRIO
+      <section aria-label="Apresentação do Diretório Acadêmico ELO" className="bg-white px-2 pb-3 pt-2 sm:px-4 sm:pb-5 sm:pt-4">
+        <div className="relative mx-auto grid min-h-[590px] max-w-[1480px] overflow-hidden bg-[#101522] text-white md:min-h-[650px] md:grid-cols-[.92fr_1.08fr]">
+          <div className="relative z-10 flex flex-col justify-center px-6 pb-36 pt-10 sm:px-10 sm:pb-40 sm:pt-14 lg:px-14 lg:pb-44">
+            <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.25em] text-[#C3D0E7]">
+              <span className="h-px w-8 bg-[#C3D0E7]" /> AFYA UNIGRANRIO · ODONTOLOGIA
             </p>
-            <h1 className="mt-6 max-w-xl text-[2.55rem] font-extrabold leading-[1.04] tracking-[-.055em] text-white sm:text-5xl lg:text-[4.4rem]">
-              Conectar.<br />Representar.<br /><span className="text-[#AFC2E6]">Transformar.</span>
+            <h1 className="mt-7 max-w-[650px] text-[2.9rem] font-extrabold leading-[.99] tracking-[-.065em] text-white sm:text-6xl lg:text-[5.25rem]">
+              A força de<br />uma comunidade.<br /><span className="text-[#AFC2E6]">A voz de todos.</span>
             </h1>
-            <p className="mt-5 max-w-md text-sm leading-7 text-white/75 sm:text-base">
-              A voz dos estudantes de Odontologia. Um espaço para aproximar pessoas, fortalecer iniciativas e transformar a experiência universitária.
+            <p className="mt-6 max-w-md text-sm leading-7 text-white/70 sm:text-base">
+              O Centro Acadêmico conecta estudantes, representa ideias e cria oportunidades para transformar a experiência na Odontologia.
             </p>
-            <a href="#servicos" className="mt-7 inline-flex w-fit items-center gap-4 bg-[#31487A] px-5 py-3 text-[10px] font-bold uppercase tracking-[.16em] text-white transition-colors hover:bg-[#43557E]">
+            <a href="#servicos" className="mt-7 inline-flex w-fit items-center gap-5 bg-[#31487A] px-5 py-3.5 text-[10px] font-extrabold uppercase tracking-[.16em] text-white transition-colors hover:bg-[#43557E]">
               Explore o portal <ArrowRight className="size-4" />
             </a>
-            <p className="mt-8 text-[9px] font-semibold uppercase tracking-[.2em] text-white/50">Odontologia · Duque de Caxias · RJ</p>
+            <p className="mt-8 text-[9px] font-bold uppercase tracking-[.2em] text-white/40">Conectar · Representar · Transformar</p>
           </div>
-          <div className="relative min-h-[320px] bg-[#31487A] sm:min-h-[420px] md:min-h-full">
-            <img
-              src={heroFoto.url}
-              alt="Diretoria Acadêmica ELO de Odontologia reunida. Conectar, representar e transformar."
-              fetchPriority="high"
-              className="absolute inset-0 h-full w-full object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-[#1D2643]/10" />
-            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between border-t border-white/45 pt-3 text-[9px] font-bold uppercase tracking-[.2em] text-white sm:bottom-6 sm:left-7 sm:right-7">
-              <span>ELO · Diretoria acadêmica</span><span>Conectar · Representar · Transformar</span>
+          <div className="absolute inset-y-0 right-0 w-full md:relative md:w-auto">
+            <img src={heroFoto.url} alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[center_35%] opacity-55 md:opacity-100" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#101522] via-[#101522]/65 to-transparent md:from-[#101522]/80 md:via-[#101522]/15 md:to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#101522]/85 to-transparent md:h-52" />
+            <div className="absolute bottom-7 left-6 right-6 flex items-end justify-between border-t border-white/35 pt-4 text-[9px] font-bold uppercase tracking-[.18em] text-white/85 sm:left-10 sm:right-10 md:bottom-8">
+              <span>Diretoria acadêmica ELO</span><span>Duque de Caxias · RJ</span>
             </div>
+          </div>
+          <div className="absolute bottom-0 left-0 right-0 z-20 grid grid-cols-3 gap-px bg-white/15 md:left-8 md:right-8">
+            <Link to="/agendamentos" className="group flex min-h-[86px] flex-col justify-between bg-[#F8F7F3] p-3 text-[#1D2643] transition-colors hover:bg-[#E8EDF5] sm:min-h-[102px] sm:p-4">
+              <span className="text-[8px] font-extrabold uppercase tracking-[.17em] text-[#65728D]">01 · Serviço</span>
+              <span className="flex items-center justify-between gap-1 text-[11px] font-bold sm:text-sm">Agendamentos <ArrowUpRight className="size-4 shrink-0" /></span>
+            </Link>
+            <Link to="/materiais" className="group flex min-h-[86px] flex-col justify-between bg-[#E8EDF5] p-3 text-[#1D2643] transition-colors hover:bg-white sm:min-h-[102px] sm:p-4">
+              <span className="text-[8px] font-extrabold uppercase tracking-[.17em] text-[#65728D]">02 · Acervo</span>
+              <span className="flex items-center justify-between gap-1 text-[11px] font-bold sm:text-sm">Banco de Materiais <ArrowUpRight className="size-4 shrink-0" /></span>
+            </Link>
+            <Link to="/odonto-day" className="group flex min-h-[86px] flex-col justify-between bg-[#31487A] p-3 text-white transition-colors hover:bg-[#43557E] sm:min-h-[102px] sm:p-4">
+              <span className="text-[8px] font-extrabold uppercase tracking-[.17em] text-white/65">03 · Encontro</span>
+              <span className="flex items-center justify-between gap-1 text-[11px] font-bold sm:text-sm">Odonto Day <ArrowUpRight className="size-4 shrink-0" /></span>
+            </Link>
           </div>
         </div>
       </section>
 
-      <section id="servicos" className="scroll-mt-20 bg-white py-12 sm:py-16">
+      <section id="servicos" className="scroll-mt-20 bg-white py-14 sm:py-20">
         <Container>
-          <div className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
+          <div className="mb-9 grid gap-5 md:grid-cols-[1fr_.65fr] md:items-end md:gap-12">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#7A3B46]">Acesso direto</p>
-              <h2 className="mt-2 max-w-xl font-serif text-3xl font-medium leading-tight tracking-tight text-[#1D2643] sm:text-4xl">O que você precisa para viver o curso.</h2>
+              <p className="text-[10px] font-extrabold uppercase tracking-[.23em] text-[#43557E]">Um portal feito para estudantes</p>
+              <h2 className="mt-3 max-w-2xl text-3xl font-extrabold leading-[1.05] tracking-[-.05em] text-[#1D2643] sm:text-5xl">Tudo o que movimenta a vida acadêmica.</h2>
             </div>
-            <p className="max-w-sm text-xs leading-6 text-[#667085]">Serviços, oportunidades e informações do Centro Acadêmico em um só lugar.</p>
+            <p className="max-w-md text-sm leading-7 text-[#667085]">Acesse serviços, encontre oportunidades e acompanhe o que acontece na comunidade de Odontologia.</p>
           </div>
 
-          <div className="grid gap-3 md:grid-cols-12">
-            {SERVICES.slice(0, 3).map((s, i) => (
-              <Link
-                key={s.to}
-                to={s.to}
-                className={`group relative flex min-h-[190px] flex-col justify-between overflow-hidden p-5 transition-transform hover:-translate-y-1 sm:min-h-[210px] sm:p-6 ${i === 0 ? "bg-[#1D2643] text-white md:col-span-5" : i === 1 ? "bg-[#E9EDF4] text-[#1D2643] md:col-span-4" : "bg-[#F3E7E4] text-[#512832] md:col-span-3"}`}
-              >
-                <div className="flex items-start justify-between">
-                  <span className={`grid size-11 place-items-center ${i === 0 ? "bg-white/10 text-white" : i === 1 ? "bg-[#31487A] text-white" : "bg-[#7A3B46] text-white"}`}>
-                    <s.icon className="size-5" />
-                  </span>
-                  <span className={`font-serif text-2xl ${i === 0 ? "text-white/35" : "opacity-40"}`}>{s.number}</span>
-                </div>
-                <div className="mt-8">
-                  <h3 className="font-serif text-[1.45rem] font-medium leading-tight">{s.title}</h3>
-                  <p className={`mt-2 text-xs leading-5 ${i === 0 ? "text-white/70" : "opacity-70"}`}>{s.text}</p>
-                  <span className="mt-4 inline-flex items-center gap-2 text-[9px] font-bold uppercase tracking-[.15em]">
-                    Acessar <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-                  </span>
-                </div>
-              </Link>
-            ))}
+          <div className="grid auto-rows-[minmax(150px,auto)] grid-cols-1 gap-3 md:grid-cols-12">
+            <Link to="/eventos" className="group relative flex min-h-[250px] flex-col justify-between overflow-hidden bg-[#1D2643] p-6 text-white transition-colors hover:bg-[#26365F] md:col-span-5 md:row-span-2 md:min-h-[370px] sm:p-8">
+              <div className="flex items-start justify-between">
+                <span className="text-[9px] font-extrabold uppercase tracking-[.2em] text-white/55">01 / Comunidade</span>
+                <Mic className="size-6 text-[#B9C9E5]" />
+              </div>
+              <div>
+                <h3 className="max-w-sm text-3xl font-extrabold leading-[1.04] tracking-[-.045em] sm:text-4xl">Ideias que viram encontros.</h3>
+                <p className="mt-3 max-w-xs text-xs leading-6 text-white/65">Palestras, eventos e experiências que aproximam nossa comunidade.</p>
+                <span className="mt-6 inline-flex items-center gap-3 text-[9px] font-extrabold uppercase tracking-[.17em]">Ver eventos <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></span>
+              </div>
+            </Link>
+            <Link to="/ligas" className="group flex min-h-[175px] flex-col justify-between bg-[#E8EDF5] p-5 text-[#1D2643] transition-colors hover:bg-[#DCE4F1] md:col-span-7 md:flex-row md:items-end md:p-7">
+              <div>
+                <span className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#65728D]">02 / Formação</span>
+                <h3 className="mt-5 text-2xl font-extrabold tracking-[-.04em] sm:text-3xl">Ligas acadêmicas</h3>
+                <p className="mt-2 max-w-sm text-xs leading-5 text-[#596780]">Conheça grupos, áreas de atuação e oportunidades.</p>
+              </div>
+              <span className="mt-5 grid size-11 shrink-0 place-items-center bg-[#31487A] text-white"><ArrowUpRight className="size-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></span>
+            </Link>
+            <Link to="/editais" className="group flex min-h-[175px] flex-col justify-between bg-[#F1EEE8] p-5 text-[#1D2643] transition-colors hover:bg-[#E9E3D9] md:col-span-4 md:p-6">
+              <div className="flex items-start justify-between">
+                <span className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#7A3B46]">03 / Informação</span>
+                <FileText className="size-5 text-[#7A3B46]" />
+              </div>
+              <div className="flex items-end justify-between gap-3">
+                <div><h3 className="text-xl font-extrabold tracking-[-.035em]">Editais e comunicados</h3><p className="mt-2 text-xs leading-5 text-[#667085]">Avisos oficiais e prazos importantes.</p></div>
+                <ArrowUpRight className="mb-1 size-5 shrink-0 text-[#7A3B46] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </div>
+            </Link>
+            <Link to="/odonto-day" className="group flex min-h-[175px] flex-col justify-between bg-[#31487A] p-5 text-white transition-colors hover:bg-[#43557E] md:col-span-4 md:p-6">
+              <div className="flex items-start justify-between">
+                <span className="text-[9px] font-extrabold uppercase tracking-[.2em] text-white/60">04 / Experiência</span>
+                <Sparkles className="size-5 text-white" />
+              </div>
+              <div className="flex items-end justify-between gap-3">
+                <div><h3 className="text-xl font-extrabold tracking-[-.035em]">Odonto Day</h3><p className="mt-2 text-xs leading-5 text-white/70">Programação, palestrantes e inscrições.</p></div>
+                <ArrowUpRight className="mb-1 size-5 shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+              </div>
+            </Link>
           </div>
-
-          <div className="mt-3 grid border-y border-[#1D2643]/15 sm:grid-cols-3 sm:divide-x sm:divide-[#1D2643]/15">
-            {SERVICES.slice(3).map((s) => (
-              <Link key={s.to} to={s.to} className="group flex items-center gap-4 border-b border-[#1D2643]/15 py-5 sm:border-b-0 sm:px-5 sm:first:pl-0 sm:last:pr-0">
-                <span className="font-serif text-sm text-[#9AA5B8]">{s.number}</span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-serif text-lg font-medium text-[#1D2643]">{s.title}</span>
-                  <span className="mt-1 block text-[11px] leading-5 text-[#667085]">{s.text}</span>
-                </span>
-                <ArrowUpRight className="size-4 shrink-0 text-[#7A3B46] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </Link>
-            ))}
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <Link to="/agendamentos" className="group flex items-center justify-between gap-4 border border-[#1D2643]/15 px-5 py-5 text-[#1D2643] transition-colors hover:bg-[#F5F6F8]">
+              <span className="flex items-center gap-4"><CalendarClock className="size-5 text-[#31487A]" /><span><span className="block text-sm font-extrabold">Agendamentos</span><span className="mt-1 block text-[11px] text-[#667085]">Reserve um horário com o Centro Acadêmico.</span></span></span><ArrowUpRight className="size-4 shrink-0 text-[#31487A] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </Link>
+            <Link to="/materiais" className="group flex items-center justify-between gap-4 border border-[#1D2643]/15 px-5 py-5 text-[#1D2643] transition-colors hover:bg-[#F5F6F8]">
+              <span className="flex items-center gap-4"><Package className="size-5 text-[#31487A]" /><span><span className="block text-sm font-extrabold">Banco de Materiais</span><span className="mt-1 block text-[11px] text-[#667085]">Consulte materiais disponíveis para empréstimo.</span></span></span><ArrowUpRight className="size-4 shrink-0 text-[#31487A] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </Link>
           </div>
         </Container>
       </section>
