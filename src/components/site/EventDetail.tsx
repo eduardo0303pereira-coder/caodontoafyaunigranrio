@@ -3,7 +3,6 @@ import { CalendarDays, MapPin, Users, Clock, Award } from "lucide-react";
 import { Container, StatusPill } from "./PublicPage";
 import { SignupForm } from "./SignupForm";
 import { supabase, fmtDateTime, fmtTime, asList, registrationState, type Row } from "@/lib/portal";
-import heroFoto from "@/assets/elo-diretoria-capa.jpeg.asset.json";
 
 export function EventDetail({ e, queryKey }: { e: Row<"events">; queryKey: unknown[] }) {
   const qc = useQueryClient();
@@ -30,7 +29,7 @@ export function EventDetail({ e, queryKey }: { e: Row<"events">; queryKey: unkno
             </div>
           </div>
           <div className="relative bg-[#101522]">
-            <img src={e.cover_url || heroFoto.url} alt={e.cover_url ? `Imagem de capa de ${e.title}` : "Diretoria Acadêmica ELO de Odontologia reunida"} fetchPriority="high" className="block h-auto max-h-[440px] w-full object-cover" />
+            {e.cover_url ? <img src={e.cover_url} alt={`Imagem de capa de ${e.title}`} fetchPriority="high" className="block h-auto max-h-[440px] w-full object-cover" /> : <div className="relative flex min-h-[150px] items-center justify-center overflow-hidden bg-[#31487A] px-6 py-8 text-center sm:min-h-[190px]"><div className="absolute -right-12 -top-16 size-56 rounded-full border border-white/10"></div><div className="absolute -bottom-20 -left-10 size-48 rounded-full border border-white/10"></div><div className="relative"><p className="text-[10px] font-bold uppercase tracking-[.28em] text-white/55">CENTRO ACADÊMICO</p><p className="mt-2 text-5xl font-extrabold tracking-[-.08em] text-white sm:text-6xl">ELO</p><p className="mt-1 text-[10px] font-semibold uppercase tracking-[.2em] text-white/65">Odontologia · AFYA UNIGRANRIO</p></div></div>}
           </div>
         </div>
       </section>
