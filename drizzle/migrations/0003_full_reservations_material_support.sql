@@ -94,12 +94,12 @@ from (values
 where not exists(select 1 from public.reservation_spaces);
 -- Generate demo availability for the next 21 days, weekday daytime periods.
 insert into public.availability_slots(service,space_id,starts_at,ends_at,capacity,notes)
-select 'reserva de espaço',sp.id,d::date + t.start_time,d::date + t.end_time,1,'HORÁRIO FICTÍCIO · ajustar conforme disponibilidade oficial'
+select 'reserva de espaço',sp.id,(d::date + t.start_time) at time zone 'America/Sao_Paulo',(d::date + t.end_time) at time zone 'America/Sao_Paulo',1,'HORÁRIO FICTÍCIO · ajustar conforme disponibilidade oficial'
 from public.reservation_spaces sp
 cross join generate_series(current_date+1,current_date+21,interval '1 day') d
 cross join (values (time '09:00',time '10:00'),(time '10:30',time '11:30'),(time '14:00',time '15:00'),(time '15:30',time '16:30')) t(start_time,end_time)
 where sp.active and extract(isodow from d) between 1 and 5
-and not exists(select 1 from public.availability_slots a where a.space_id=sp.id and a.starts_at=d::date+t.start_time);
+and not exists(select 1 from public.availability_slots a where a.space_id=sp.id and a.starts_at=(d::date+t.start_time) at time zone 'America/Sao_Paulo');
 
 -- Student material requests and individual requested items.
 create table if not exists public.material_requests (
