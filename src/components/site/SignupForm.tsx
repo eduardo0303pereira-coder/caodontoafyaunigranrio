@@ -27,6 +27,7 @@ export function SignupForm({
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [done, setDone] = useState<{ info: string | void } | null>(null);
+  const [extraValues, setExtraValues] = useState<Record<string, string>>({});
 
   async function handle(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -65,11 +66,11 @@ export function SignupForm({
         x.type === "select" ? (
           <div key={x.name} className="grid gap-1.5">
             <Label htmlFor={x.name}>{x.label}{x.required && <span className="text-destructive"> *</span>}</Label>
-            <Select name={x.name} required={x.required} onValueChange={(value) => { const input = document.querySelector<HTMLInputElement>(`input[name="${x.name}"]`); if (input) input.value = value; }}>
+            <Select name={x.name} required={x.required} onValueChange={(value) => setExtraValues((current) => ({ ...current, [x.name]: value }))}>
               <SelectTrigger id={x.name} className="h-11"><SelectValue placeholder="Selecione uma opção" /></SelectTrigger>
               <SelectContent>{(x.options ?? []).map((o) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent>
             </Select>
-            <input type="hidden" name={x.name} />
+            <input type="hidden" name={x.name} value={extraValues[x.name] ?? ""} />
           </div>
         ) : x.type === "textarea" ? (
           <div key={x.name} className="grid gap-1.5">
