@@ -29,7 +29,6 @@ export function EventDetail({ e, queryKey }: { e: Row<"events">; queryKey: unkno
             </div>
           </div>
           {e.cover_url && <div className="relative bg-[#101522]"><img src={e.cover_url} alt={`Imagem de capa de ${e.title}`} fetchPriority="high" className="block h-auto max-h-[440px] w-full object-cover" /></div>}
-          </div>
         </div>
       </section>
       <Container className="grid gap-8 bg-[#F7F5F0] py-8 sm:py-10 lg:grid-cols-[1.5fr_1fr]">
