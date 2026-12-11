@@ -138,20 +138,23 @@ function Index() {
         </section>
       )}
 
-      <section className="py-12 sm:py-16">
+      <section className="bg-white py-9 sm:py-12">
         <Container>
-          <div className="flex items-end justify-between gap-4 border-b border-[#1D2643]/15 pb-5">
+          <div className="flex flex-col gap-4 border-b border-[#1D2643]/15 pb-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#7A3B46]">Agenda acadêmica</p>
-              <h2 className="mt-2 font-serif text-3xl font-medium leading-tight text-[#1D2643] sm:text-4xl">Encontros que movimentam.</h2>
+              <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#7A3B46]">Agenda acadêmica</p>
+              <h2 className="mt-2 text-[26px] font-semibold leading-[1.12] tracking-[-.045em] text-[#1D2643] sm:text-3xl">Encontros que movimentam.</h2>
             </div>
-            <Link to="/eventos" className="shrink-0 text-[9px] font-bold uppercase tracking-[.12em] text-[#6D303C] hover:underline">Ver agenda <ArrowRight className="ml-1 inline size-3.5" /></Link>
+            <Link to="/eventos" className="inline-flex w-fit items-center gap-2 text-[10px] font-bold uppercase tracking-[.12em] text-[#6D303C] hover:underline">Ver agenda <ArrowRight className="size-3.5" /></Link>
           </div>
-          <div className="mt-7">
+          <div className="mt-4">
             {(events.data ?? []).length === 0 ? (
-              <EmptyState title="Nenhum evento agendado" text="Os próximos eventos aparecerão aqui assim que forem publicados pela diretoria." />
+              <div className="flex flex-col gap-1 border-b border-[#1D2643]/10 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <p className="text-sm font-semibold text-[#1D2643]">Nenhum evento agendado</p>
+                <p className="max-w-md text-xs leading-5 text-[#667085]">Os próximos eventos aparecerão aqui assim que forem publicados pela diretoria.</p>
+              </div>
             ) : (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {(events.data ?? []).map((e) => <EventCard key={e.id} e={e} />)}
               </div>
             )}
@@ -159,18 +162,21 @@ function Index() {
         </Container>
       </section>
 
-      <section className="bg-[#FAF2E8] py-12 sm:py-16">
+      <section className="bg-[#FAF2E8] py-9 sm:py-12">
         <Container>
-          <div className="flex items-end justify-between gap-4 border-b border-[#1D2643]/15 pb-5">
+          <div className="flex flex-col gap-4 border-b border-[#1D2643]/15 pb-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#7A3B46]">Informação oficial</p>
-              <h2 className="mt-2 font-serif text-3xl font-medium leading-tight text-[#1D2643] sm:text-4xl">Da diretoria para você.</h2>
+              <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#7A3B46]">Informação oficial</p>
+              <h2 className="mt-2 text-[26px] font-semibold leading-[1.12] tracking-[-.045em] text-[#1D2643] sm:text-3xl">Da diretoria para você.</h2>
             </div>
-            <Link to="/editais" className="shrink-0 text-[9px] font-bold uppercase tracking-[.12em] text-[#6D303C] hover:underline">Todos os comunicados <ArrowRight className="ml-1 inline size-3.5" /></Link>
+            <Link to="/editais" className="inline-flex w-fit items-center gap-2 text-[10px] font-bold uppercase tracking-[.12em] text-[#6D303C] hover:underline">Todos os comunicados <ArrowRight className="size-3.5" /></Link>
           </div>
-          <div className="mt-7">
+          <div className="mt-4">
             {(posts.data ?? []).length === 0 ? (
-              <EmptyState title="Nenhum comunicado publicado" text="Os comunicados oficiais da diretoria aparecerão aqui." />
+              <div className="flex flex-col gap-1 border-b border-[#1D2643]/10 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <p className="text-sm font-semibold text-[#1D2643]">Nenhum comunicado publicado</p>
+                <p className="max-w-md text-xs leading-5 text-[#667085]">Os comunicados oficiais da diretoria aparecerão aqui.</p>
+              </div>
             ) : (
               <div className="grid gap-0 divide-y divide-[#1D2643]/15 md:grid-cols-3 md:divide-x md:divide-y-0">
                 {(posts.data ?? []).map((p) => <PostItem key={p.id} p={p} />)}
