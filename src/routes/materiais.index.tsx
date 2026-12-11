@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { useMutation } from "@tanstack/react-query";
-import { CheckCircle2, FileUp, Plus, Trash2, PackageOpen, ClipboardList, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Plus, Trash2, PackageOpen, ClipboardList, ShieldCheck } from "lucide-react";
 import { PublicPage, PageHeader, Container } from "@/components/site/PublicPage";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
