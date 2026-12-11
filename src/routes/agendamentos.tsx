@@ -54,7 +54,7 @@ function ReservationRequest(){
    {name:"preferred_time",label:"Horário desejado",type:"time",required:true,defaultValue:"09:00"},
    {name:"attendees",label:"Quantidade de pessoas",type:"counter",required:true,min:0,max:200},
    {name:"purpose",label:"Descreva a atividade e a estrutura necessária",type:"textarea",required:true},
-   {name:"organization",label:"Liga acadêmica / organização",required:true},
+   {name:"organization",label:"Qual liga acadêmica?",type:"select",required:true,options:[{value:"LIOPED",label:"LIOPED"},{value:"LIOG",label:"LIOG"},{value:"LAIMP",label:"LAIMP"},{value:"LEROD",label:"LEROD"},{value:"LADOR",label:"LADOR"},{value:"LIASBC",label:"LIASBC"},{value:"LAATO",label:"LAATO"},{value:"LAHOF",label:"LAHOF"},{value:"LIACO",label:"LIACO"},{value:"LAORTO",label:"LAORTO"}]},
    {name:"advisor_name",label:"Professor(a) orientador(a)",required:true},
    {name:"space_responsible",label:"Responsável pela atividade",required:true}
   ]} onSubmit={async v=>{
