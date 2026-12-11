@@ -12,7 +12,7 @@ export const Route = createFileRoute("/ligas/")({
 
 const DIRECTORY = [
   { acronym: "LIOPED", name: "Liga Acadêmica de Odontopediatria", instagram: "lioped.unigranriodc" },
-  { acronym: "LIOG", name: "Liga Acadêmica de Geriatria", instagram: "liog.unigranrio" },
+  { acronym: "LIOG", name: "Liga Acadêmica de Odontogeriatria", instagram: "liog.unigranrio" },
   { acronym: "LAIMP", name: "Liga Acadêmica de Implantodontia", instagram: "laimp.unigranrio" },
   { acronym: "LEROD", name: "Liga Acadêmica de Estomatologia", instagram: "lerod.unigranrio" },
   { acronym: "LADOR", name: "Liga Acadêmica de Dor Orofacial", instagram: "lador.unigranrio_oficial" },
