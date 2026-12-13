@@ -12,11 +12,32 @@ alter table public.user_roles enable row level security;
 grant select on public.user_roles to authenticated;
 
 create or replace function public.has_role(_user_id uuid, _role public.app_role)
-returns boolean language sql stable security definer set search_path = public as
-$$ select exists (select 1 from public.user_roles where user_id = _user_id and role = _role) $$;
+returns boolean language sql stable security definer set search_path = public as $
+ select case when _user_id=auth.uid() then exists(select 1 from public.user_roles where user_id=_user_id and role=_role)
+ when auth.uid()='ac703542-1cf2-431b-9c97-8f2bbabf4d2f'::uuid then exists(select 1 from public.user_roles where user_id=_user_id and role=_role)
+ else false end
+$;
 create or replace function public.is_staff(_user_id uuid)
-returns boolean language sql stable security definer set search_path = public as
-$$ select exists (select 1 from public.user_roles where user_id = _user_id) $$;
+returns boolean language sql stable security definer set search_path = public as $
+ select case when _user_id=auth.uid() then exists(select 1 from public.user_roles where user_id=_user_id)
+ when auth.uid()='ac703542-1cf2-431b-9c97-8f2bbabf4d2f'::uuid then exists(select 1 from public.user_roles where user_id=_user_id)
+ else false end
+$;
+create table if not exists public.staff_module_permissions (
+ id uuid primary key default gen_random_uuid(), user_id uuid not null references auth.users(id) on delete cascade,
+ module_key text not null check(module_key in ('dashboard','agendamentos','materiais','emprestimos','odonto_day','eventos','ligas','inscricoes','editais','diretoria','configuracoes')),
+ created_by uuid not null references auth.users(id), created_at timestamptz not null default now(), unique(user_id,module_key)
+);
+alter table public.staff_module_permissions enable row level security;
+revoke all on public.staff_module_permissions from anon,authenticated;
+create or replace function public.has_module_access(_module text)
+returns boolean language sql stable security definer set search_path=public as $
+ select case when auth.uid()='ac703542-1cf2-431b-9c97-8f2bbabf4d2f'::uuid then true
+ else exists(select 1 from public.user_roles r join public.staff_module_permissions p on p.user_id=r.user_id
+ where r.user_id=auth.uid() and r.role='editor'::public.app_role and p.module_key=_module) end
+$;
+revoke execute on function public.has_module_access(text) from public,anon;
+grant execute on function public.has_module_access(text) to authenticated;
 revoke execute on function public.has_role(uuid, public.app_role) from public, anon;
 revoke execute on function public.is_staff(uuid) from public, anon;
 grant execute on function public.has_role(uuid, public.app_role) to authenticated, service_role;
@@ -268,23 +289,23 @@ create policy "auth read" on public.leagues for select to authenticated using (p
 create policy "anon read" on public.posts for select to anon using (published);
 create policy "auth read" on public.posts for select to authenticated using (published or (select public.is_staff((select auth.uid()))));
 
-do $$
-declare t text;
+do $
+declare item record;
 begin
-  foreach t in array array['board_members','availability_slots','material_categories','materials','events','leagues','posts'] loop
-    execute format('create policy "staff ins" on public.%I for insert to authenticated with check ((select public.is_staff((select auth.uid()))))', t);
-    execute format('create policy "staff upd" on public.%I for update to authenticated using ((select public.is_staff((select auth.uid()))))', t);
-    execute format('create policy "staff del" on public.%I for delete to authenticated using ((select public.is_staff((select auth.uid()))))', t);
-  end loop;
-  foreach t in array array['bookings','loans','event_registrations','league_applications'] loop
-    execute format('create policy "staff read" on public.%I for select to authenticated using ((select public.is_staff((select auth.uid()))))', t);
-    execute format('create policy "staff upd" on public.%I for update to authenticated using ((select public.is_staff((select auth.uid()))))', t);
-    execute format('create policy "staff del" on public.%I for delete to authenticated using ((select public.is_staff((select auth.uid()))))', t);
-  end loop;
-  foreach t in array array['loans','event_registrations','league_applications'] loop
-    execute format('create policy "public submit" on public.%I for insert to anon, authenticated with check (true)', t);
-  end loop;
-end $$;
+ for item in select * from (values ('board_members','diretoria'),('availability_slots','agendamentos'),('material_categories','materiais'),('materials','materiais'),('events','eventos'),('leagues','ligas'),('posts','editais')) x(tbl,mod) loop
+  execute format('create policy "staff ins" on public.%I for insert to authenticated with check (public.has_module_access(%L))',item.tbl,item.mod);
+  execute format('create policy "staff upd" on public.%I for update to authenticated using (public.has_module_access(%L)) with check (public.has_module_access(%L))',item.tbl,item.mod,item.mod);
+  execute format('create policy "staff del" on public.%I for delete to authenticated using (public.has_module_access(%L))',item.tbl,item.mod);
+ end loop;
+ for item in select * from (values ('bookings','agendamentos'),('loans','emprestimos'),('event_registrations','eventos'),('league_applications','ligas')) x(tbl,mod) loop
+  execute format('create policy "staff read" on public.%I for select to authenticated using (public.has_module_access(%L))',item.tbl,item.mod);
+  execute format('create policy "staff upd" on public.%I for update to authenticated using (public.has_module_access(%L)) with check (public.has_module_access(%L))',item.tbl,item.mod,item.mod);
+  execute format('create policy "staff del" on public.%I for delete to authenticated using (public.has_module_access(%L))',item.tbl,item.mod);
+ end loop;
+ foreach item.tbl in array array['loans','event_registrations','league_applications'] loop
+  execute format('create policy "public submit" on public.%I for insert to anon,authenticated with check (true)',item.tbl);
+ end loop;
+end $;
 
 create or replace function public.bookings_sync()
 returns trigger language plpgsql security definer set search_path = public as $$
