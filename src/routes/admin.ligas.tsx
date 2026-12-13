@@ -1,29 +1,54 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Users, Construction, ArrowRight } from "lucide-react";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Users, Plus, Pencil, Trash2, Search, Eye, EyeOff, Upload, Image as ImageIcon, ClipboardList, ExternalLink } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { supabase, uploadMedia, logAction, errorMessage } from "@/lib/portal";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/admin/ligas")({ component: Page });
-
-function Page() {
-  const Icon = Users;
-  return (
-    <div className="mx-auto max-w-5xl space-y-7">
-      <header>
-        <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#657493]">ELO · Painel administrativo</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#1D2643] sm:text-[34px]">Ligas acadêmicas</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#778198]">Gerencie a apresentação das ligas e acompanhe suas atividades.</p>
-      </header>
-      <section className="overflow-hidden rounded-2xl border border-[#E7EAF0] bg-white shadow-[0_2px_10px_rgba(24,33,59,0.025)]">
-        <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:p-8">
-          <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[#EEF1F7] text-[#43557E]"><Icon className="size-7" /></div>
-          <div className="min-w-0 flex-1">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-700"><Construction className="size-3.5" /> Em preparação</div>
-            <h2 className="mt-3 text-lg font-semibold text-[#263452]">Ligas acadêmicas</h2>
-            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#778198]">Mantenha as informações das ligas acadêmicas organizadas. Esta área ainda está em construção; nenhuma ação de gestão está disponível por enquanto.</p>
-          </div>
-          <div className="hidden size-10 shrink-0 items-center justify-center rounded-full bg-[#F5F6F9] text-[#9AA3B4] sm:flex"><ArrowRight className="size-4" /></div>
-        </div>
-        <div className="border-t border-[#EDF0F4] bg-[#FAFBFC] px-6 py-4 text-xs text-[#929BAD] sm:px-8">O conteúdo e as operações deste módulo serão disponibilizados nesta área quando a implementação for concluída.</div>
-      </section>
-    </div>
-  );
+const db=supabase as any;
+type League={id:string;name:string;area:string|null;description:string|null;objectives:string|null;members:string|null;logo_url:string|null;edital_url:string|null;selection_info:string|null;vacancies:number|null;published:boolean;registrations_open:boolean};
+type Draft={id?:string;name:string;area:string;description:string;objectives:string;members:string;logo_url:string;edital_url:string;selection_info:string;vacancies:string;published:boolean;registrations_open:boolean};
+const blank=():Draft=>({name:"",area:"",description:"",objectives:"",members:"",logo_url:"",edital_url:"",selection_info:"",vacancies:"",published:false,registrations_open:false});
+function Page(){
+ const qc=useQueryClient();const [edit,setEdit]=useState<Draft|null>(null);const [logo,setLogo]=useState<File|null>(null);const [busy,setBusy]=useState(false);const [term,setTerm]=useState("");const [appLeague,setAppLeague]=useState<string|null>(null);
+ const leagues=useQuery({queryKey:["admin","leagues"],queryFn:async()=>{const{data,error}=await db.from("leagues").select("*").order("name");if(error)throw error;return data as League[]}});
+ const apps=useQuery({queryKey:["admin","league-applications",appLeague],enabled:!!appLeague,queryFn:async()=>{const{data,error}=await db.from("league_applications").select("*").eq("league_id",appLeague).order("created_at",{ascending:false});if(error)throw error;return data??[]}});
+ const filtered=(leagues.data??[]).filter(l=>`${l.name} ${l.area??""}`.toLowerCase().includes(term.toLowerCase()));
+ function openNew(){setLogo(null);setEdit(blank());}
+ function openEdit(l:League){setLogo(null);setEdit({...l,area:l.area??"",description:l.description??"",objectives:l.objectives??"",members:l.members??"",logo_url:l.logo_url??"",edital_url:l.edital_url??"",selection_info:l.selection_info??"",vacancies:l.vacancies?.toString()??""});}
+ async function save(){if(!edit?.name.trim())return void toast.error("Informe o nome da liga.");setBusy(true);try{let logoUrl=edit.logo_url||null;if(logo)logoUrl=await uploadMedia(logo,"leagues/logos");const payload={name:edit.name.trim(),area:edit.area.trim()||null,description:edit.description.trim()||null,objectives:edit.objectives.trim()||null,members:edit.members.trim()||null,logo_url:logoUrl,edital_url:edit.edital_url.trim()||null,selection_info:edit.selection_info.trim()||null,vacancies:edit.vacancies?Number(edit.vacancies):null,published:edit.published,registrations_open:edit.registrations_open};const result=edit.id?await db.from("leagues").update(payload).eq("id",edit.id):await db.from("leagues").insert(payload);if(result.error)throw result.error;await logAction(edit.id?"editou":"cadastrou","liga acadêmica",payload.name);toast.success(edit.published?"Liga salva e publicada.":"Liga salva como rascunho.");setEdit(null);setLogo(null);await qc.invalidateQueries({queryKey:["admin","leagues"]});await qc.invalidateQueries({queryKey:["leagues"]});}catch(e){toast.error(errorMessage(e));}finally{setBusy(false);}}
+ async function toggle(l:League){const next=!l.published;const{error}=await db.from("leagues").update({published:next}).eq("id",l.id);if(error)return void toast.error(errorMessage(error));await logAction(next?"publicou":"retirou do ar","liga acadêmica",l.name);toast.success(next?"Liga publicada.":"Liga retirada do portal.");await qc.invalidateQueries({queryKey:["admin","leagues"]});await qc.invalidateQueries({queryKey:["leagues"]});}
+ async function remove(l:League){if(!confirm(`Excluir a liga "${l.name}"? As inscrições vinculadas podem impedir a exclusão.`))return;const{error}=await db.from("leagues").delete().eq("id",l.id);if(error)return void toast.error(errorMessage(error));await logAction("excluiu","liga acadêmica",l.name);toast.success("Liga excluída.");await qc.invalidateQueries({queryKey:["admin","leagues"]});await qc.invalidateQueries({queryKey:["leagues"]});}
+ async function changeStatus(id:string,status:string){const{error}=await db.from("league_applications").update({status}).eq("id",id);if(error)return void toast.error(errorMessage(error));toast.success("Situação da inscrição atualizada.");await qc.invalidateQueries({queryKey:["admin","league-applications",appLeague]});}
+ return <div className="mx-auto max-w-6xl space-y-7">
+  <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#657493]">ELO · Painel administrativo</p><h1 className="mt-2 text-3xl font-bold tracking-tight text-[#1D2643] sm:text-[34px]">Ligas acadêmicas</h1><p className="mt-2 max-w-2xl text-sm text-[#778198]">Cadastre as ligas, mantenha as informações atualizadas e acompanhe as inscrições recebidas.</p></div><Button onClick={openNew} className="w-full sm:w-auto"><Plus className="mr-2 size-4"/>Nova liga</Button></header>
+  <div className="grid gap-3 sm:grid-cols-3"><Metric label="Ligas cadastradas" value={leagues.data?.length??0}/><Metric label="Publicadas" value={(leagues.data??[]).filter(l=>l.published).length}/><Metric label="Com inscrições abertas" value={(leagues.data??[]).filter(l=>l.registrations_open).length}/></div>
+  <section className="overflow-hidden rounded-2xl border border-[#E7EAF0] bg-white"><div className="border-b border-[#EDF0F4] p-4"><div className="relative"><Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"/><Input value={term} onChange={e=>setTerm(e.target.value)} placeholder="Buscar liga por nome ou área..." className="pl-9"/></div></div><div className="divide-y divide-[#EDF0F4]">
+   {leagues.isLoading?<p className="p-8 text-center text-sm text-muted-foreground">Carregando ligas...</p>:leagues.isError?<p className="p-8 text-center text-sm text-destructive">Não foi possível carregar as ligas.</p>:filtered.length===0?<div className="p-10 text-center"><Users className="mx-auto size-8 text-[#9AA3B4]"/><p className="mt-3 font-semibold text-[#263452]">Nenhuma liga cadastrada</p><p className="mt-1 text-sm text-muted-foreground">Cadastre a primeira liga acadêmica para começar.</p></div>:filtered.map(l=><article key={l.id} className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5"><div className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-full bg-[#EEF1F7] text-[#43557E]">{l.logo_url?<img src={l.logo_url} alt="" className="size-full object-contain"/>:<Users className="size-6"/>}</div><div className="min-w-0 flex-1"><div className="flex flex-wrap gap-2"><span className={l.published?"rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700":"rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-bold text-amber-700"}>{l.published?"Publicada":"Rascunho"}</span><span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-slate-600">{l.registrations_open?"Inscrições abertas":"Inscrições fechadas"}</span></div><h2 className="mt-2 font-semibold text-[#1D2643]">{l.name}</h2><p className="mt-1 text-sm text-muted-foreground">{l.area||"Área não informada"}{l.vacancies!==null?` · ${l.vacancies} vagas`:""}</p></div><div className="flex flex-wrap gap-2"><Button size="sm" variant="outline" onClick={()=>setAppLeague(l.id)}><ClipboardList className="mr-1.5 size-3.5"/>Inscrições</Button><Button size="sm" variant="outline" onClick={()=>openEdit(l)}><Pencil className="mr-1.5 size-3.5"/>Editar</Button><Button size="sm" variant="outline" onClick={()=>void toggle(l)}>{l.published?<><EyeOff className="mr-1.5 size-3.5"/>Retirar</>:<><Eye className="mr-1.5 size-3.5"/>Publicar</>}</Button><Button size="sm" variant="ghost" onClick={()=>void remove(l)} aria-label="Excluir liga"><Trash2 className="size-4 text-destructive"/></Button></div></article>)}
+  </div></section>
+  <Dialog open={!!edit} onOpenChange={v=>{if(!v){setEdit(null);setLogo(null);}}}><DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-2xl"><DialogHeader><DialogTitle>{edit?.id?"Editar liga acadêmica":"Cadastrar liga acadêmica"}</DialogTitle></DialogHeader>{edit&&<div className="grid gap-4">
+   <Field label="Nome oficial da liga *"><Input value={edit.name} onChange={e=>setEdit({...edit,name:e.target.value})} placeholder="Ex.: Liga Acadêmica de Odontopediatria"/></Field>
+   <Field label="Área de atuação"><Input value={edit.area} onChange={e=>setEdit({...edit,area:e.target.value})} placeholder="Ex.: Odontopediatria"/></Field>
+   <Field label="Descrição"><Textarea rows={3} value={edit.description} onChange={e=>setEdit({...edit,description:e.target.value})} placeholder="Apresentação da liga..."/></Field>
+   <Field label="Objetivos"><Textarea rows={3} value={edit.objectives} onChange={e=>setEdit({...edit,objectives:e.target.value})} placeholder="Objetivos e atividades desenvolvidas..."/></Field>
+   <Field label="Integrantes / diretoria"><Input value={edit.members} onChange={e=>setEdit({...edit,members:e.target.value})} placeholder="Nomes ou informações dos integrantes"/></Field>
+   <Field label="Logotipo"><label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-input px-3 text-sm text-muted-foreground"><ImageIcon className="size-4"/><span className="flex-1 truncate">{logo?.name??(edit.logo_url?"Logotipo já cadastrado":"Escolher imagem")}</span><input type="file" className="sr-only" accept="image/png,image/jpeg,image/webp" onChange={e=>setLogo(e.target.files?.[0]??null)}/></label></Field>
+   <Field label="Link do edital (opcional)"><Input type="url" value={edit.edital_url} onChange={e=>setEdit({...edit,edital_url:e.target.value})} placeholder="https://..."/></Field>
+   <Field label="Informações do processo seletivo"><Textarea rows={3} value={edit.selection_info} onChange={e=>setEdit({...edit,selection_info:e.target.value})} placeholder="Como participar, requisitos e etapas..."/></Field>
+   <Field label="Número de vagas (opcional)"><Input type="number" min="0" value={edit.vacancies} onChange={e=>setEdit({...edit,vacancies:e.target.value})}/></Field>
+   <label className="flex items-center gap-2 rounded-lg bg-[#F5F6F9] p-3 text-sm"><input type="checkbox" checked={edit.registrations_open} onChange={e=>setEdit({...edit,registrations_open:e.target.checked})}/> Receber inscrições pelo portal</label>
+   <label className="flex items-center gap-2 rounded-lg bg-[#F5F6F9] p-3 text-sm font-medium"><input type="checkbox" checked={edit.published} onChange={e=>setEdit({...edit,published:e.target.checked})}/> Publicar no portal ao salvar</label>
+   <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end"><Button variant="outline" onClick={()=>setEdit(null)}>Cancelar</Button><Button disabled={busy} onClick={()=>void save()}>{busy?"Salvando...":"Salvar liga"}</Button></div>
+  </div>}</DialogContent></Dialog>
+  <Dialog open={!!appLeague} onOpenChange={v=>{if(!v)setAppLeague(null);}}><DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-xl"><DialogHeader><DialogTitle>Inscrições recebidas</DialogTitle></DialogHeader>{apps.isLoading?<p className="py-6 text-sm text-muted-foreground">Carregando inscrições...</p>:apps.isError?<p className="py-6 text-sm text-destructive">Não foi possível carregar inscrições.</p>:apps.data?.length?<div className="divide-y">{apps.data.map((a:any)=><div key={a.id} className="space-y-2 py-4"><div className="flex flex-wrap items-start justify-between gap-2"><div><p className="font-semibold text-[#1D2643]">{a.name}</p><p className="text-sm text-muted-foreground">{a.email} · Matrícula: {a.registration}</p><p className="text-xs text-muted-foreground">{a.phone||"Sem telefone"} · {new Date(a.created_at).toLocaleDateString("pt-BR")}</p></div><Select value={a.status||"pendente"} onValueChange={v=>void changeStatus(a.id,v)}><SelectTrigger className="w-36"><SelectValue/></SelectTrigger><SelectContent><SelectItem value="pendente">Pendente</SelectItem><SelectItem value="aprovada">Aprovada</SelectItem><SelectItem value="reprovada">Reprovada</SelectItem></SelectContent></Select></div>{a.semester&&<p className="text-sm text-muted-foreground">Período: {a.semester}</p>}{a.motivation&&<p className="rounded-lg bg-[#F5F6F9] p-3 text-sm text-[#536078]">{a.motivation}</p>}</div>)}</div>:<p className="py-6 text-sm text-muted-foreground">Ainda não há inscrições para esta liga.</p>}</DialogContent></Dialog>
+ </div>;
 }
+function Field({label,children}:{label:string;children:React.ReactNode}){return <div className="grid gap-1.5"><Label>{label}</Label>{children}</div>}
+function Metric({label,value}:{label:string;value:number}){return <div className="rounded-xl border border-[#E7EAF0] bg-white p-4"><p className="text-xs text-muted-foreground">{label}</p><p className="mt-1 text-2xl font-bold tabular-nums text-[#1D2643]">{value}</p></div>}
