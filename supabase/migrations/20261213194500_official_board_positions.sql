@@ -70,7 +70,7 @@ grant execute on function public.has_module_access(text) to authenticated;
 
 drop function if exists public.list_staff_access();
 create function public.list_staff_access()
-returns table(role_id uuid,user_id uuid,email text,role text,permissions text[],created_at timestamptz,position text)
+returns table(role_id uuid,user_id uuid,email text,role text,permissions text[],created_at timestamptz,staff_position text)
 language plpgsql stable security definer set search_path=public
 as $$
 begin
