@@ -50,10 +50,16 @@ function AdminLayout() {
   );
 
   const current = MENU.find((item) => item.to === pathname);
-  const canOpenCurrent = pathname === "/admin"
-    ? staff.permissions.includes("dashboard")
-    : Boolean(current && staff.permissions.includes(current.module));
-  const visibleMenu = isCEO ? MENU : MENU.filter((m) => staff.permissions.includes(m.module));
+  // The access-management area is private to the CEO account only.
+  const isAccessManagementRoute = pathname === "/admin/diretoria";
+  const canOpenCurrent = isAccessManagementRoute
+    ? isCEO
+    : pathname === "/admin"
+      ? staff.permissions.includes("dashboard")
+      : Boolean(current && staff.permissions.includes(current.module));
+  const visibleMenu = isCEO
+    ? MENU
+    : MENU.filter((m) => m.to !== "/admin/diretoria" && staff.permissions.includes(m.module));
   const groups = ["Principal", "Acessos e equipe", "Operações", "Eventos e comunicação", "Acadêmico", "Administração"];
 
   const nav = (
