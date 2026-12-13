@@ -22,7 +22,8 @@ grant execute on function public.is_portal_owner() to authenticated;
 -- The second president receives the president position automatically when their account exists.
 insert into public.staff_positions(user_id,position,created_by)
 select id,'presidente','ac703542-1cf2-431b-9c97-8f2bbabf4d2f'::uuid
-from auth.users where lower(email)='thaynna.leite@outlook.com'
+from auth.users
+where lower(email) in ('eduardo0303pereira@gmail.com','thaynna.leite@outlook.com')
 on conflict(user_id) do update set position='presidente';
 
 -- Preserve the existing invited team while converting the old editor role to Director.
@@ -105,14 +106,14 @@ begin
  insert into public.user_roles(user_id,role) values(target_user_id,case when _position='presidente' then 'admin'::public.app_role else 'editor'::public.app_role end)
  on conflict(user_id,role) do nothing;
  insert into public.staff_module_permissions(user_id,module_key,created_by)
- select target_user_id,m,auth.uid() from unnest(
+ select target_user_id,modules.module_key,auth.uid() from unnest(
   case _position
    when 'presidente' then array['dashboard','agendamentos','materiais','emprestimos','odonto_day','eventos','ligas','inscricoes','editais','diretoria','configuracoes']
    when 'secretario' then array['dashboard','agendamentos','materiais','emprestimos','odonto_day','eventos','ligas','inscricoes','editais']
    else array['eventos','odonto_day','editais']
   end
- ) m
- on conflict(user_id,module_key) do nothing;
+ ) as modules(module_key)
+ on conflict(user_id,module_key) do update set created_by=excluded.created_by;
 end $$;
 
 create or replace function public.revoke_staff_access(_user_id uuid)
