@@ -57,24 +57,18 @@ function Page() {
         </div>
         {q.isLoading ? <Loading /> : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {DIRECTORY.map((item) => {
-              const saved = (q.data ?? []).find((l) => {
-                const name = l.name.toLowerCase();
-                return name.includes(item.acronym.toLowerCase()) || item.name.toLowerCase().includes(name) || name.includes(item.name.toLowerCase().replace("liga acadêmica de ", "").replace("liga de ", ""));
-              });
+            {(q.data && q.data.length > 0 ? q.data : DIRECTORY).map((item: any) => {
+              const acronym = item.acronym ?? item.area ?? item.name.split(" ").map((w:string)=>w[0]).join("").slice(0,5).toUpperCase();
+              const instagram = item.instagram;
               return (
-                <article key={item.acronym} className="flex min-h-[112px] items-center gap-3 rounded-md border border-[#1D2643]/10 bg-white p-3.5 transition-colors hover:border-[#43557E]/40">
-                  {saved?.logo_url ? (
-                    <img src={saved.logo_url} alt={`Logotipo ${item.acronym}`} loading="lazy" className="size-[62px] shrink-0 rounded-full object-contain" />
-                  ) : (
-                    <div className="grid size-[62px] shrink-0 place-items-center rounded-full border border-[#1D2643]/15 bg-[#F7F5F0] text-center text-[11px] font-bold tracking-wide text-[#31487A]">{item.acronym}</div>
-                  )}
+                <article key={item.id ?? acronym} className="flex min-h-[112px] items-center gap-3 rounded-md border border-[#1D2643]/10 bg-white p-3.5 transition-colors hover:border-[#43557E]/40">
+                  {item.logo_url ? <img src={item.logo_url} alt={`Logotipo ${item.name}`} loading="lazy" className="size-[62px] shrink-0 rounded-full object-contain" /> : <div className="grid size-[62px] shrink-0 place-items-center rounded-full border border-[#1D2643]/15 bg-[#F7F5F0] text-center text-[11px] font-bold tracking-wide text-[#31487A]">{acronym}</div>}
                   <div className="min-w-0 flex-1">
-                    <p className="text-[9px] font-bold uppercase tracking-[.14em] text-[#667085]">{item.acronym}</p>
+                    <p className="text-[9px] font-bold uppercase tracking-[.14em] text-[#667085]">{item.area ?? acronym}</p>
                     <h3 className="mt-1 text-sm font-semibold leading-snug text-[#1D2643]">{item.name}</h3>
-                    <a href={`https://www.instagram.com/${item.instagram}/`} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#31487A] hover:underline">
-                      <Instagram className="size-3.5" /> @{item.instagram} <ArrowUpRight className="size-3" />
-                    </a>
+                    {item.description && <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#667085]">{item.description}</p>}
+                    {item.edital_url && <a href={item.edital_url} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#31487A] hover:underline">Acessar edital <ArrowUpRight className="size-3" /></a>}
+                    {instagram && <a href={`https://www.instagram.com/${instagram}/`} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#31487A] hover:underline"><Instagram className="size-3.5" /> @{instagram} <ArrowUpRight className="size-3" /></a>}
                   </div>
                 </article>
               );
