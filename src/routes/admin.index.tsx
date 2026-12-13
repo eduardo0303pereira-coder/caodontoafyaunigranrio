@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { LayoutDashboard, CalendarClock, Package, Repeat, Sparkles, Mic, Users, ClipboardList, Activity, ArrowUpRight } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { CalendarClock, Package, Repeat, Sparkles, Mic, Users, ClipboardList, Activity } from "lucide-react";
 import { supabase, fmtDateTime } from "@/lib/portal";
 
 export const Route = createFileRoute("/admin/")({ component: Page });
