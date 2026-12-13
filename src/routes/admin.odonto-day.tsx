@@ -1,29 +1,73 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Sparkles, Construction, ArrowRight } from "lucide-react";
+import { useMemo, useState, type ReactNode } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { CalendarDays, Plus, Pencil, Trash2, Search, Eye, EyeOff, Users, Upload, Image as ImageIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { supabase, uploadMedia, logAction, errorMessage, fmtDateTime } from "@/lib/portal";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/admin/odonto-day")({ component: Page });
-
-function Page() {
-  const Icon = Sparkles;
-  return (
-    <div className="mx-auto max-w-5xl space-y-7">
-      <header>
-        <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#657493]">ELO · Painel administrativo</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#1D2643] sm:text-[34px]">Odonto Day</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#778198]">Gerencie as atividades e informações do evento Odonto Day.</p>
-      </header>
-      <section className="overflow-hidden rounded-2xl border border-[#E7EAF0] bg-white shadow-[0_2px_10px_rgba(24,33,59,0.025)]">
-        <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:p-8">
-          <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[#EEF1F7] text-[#43557E]"><Icon className="size-7" /></div>
-          <div className="min-w-0 flex-1">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-700"><Construction className="size-3.5" /> Em preparação</div>
-            <h2 className="mt-3 text-lg font-semibold text-[#263452]">Odonto Day</h2>
-            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#778198]">Centralize a organização do evento e o acompanhamento das atividades. Esta área ainda está em construção; nenhuma ação de gestão está disponível por enquanto.</p>
-          </div>
-          <div className="hidden size-10 shrink-0 items-center justify-center rounded-full bg-[#F5F6F9] text-[#9AA3B4] sm:flex"><ArrowRight className="size-4" /></div>
-        </div>
-        <div className="border-t border-[#EDF0F4] bg-[#FAFBFC] px-6 py-4 text-xs text-[#929BAD] sm:px-8">O conteúdo e as operações deste módulo serão disponibilizados nesta área quando a implementação for concluída.</div>
-      </section>
-    </div>
-  );
+const db = supabase as any;
+type EventRow = {id:string;title:string;kind:string;edition:string|null;description:string|null;speaker:string|null;starts_at:string|null;ends_at:string|null;location:string|null;cover_url:string|null;capacity:number|null;registration_deadline:string|null;registrations_open:boolean;published:boolean;registered_count:number;certificate_info:string|null;schedule:any;speakers:any;sponsors:any;gallery:any};
+type Draft = {id?:string;title:string;kind:string;edition:string;description:string;speaker:string;starts_at:string;ends_at:string;location:string;cover_url:string;capacity:string;registration_deadline:string;registrations_open:boolean;published:boolean;certificate_info:string;schedule:string;speakers:string;sponsors:string;gallery:string};
+const blank=():Draft=>({title:"",kind:"odonto_day",edition:"",description:"",speaker:"",starts_at:"",ends_at:"",location:"",cover_url:"",capacity:"",registration_deadline:"",registrations_open:false,published:false,certificate_info:"",schedule:"[]",speakers:"[]",sponsors:"[]",gallery:"[]" });
+const localDate=(v:string|null)=>v?new Date(v).toISOString().slice(0,16):"";
+const jsonText=(v:any)=>JSON.stringify(Array.isArray(v)?v:[],null,2);
+function Page(){
+ const qc=useQueryClient(); const [edit,setEdit]=useState<Draft|null>(null); const [cover,setCover]=useState<File|null>(null); const [busy,setBusy]=useState(false); const [term,setTerm]=useState(""); const [showRegs,setShowRegs]=useState<string|null>(null);
+ const events=useQuery({queryKey:["admin","odonto-day-events"],queryFn:async()=>{const{data,error}=await db.from("events").select("*").eq("kind","odonto_day").order("starts_at",{ascending:false});if(error)throw error;return data as EventRow[]}});
+ const regs=useQuery({queryKey:["admin","event-registrations",showRegs],enabled:!!showRegs,queryFn:async()=>{const{data,error}=await db.from("event_registrations").select("*").eq("event_id",showRegs).order("created_at",{ascending:false});if(error)throw error;return data??[]}});
+ const filtered=useMemo(()=> (events.data??[]).filter(e=>`${e.title} ${e.speaker??""} ${e.location??""}`.toLowerCase().includes(term.toLowerCase())),[events.data,term]);
+ function openNew(){setCover(null);setEdit(blank());}
+ function openEdit(e:EventRow){setCover(null);setEdit({id:e.id,title:e.title,kind:"odonto_day",edition:e.edition??"",description:e.description??"",speaker:e.speaker??"",starts_at:localDate(e.starts_at),ends_at:localDate(e.ends_at),location:e.location??"",cover_url:e.cover_url??"",capacity:e.capacity?.toString()??"",registration_deadline:localDate(e.registration_deadline),registrations_open:e.registrations_open,published:e.published,certificate_info:e.certificate_info??"",schedule:jsonText(e.schedule),speakers:jsonText(e.speakers),sponsors:jsonText(e.sponsors),gallery:jsonText(e.gallery)});}
+ async function save(){
+  if(!edit?.title.trim())return void toast.error("Informe o título.");
+  setBusy(true);
+  try{
+   let coverUrl=edit.cover_url||null;if(cover)coverUrl=await uploadMedia(cover,"events/capas");
+   const parse=(s:string,label:string)=>{try{const v=JSON.parse(s||"[]");if(!Array.isArray(v))throw new Error();return v;}catch{throw new Error(`Confira o formato JSON do campo: ${label}.`)}};
+   const payload={title:edit.title.trim(),kind:"odonto_day",edition:edit.edition.trim()||null,description:edit.description.trim()||null,speaker:edit.speaker.trim()||null,starts_at:edit.starts_at?new Date(edit.starts_at).toISOString():null,ends_at:edit.ends_at?new Date(edit.ends_at).toISOString():null,location:edit.location.trim()||null,cover_url:coverUrl,capacity:edit.capacity?Number(edit.capacity):null,registration_deadline:edit.registration_deadline?new Date(edit.registration_deadline).toISOString():null,registrations_open:edit.registrations_open,published:edit.published,certificate_info:edit.certificate_info.trim()||null,schedule:parse(edit.schedule,"Programação"),speakers:parse(edit.speakers,"Palestrantes"),sponsors:parse(edit.sponsors,"Apoiadores"),gallery:parse(edit.gallery,"Galeria")};
+   const result=edit.id?await db.from("events").update(payload).eq("id",edit.id):await db.from("events").insert(payload);
+   if(result.error)throw result.error;
+   await logAction(edit.id?"editou":"cadastrou", "evento",payload.title);
+   toast.success(edit.published?"Evento salvo e publicado.":"Evento salvo como rascunho.");setEdit(null);setCover(null);await qc.invalidateQueries({queryKey:["admin","odonto-day-events"]});await qc.invalidateQueries({queryKey:["events-list"]});
+  }catch(e){toast.error(errorMessage(e));}finally{setBusy(false);}
+ }
+ async function toggle(e:EventRow){const next=!e.published;const{error}=await db.from("events").update({published:next}).eq("id",e.id);if(error)return void toast.error(errorMessage(error));await logAction(next?"publicou":"retirou do ar","evento",e.title);toast.success(next?"Evento publicado.":"Evento retirado do portal.");await qc.invalidateQueries({queryKey:["admin","odonto-day-events"]});await qc.invalidateQueries({queryKey:["events-list"]});}
+ async function remove(e:EventRow){if(!confirm(`Excluir definitivamente "${e.title}"? As inscrições vinculadas também poderão ser afetadas.`))return;const{error}=await db.from("events").delete().eq("id",e.id);if(error)return void toast.error(errorMessage(error));await logAction("excluiu","evento",e.title);toast.success("Evento excluído.");await qc.invalidateQueries({queryKey:["admin","odonto-day-events"]});}
+ return <div className="mx-auto max-w-6xl space-y-7">
+  <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#657493]">ELO · Painel administrativo</p><h1 className="mt-2 text-3xl font-bold tracking-tight text-[#1D2643] sm:text-[34px]">Odonto Day</h1><p className="mt-2 max-w-2xl text-sm text-[#778198]">Cadastre palestras e eventos na mesma área, publique a programação e acompanhe as inscrições.</p></div><Button onClick={openNew} className="w-full sm:w-auto"><Plus className="mr-2 size-4"/>Nova atividade do Odonto Day</Button></header>
+  <div className="grid gap-3 sm:grid-cols-3"><Metric label="Atividades do Odonto Day" value={events.data?.length??0}/><Metric label="Publicadas" value={(events.data??[]).filter(e=>e.published).length}/><Metric label="Inscrições recebidas" value={(events.data??[]).reduce((n,e)=>n+e.registered_count,0)}/></div>
+  <section className="overflow-hidden rounded-2xl border border-[#E7EAF0] bg-white"><div className="border-b border-[#EDF0F4] p-4"><div className="relative"><Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"/><Input value={term} onChange={e=>setTerm(e.target.value)} placeholder="Buscar atividade, palestrante ou local..." className="pl-9"/></div></div><div className="divide-y divide-[#EDF0F4]">
+   {events.isLoading?<p className="p-8 text-center text-sm text-muted-foreground">Carregando atividades...</p>:events.isError?<p className="p-8 text-center text-sm text-destructive">Não foi possível carregar os eventos.</p>:filtered.length===0?<div className="p-10 text-center"><CalendarDays className="mx-auto size-8 text-[#9AA3B4]"/><p className="mt-3 font-semibold text-[#263452]">Nenhuma atividade do Odonto Day cadastrada</p><p className="mt-1 text-sm text-muted-foreground">Cadastre a primeira atividade do Odonto Day.</p></div>:filtered.map(e=><article key={e.id} className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5"><div className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-xl bg-[#EEF1F7] text-[#43557E]">{e.cover_url?<img src={e.cover_url} alt="" className="size-full object-cover"/>:<CalendarDays className="size-7"/>}</div><div className="min-w-0 flex-1"><div className="flex flex-wrap gap-2"><span className="rounded-full bg-[#EEF1F7] px-2.5 py-1 text-[10px] font-bold uppercase text-[#43557E]">Odonto Day</span><span className={e.published?"rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700":"rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-bold text-amber-700"}>{e.published?"Publicado":"Rascunho"}</span><span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-slate-600">{e.registrations_open?"Inscrições abertas":"Inscrições fechadas"}</span></div><h2 className="mt-2 truncate font-semibold text-[#1D2643]">{e.title}</h2><p className="mt-1 text-xs text-muted-foreground">{e.starts_at?fmtDateTime(e.starts_at):"Data não definida"}{e.location?` · ${e.location}`:""} · {e.registered_count} inscrição(ões)</p></div><div className="flex flex-wrap gap-2"><Button size="sm" variant="outline" onClick={()=>setShowRegs(e.id)}><Users className="mr-1.5 size-3.5"/>Inscrições</Button><Button size="sm" variant="outline" onClick={()=>openEdit(e)}><Pencil className="mr-1.5 size-3.5"/>Editar</Button><Button size="sm" variant="outline" onClick={()=>void toggle(e)}>{e.published?<><EyeOff className="mr-1.5 size-3.5"/>Retirar</>:<><Eye className="mr-1.5 size-3.5"/>Publicar</>}</Button><Button size="sm" variant="ghost" onClick={()=>void remove(e)} aria-label="Excluir"><Trash2 className="size-4 text-destructive"/></Button></div></article>)}
+  </div></section>
+  <Dialog open={!!edit} onOpenChange={v=>{if(!v){setEdit(null);setCover(null);}}}><DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-2xl"><DialogHeader><DialogTitle>{edit?.id?"Editar atividade":"Cadastrar atividade do Odonto Day"}</DialogTitle></DialogHeader>{edit&&<div className="grid gap-4">
+   <div className="rounded-lg bg-[#EEF1F7] px-3 py-2 text-sm font-medium text-[#43557E]">Evento: Odonto Day</div>
+   <Field label="Título *"><Input value={edit.title} onChange={e=>setEdit({...edit,title:e.target.value})} placeholder="Ex.: Jornada Acadêmica de Odontologia"/></Field>
+   <Field label="Edição / subtítulo"><Input value={edit.edition} onChange={e=>setEdit({...edit,edition:e.target.value})} placeholder="Ex.: 2ª edição · 2027"/></Field>
+   <Field label="Descrição"><Textarea rows={4} value={edit.description} onChange={e=>setEdit({...edit,description:e.target.value})} placeholder="Apresentação e informações da atividade..."/></Field>
+   <Field label="Palestrante principal"><Input value={edit.speaker} onChange={e=>setEdit({...edit,speaker:e.target.value})} placeholder="Nome do palestrante (opcional)"/></Field>
+   <div className="grid gap-3 sm:grid-cols-2"><Field label="Início"><Input type="datetime-local" value={edit.starts_at} onChange={e=>setEdit({...edit,starts_at:e.target.value})}/></Field><Field label="Término"><Input type="datetime-local" value={edit.ends_at} onChange={e=>setEdit({...edit,ends_at:e.target.value})}/></Field></div>
+   <Field label="Local"><Input value={edit.location} onChange={e=>setEdit({...edit,location:e.target.value})} placeholder="Auditório, campus ou endereço"/></Field>
+   <Field label="Imagem de capa"><label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-input px-3 text-sm text-muted-foreground"><ImageIcon className="size-4"/><span className="flex-1 truncate">{cover?.name??(edit.cover_url?"Imagem já cadastrada":"Escolher imagem")}</span><input type="file" className="sr-only" accept="image/png,image/jpeg,image/webp" onChange={e=>setCover(e.target.files?.[0]??null)}/></label></Field>
+   <div className="grid gap-3 sm:grid-cols-2"><Field label="Limite de vagas (opcional)"><Input type="number" min="1" value={edit.capacity} onChange={e=>setEdit({...edit,capacity:e.target.value})}/></Field><Field label="Prazo de inscrição"><Input type="datetime-local" value={edit.registration_deadline} onChange={e=>setEdit({...edit,registration_deadline:e.target.value})}/></Field></div>
+   <Field label="Informações sobre certificados"><Textarea rows={2} value={edit.certificate_info} onChange={e=>setEdit({...edit,certificate_info:e.target.value})} placeholder="Como serão emitidos os certificados..."/></Field>
+   <JsonField label="Programação (JSON)" value={edit.schedule} onChange={v=>setEdit({...edit,schedule:v})} hint='Exemplo: [{"time":"09:00","title":"Abertura","subtitle":"Boas-vindas"}]'/>
+   <JsonField label="Palestrantes (JSON)" value={edit.speakers} onChange={v=>setEdit({...edit,speakers:v})} hint='Exemplo: [{"title":"Nome","subtitle":"Mini currículo","image":"URL da foto"}]'/>
+   <JsonField label="Patrocinadores (JSON)" value={edit.sponsors} onChange={v=>setEdit({...edit,sponsors:v})} hint='Exemplo: [{"title":"Empresa","image":"URL do logo"}]'/>
+   <JsonField label="Galeria (JSON)" value={edit.gallery} onChange={v=>setEdit({...edit,gallery:v})} hint='Exemplo: [{"title":"Momento","image":"URL da imagem"}]'/>
+   <label className="flex items-center gap-2 rounded-lg bg-[#F5F6F9] p-3 text-sm"><input type="checkbox" checked={edit.registrations_open} onChange={e=>setEdit({...edit,registrations_open:e.target.checked})}/> Abrir inscrições on-line</label>
+   <label className="flex items-center gap-2 rounded-lg bg-[#F5F6F9] p-3 text-sm font-medium"><input type="checkbox" checked={edit.published} onChange={e=>setEdit({...edit,published:e.target.checked})}/> Publicar no portal ao salvar</label>
+   <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end"><Button variant="outline" onClick={()=>setEdit(null)}>Cancelar</Button><Button disabled={busy} onClick={()=>void save()}>{busy?"Salvando...":"Salvar atividade"}</Button></div>
+  </div>}</DialogContent></Dialog>
+  <Dialog open={!!showRegs} onOpenChange={v=>{if(!v)setShowRegs(null);}}><DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-xl"><DialogHeader><DialogTitle>Inscrições recebidas</DialogTitle></DialogHeader>{regs.isLoading?<p className="py-6 text-sm text-muted-foreground">Carregando inscrições...</p>:regs.isError?<p className="py-6 text-sm text-destructive">Não foi possível carregar inscrições.</p>:regs.data?.length?<div className="divide-y">{regs.data.map((r:any)=><div key={r.id} className="py-3"><p className="font-semibold text-[#1D2643]">{r.name}</p><p className="text-sm text-muted-foreground">{r.email} · Matrícula: {r.registration}</p><p className="text-xs text-muted-foreground">{r.phone||"Sem telefone"} · {new Date(r.created_at).toLocaleString("pt-BR")}</p></div>)}</div>:<p className="py-6 text-sm text-muted-foreground">Ainda não há inscrições para esta atividade.</p>}</DialogContent></Dialog>
+ </div>;
 }
+function Field({label,children}:{label:string;children:ReactNode}){return <div className="grid gap-1.5"><Label>{label}</Label>{children}</div>}
+function JsonField({label,value,onChange,hint}:{label:string;value:string;onChange:(v:string)=>void;hint:string}){return <Field label={label}><Textarea rows={4} value={value} onChange={e=>onChange(e.target.value)} className="font-mono text-xs"/><p className="text-xs text-muted-foreground">{hint}</p></Field>}
+function Metric({label,value}:{label:string;value:number}){return <div className="rounded-xl border border-[#E7EAF0] bg-white p-4"><p className="text-xs text-muted-foreground">{label}</p><p className="mt-1 text-2xl font-bold tabular-nums text-[#1D2643]">{value}</p></div>}
