@@ -10,7 +10,7 @@ import { useStaff } from "@/lib/use-admin";
 
 export const Route = createFileRoute("/admin/diretoria")({ component: Page });
 
-const CEO_EMAIL = "eduardo0303pereira@gmail.com";
+const CEO_ID = "ac703542-1cf2-431b-9c97-8f2bbabf4d2f";
 const MODULES = [
   { key: "dashboard", label: "Dashboard" },
   { key: "agendamentos", label: "Reservas de espaços" },
@@ -36,7 +36,7 @@ type StaffMember = {
 
 function Page() {
   const staff = useStaff();
-  const isCEO = staff.session?.user.email?.toLowerCase() === CEO_EMAIL;
+  const isCEO = staff.session?.user.id === CEO_ID;
   const queryClient = useQueryClient();
   const [email, setEmail] = useState("");
   const [search, setSearch] = useState("");
@@ -136,7 +136,7 @@ function Page() {
           <div className="divide-y divide-border">
             {members.isLoading ? <div className="flex items-center gap-2 p-6 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" />Carregando equipe…</div>
               : members.error ? <div className="p-6 text-sm text-destructive">Não foi possível carregar os acessos. Execute a migração de permissões no banco e tente novamente.</div>
-              : visibleMembers.map(member => { const owner = member.email.toLowerCase() === CEO_EMAIL; return <article key={member.role_id} className="space-y-3 p-4 sm:p-5"><div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="break-all text-sm font-semibold text-[#1D2643]">{member.email}</p><p className="mt-1 text-xs text-muted-foreground">{owner ? "Administrador principal" : "Integrante da diretoria"}</p></div>{owner ? <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#F7F2E6] px-2.5 py-1 text-[11px] font-semibold text-[#80652D]"><Crown className="size-3.5" />CEO</span> : <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => void removeMember(member)} className="shrink-0 text-muted-foreground hover:text-destructive"><UserX className="mr-1.5 size-4" />Remover</Button>}</div>{!owner && <div className="flex flex-wrap gap-1.5">{(member.permissions ?? []).length ? member.permissions.map(key => <span key={key} className="rounded-md bg-[#F1F3F7] px-2 py-1 text-[11px] text-[#31487A]">{MODULES.find(m => m.key === key)?.label ?? key}</span>) : <span className="text-xs text-muted-foreground">Nenhuma área liberada</span>}</div>}</article>; })}
+              : visibleMembers.map(member => { const owner = member.user_id === CEO_ID; return <article key={member.role_id} className="space-y-3 p-4 sm:p-5"><div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="break-all text-sm font-semibold text-[#1D2643]">{member.email}</p><p className="mt-1 text-xs text-muted-foreground">{owner ? "Administrador principal" : "Integrante da diretoria"}</p></div>{owner ? <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#F7F2E6] px-2.5 py-1 text-[11px] font-semibold text-[#80652D]"><Crown className="size-3.5" />CEO</span> : <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => void removeMember(member)} className="shrink-0 text-muted-foreground hover:text-destructive"><UserX className="mr-1.5 size-4" />Remover</Button>}</div>{!owner && <div className="flex flex-wrap gap-1.5">{(member.permissions ?? []).length ? member.permissions.map(key => <span key={key} className="rounded-md bg-[#F1F3F7] px-2 py-1 text-[11px] text-[#31487A]">{MODULES.find(m => m.key === key)?.label ?? key}</span>) : <span className="text-xs text-muted-foreground">Nenhuma área liberada</span>}</div>}</article>; })}
             {!members.isLoading && !members.error && visibleMembers.length === 0 && <div className="p-8 text-center"><Users className="mx-auto size-7 text-muted-foreground/50" /><p className="mt-2 text-sm font-medium text-[#1D2643]">Nenhuma conta encontrada</p><p className="mt-1 text-xs text-muted-foreground">Tente outro e-mail ou adicione um integrante.</p></div>}
           </div>
         </section>
