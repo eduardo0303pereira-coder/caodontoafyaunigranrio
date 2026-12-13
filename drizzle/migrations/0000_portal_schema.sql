@@ -82,8 +82,8 @@ create table public.admin_logs (
 );
 alter table public.admin_logs enable row level security;
 grant select, insert on public.admin_logs to authenticated;
-create policy "logs read" on public.admin_logs for select to authenticated using ((select public.is_staff((select auth.uid()))));
-create policy "logs insert" on public.admin_logs for insert to authenticated with check ((select public.is_staff((select auth.uid()))));
+create policy "logs read" on public.admin_logs for select to authenticated using ((select public.has_module_access('dashboard')));
+create policy "logs insert" on public.admin_logs for insert to authenticated with check ((select public.has_module_access('dashboard')));
 create index on public.admin_logs (created_at desc);
 
 create table public.site_content (
@@ -95,9 +95,9 @@ alter table public.site_content enable row level security;
 grant select on public.site_content to anon, authenticated;
 grant insert, update, delete on public.site_content to authenticated;
 create policy "content public" on public.site_content for select to anon, authenticated using (true);
-create policy "content ins" on public.site_content for insert to authenticated with check ((select public.is_staff((select auth.uid()))));
-create policy "content upd" on public.site_content for update to authenticated using ((select public.is_staff((select auth.uid()))));
-create policy "content del" on public.site_content for delete to authenticated using ((select public.is_staff((select auth.uid()))));
+create policy "content ins" on public.site_content for insert to authenticated with check ((select public.has_module_access('configuracoes')));
+create policy "content upd" on public.site_content for update to authenticated using ((select public.has_module_access('configuracoes')));
+create policy "content del" on public.site_content for delete to authenticated using ((select public.has_module_access('configuracoes')));
 
 create table public.board_members (
   id uuid primary key default gen_random_uuid(),
@@ -287,7 +287,7 @@ create policy "auth read" on public.events for select to authenticated using (pu
 create policy "anon read" on public.leagues for select to anon using (published);
 create policy "auth read" on public.leagues for select to authenticated using (published);
 create policy "anon read" on public.posts for select to anon using (published);
-create policy "auth read" on public.posts for select to authenticated using (published or (select public.is_staff((select auth.uid()))));
+create policy "auth read" on public.posts for select to authenticated using (published or (select public.has_module_access('editais')));
 
 do $
 declare item record;
@@ -377,7 +377,7 @@ begin
   if tg_op = 'INSERT' then
     select * into m from public.materials where id = new.material_id for update;
     if m.id is null then raise exception 'Material não encontrado'; end if;
-    if not public.is_staff(auth.uid()) then
+    if not public.has_module_access('emprestimos') then
       new.status := 'solicitado';
       new.picked_up_at := null; new.returned_at := null;
     end if;
@@ -455,7 +455,7 @@ create trigger league_app_check before insert on public.league_applications
 create or replace function public.dashboard_stats()
 returns json language plpgsql stable security definer set search_path = public as $$
 begin
-  if not public.is_staff(auth.uid()) then raise exception 'Sem permissão'; end if;
+  if not public.has_module_access('dashboard') then raise exception 'Sem permissão'; end if;
   return json_build_object(
     'bookings_total', (select count(*) from public.bookings),
     'bookings_pending', (select count(*) from public.bookings where status = 'pendente'),
@@ -472,6 +472,6 @@ revoke execute on function public.dashboard_stats() from public, anon;
 grant execute on function public.dashboard_stats() to authenticated;
 
 create policy "media read" on storage.objects for select to anon, authenticated using (bucket_id = 'media');
-create policy "media staff insert" on storage.objects for insert to authenticated with check (bucket_id = 'media' and (select public.is_staff((select auth.uid()))));
-create policy "media staff update" on storage.objects for update to authenticated using (bucket_id = 'media' and (select public.is_staff((select auth.uid()))));
-create policy "media staff delete" on storage.objects for delete to authenticated using (bucket_id = 'media' and (select public.is_staff((select auth.uid()))));
+create policy "media staff insert" on storage.objects for insert to authenticated with check (bucket_id = 'media' and (select public.has_module_access('dashboard')));
+create policy "media staff update" on storage.objects for update to authenticated using (bucket_id = 'media' and (select public.has_module_access('dashboard')));
+create policy "media staff delete" on storage.objects for delete to authenticated using (bucket_id = 'media' and (select public.has_module_access('dashboard')));
