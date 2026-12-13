@@ -15,7 +15,7 @@ function Page() {
   const q = useQuery({
     queryKey: ["events-list"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("events").select("*").eq("published", true).eq("kind", "evento").order("starts_at", { ascending: false });
+      const { data, error } = await supabase.from("events").select("*").eq("published", true).order("starts_at", { ascending: false });
       if (error) throw error;
       return data;
     },
