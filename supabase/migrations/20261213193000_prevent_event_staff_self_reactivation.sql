@@ -101,7 +101,7 @@ create policy event_registrations_staff_update
   on public.event_registrations
   for update to authenticated
   using (
-    registered_by is distinct from auth.uid()
+    (public.is_portal_owner() or (registered_by is not null and registered_by <> auth.uid()))
     and exists (
       select 1
       from public.events e
