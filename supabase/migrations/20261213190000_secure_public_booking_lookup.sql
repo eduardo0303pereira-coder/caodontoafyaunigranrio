@@ -28,7 +28,7 @@ grant execute on function public.my_space_bookings(text,text) to anon,authentica
 -- Allow only the validated cancel_booking RPC to change a student's own booking status.
 create or replace function public.prevent_self_status_change()
 returns trigger language plpgsql security definer set search_path=public
-as $
+as $fn$
 declare caller_email text;
 begin
  if tg_table_name='bookings' and current_setting('app.allow_booking_cancel',true)='true' then
@@ -40,7 +40,7 @@ begin
  end if;
  return new;
 end
-$;
+$fn$;
 
 create or replace function public.cancel_booking(_code text,_email text)
 returns void language plpgsql security definer set search_path=public
