@@ -137,7 +137,7 @@ function Index() {
 
       <section className="bg-white py-8 sm:py-10">
         <Container>
-          <div className="flex flex-col gap-4 border-b border-[#1D2643]/15 pb-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-4 border-b border-[#1D2643]/15 pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#43557E]">Agenda acadêmica</p>
               <h2 className="mt-2 text-[26px] font-semibold leading-[1.12] tracking-[-.045em] text-[#1D2643] sm:text-3xl">Encontros que movimentam.</h2>
@@ -159,7 +159,7 @@ function Index() {
         </Container>
       </section>
 
-      <section className="bg-[#F7F5F0] py-8 sm:py-10">
+      <section className="bg-[#F2F1EC] py-9 sm:py-12">
         <Container>
           <div className="flex flex-col gap-4 border-b border-[#1D2643]/15 pb-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -175,7 +175,7 @@ function Index() {
                 <p className="max-w-md text-xs leading-5 text-[#667085]">Os comunicados oficiais da diretoria aparecerão aqui.</p>
               </div>
             ) : (
-              <div className="grid gap-0 divide-y divide-[#1D2643]/15 md:grid-cols-3 md:divide-x md:divide-y-0">
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {(posts.data ?? []).map((p) => <PostItem key={p.id} p={p} />)}
               </div>
             )}
