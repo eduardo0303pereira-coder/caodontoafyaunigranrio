@@ -137,9 +137,13 @@ revoke all on public.site_content, public.admin_logs, public.board_members,
  public.leagues, public.league_applications, public.posts, public.reservation_spaces,
  public.material_requests, public.material_request_items from anon, authenticated;
 
-grant select on public.site_content, public.board_members, public.availability_slots,
+grant select on public.site_content, public.board_members,
  public.material_categories, public.materials, public.events, public.leagues, public.posts,
  public.reservation_spaces to anon, authenticated;
+grant select on public.availability_slots to authenticated;
+revoke select on public.availability_slots from anon;
+grant select (id,service,starts_at,ends_at,capacity,booked_count,blocked,public_note,space_id,created_at)
+ on public.availability_slots to anon;
 grant insert, update, delete on public.site_content, public.board_members,
  public.availability_slots, public.material_categories, public.materials,
  public.events, public.leagues, public.posts, public.reservation_spaces to authenticated;
@@ -163,7 +167,9 @@ create policy board_members_staff_write on public.board_members
  with check(public.has_module_access('diretoria'));
 
 create policy slots_public_read on public.availability_slots
- for select to anon,authenticated using(true);
+ for select to anon using(true);
+create policy slots_staff_read on public.availability_slots
+ for select to authenticated using(public.has_module_access('agendamentos'));
 create policy slots_staff_write on public.availability_slots
  for all to authenticated using(public.has_module_access('agendamentos'))
  with check(public.has_module_access('agendamentos'));
