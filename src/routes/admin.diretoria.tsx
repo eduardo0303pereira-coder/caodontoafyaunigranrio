@@ -65,14 +65,14 @@ function Page() {
     setBusy(true);
     setNotice(null);
     try {
-      const { error } = await supabase.rpc("grant_staff_access", {
-        _email: email.trim(),
-        _permissions: permissions,
+      const { data, error } = await supabase.functions.invoke("invite-staff", {
+        body: { email: email.trim(), permissions },
       });
       if (error) throw error;
+      if (data?.error) throw new Error(data.error);
       setEmail("");
       setPermissions(["dashboard"]);
-      setNotice({ ok: true, text: "Acesso configurado. A pessoa poderá entrar com a conta que já possui." });
+      setNotice({ ok: true, text: "Convite enviado! A pessoa receberá um link para criar a própria senha, que não ficará visível para ninguém." });
       await queryClient.invalidateQueries({ queryKey: ["admin", "staff-access"] });
     } catch (error) {
       setNotice({ ok: false, text: error instanceof Error ? error.message : "Não foi possível conceder o acesso." });
@@ -120,13 +120,13 @@ function Page() {
       </div>
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)]">
         <section className="overflow-hidden rounded-xl border border-border bg-card">
-          <div className="border-b border-border px-5 py-4 sm:px-6"><div className="flex items-center gap-2"><UserPlus className="size-5 text-[#31487A]" /><h2 className="text-lg font-semibold text-[#1D2643]">Adicionar integrante</h2></div><p className="mt-1 text-sm text-muted-foreground">Use o e-mail da conta já cadastrada no portal.</p></div>
+          <div className="border-b border-border px-5 py-4 sm:px-6"><div className="flex items-center gap-2"><UserPlus className="size-5 text-[#31487A]" /><h2 className="text-lg font-semibold text-[#1D2643]">Adicionar integrante</h2></div><p className="mt-1 text-sm text-muted-foreground">Informe o e-mail da pessoa. Ela receberá um convite para criar a própria conta e senha.</p></div>
           <form onSubmit={addMember} className="space-y-5 p-5 sm:p-6">
             <div className="grid gap-2"><Label htmlFor="staff-email">E-mail da conta</Label><Input id="staff-email" type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="nome@exemplo.com" className="h-11" /></div>
             <fieldset><div className="mb-3 flex items-center justify-between gap-2"><legend className="text-sm font-semibold text-[#1D2643]">Permissões por área</legend><span className="text-xs text-muted-foreground">{permissions.length} selecionada(s)</span></div>
               <div className="grid gap-2 sm:grid-cols-2">{MODULES.map(module => <label key={module.key} className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border px-3 py-2.5 text-sm transition-colors ${permissions.includes(module.key) ? "border-[#9AA8C3] bg-[#F2F4F8] text-[#1D2643]" : "border-border bg-background text-muted-foreground hover:bg-muted/50"}`}><input type="checkbox" checked={permissions.includes(module.key)} onChange={() => togglePermission(module.key)} className="size-4 shrink-0 accent-[#31487A]" /><span className="leading-snug">{module.label}</span></label>)}</div>
             </fieldset>
-            <div className="rounded-lg bg-[#F7F5F0] p-3 text-xs leading-relaxed text-[#5B5B60]">Cada integrante entra com sua própria conta e senha. Não compartilhe credenciais por aqui.</div>
+            <div className="rounded-lg bg-[#F7F5F0] p-3 text-xs leading-relaxed text-[#5B5B60]">A pessoa receberá um link de ativação de uso único para definir sua senha privada. O CEO não terá acesso a essa senha.</div>
             <Button type="submit" disabled={busy || !email.trim() || permissions.length === 0} className="h-11 w-full sm:w-auto"><UserPlus className="mr-2 size-4" />{busy ? "Salvando acesso…" : "Conceder acesso"}</Button>
             {notice && <p role="status" className={`rounded-lg px-3 py-2 text-sm ${notice.ok ? "bg-[#EDF4F0] text-[#37634C]" : "bg-destructive/10 text-destructive"}`}>{notice.text}</p>}
           </form>
