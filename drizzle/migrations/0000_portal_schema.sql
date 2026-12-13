@@ -25,20 +25,9 @@ grant execute on function public.is_staff(uuid) to authenticated, service_role;
 create policy "roles read" on public.user_roles for select to authenticated
   using (user_id = (select auth.uid()) or (select public.has_role((select auth.uid()), 'admin')));
 create policy "roles insert" on public.user_roles for insert to authenticated
-  with check ((select public.has_role((select auth.uid()), 'admin')));
+  with check ((select public.is_portal_owner()));
 create policy "roles delete" on public.user_roles for delete to authenticated
-  using ((select public.has_role((select auth.uid()), 'admin')));
-
-create or replace function public.handle_first_admin()
-returns trigger language plpgsql security definer set search_path = public as $$
-begin
-  if not exists (select 1 from public.user_roles where role = 'admin') then
-    insert into public.user_roles(user_id, role) values (new.id, 'admin');
-  end if;
-  return new;
-end $$;
-create trigger on_auth_user_created_first_admin after insert on auth.users
-  for each row execute function public.handle_first_admin();
+  using ((select public.is_portal_owner()));
 
 create or replace function public.grant_role_by_email(_email text, _role public.app_role)
 returns void language plpgsql security definer set search_path = public as $$
