@@ -4,4 +4,4 @@ project_id = "oqzeguezxvylfkreqzmt"
 verify_jwt = true
 
 [auth]
-enable_signup = false
+enable_signup = true
