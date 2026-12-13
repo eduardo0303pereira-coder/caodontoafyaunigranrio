@@ -14,6 +14,13 @@ create table if not exists public.staff_module_permissions (
   unique(user_id,module_key)
 );
 alter table public.staff_module_permissions enable row level security;
+create or replace function public.is_portal_owner()
+returns boolean language sql stable security definer set search_path=public
+as $ select auth.uid()='ac703542-1cf2-431b-9c97-8f2bbabf4d2f'::uuid $;
+revoke execute on function public.is_portal_owner() from public,anon;
+grant execute on function public.is_portal_owner() to authenticated;
+
+
 revoke all on public.staff_module_permissions from anon, authenticated;
 grant select on public.staff_module_permissions to authenticated;
 
