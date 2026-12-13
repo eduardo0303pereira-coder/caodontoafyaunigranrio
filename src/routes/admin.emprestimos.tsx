@@ -1,29 +1,37 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Repeat, Construction, ArrowRight } from "lucide-react";
+import { useMemo, useState, type ReactNode } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Repeat, Search, Check, X, PackageCheck, Clock, RotateCcw } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { supabase, logAction, errorMessage, fmtDateTime } from "@/lib/portal";
+import { toast } from "sonner";
 
-export const Route = createFileRoute("/admin/emprestimos")({ component: Page });
-
-function Page() {
-  const Icon = Repeat;
-  return (
-    <div className="mx-auto max-w-5xl space-y-7">
-      <header>
-        <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#657493]">ELO · Painel administrativo</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#1D2643] sm:text-[34px]">Empréstimos e devoluções</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#778198]">Acompanhe solicitações, retiradas e devoluções de materiais.</p>
-      </header>
-      <section className="overflow-hidden rounded-2xl border border-[#E7EAF0] bg-white shadow-[0_2px_10px_rgba(24,33,59,0.025)]">
-        <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:p-8">
-          <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[#EEF1F7] text-[#43557E]"><Icon className="size-7" /></div>
-          <div className="min-w-0 flex-1">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-700"><Construction className="size-3.5" /> Em preparação</div>
-            <h2 className="mt-3 text-lg font-semibold text-[#263452]">Empréstimos e devoluções</h2>
-            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#778198]">Organize o fluxo de empréstimos em um só lugar. Esta área ainda está em construção; nenhuma ação de gestão está disponível por enquanto.</p>
-          </div>
-          <div className="hidden size-10 shrink-0 items-center justify-center rounded-full bg-[#F5F6F9] text-[#9AA3B4] sm:flex"><ArrowRight className="size-4" /></div>
-        </div>
-        <div className="border-t border-[#EDF0F4] bg-[#FAFBFC] px-6 py-4 text-xs text-[#929BAD] sm:px-8">O conteúdo e as operações deste módulo serão disponibilizados nesta área quando a implementação for concluída.</div>
-      </section>
-    </div>
-  );
+export const Route=createFileRoute("/admin/emprestimos")({component:Page});
+const db=supabase as any;
+type Loan={id:string;material_id:string;quantity:number;name:string;email:string;registration:string;phone:string|null;notes:string|null;status:string;due_date:string|null;picked_up_at:string|null;returned_at:string|null;created_at:string;materials?:{name:string}|null};
+const labels:Record<string,string>={solicitado:"Solicitado",ativo:"Em andamento",devolvido:"Devolvido",rejeitado:"Recusado"};
+function Page(){
+ const qc=useQueryClient();const [term,setTerm]=useState("");const [filter,setFilter]=useState("todos");const [selected,setSelected]=useState<Loan|null>(null);const [due,setDue]=useState("");const [notes,setNotes]=useState("");const [busy,setBusy]=useState(false);
+ const loans=useQuery({queryKey:["admin","loans"],queryFn:async()=>{const{data,error}=await db.from("loans").select("*,materials(name)").order("created_at",{ascending:false});if(error)throw error;return data as Loan[]}});
+ const filtered=useMemo(()=> (loans.data??[]).filter(l=>(filter==="todos"||l.status===filter)&&`${l.name} ${l.email} ${l.registration} ${l.materials?.name??""}`.toLowerCase().includes(term.toLowerCase())),[loans.data,filter,term]);
+ const counts={solicitado:(loans.data??[]).filter(l=>l.status==="solicitado").length,ativo:(loans.data??[]).filter(l=>l.status==="ativo").length,devolvido:(loans.data??[]).filter(l=>l.status==="devolvido").length};
+ async function change(l:Loan,status:"ativo"|"devolvido"|"rejeitado"){
+  setBusy(true);const payload:any={status};if(status==="ativo"){payload.picked_up_at=new Date().toISOString();payload.due_date=due||null;}if(status==="devolvido")payload.returned_at=new Date().toISOString();
+  const{error}=await db.from("loans").update(payload).eq("id",l.id);setBusy(false);if(error)return void toast.error(errorMessage(error));
+  await logAction(status==="ativo"?"registrou retirada":status==="devolvido"?"registrou devolução":"recusou","empréstimo",l.materials?.name??l.id);
+  toast.success(status==="ativo"?"Retirada registrada.":status==="devolvido"?"Devolução registrada.":"Solicitação recusada.");setSelected(null);await qc.invalidateQueries({queryKey:["admin","loans"]});
+ }
+ return <div className="mx-auto max-w-6xl space-y-7">
+  <header><p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#657493]">ELO · Painel administrativo</p><h1 className="mt-2 text-3xl font-bold tracking-tight text-[#1D2643] sm:text-[34px]">Empréstimos e devoluções</h1><p className="mt-2 max-w-2xl text-sm text-[#778198]">Acompanhe pedidos de empréstimo, registre a retirada dos materiais e confirme as devoluções.</p></header>
+  <div className="grid gap-3 sm:grid-cols-3"><Metric label="Aguardando análise" value={counts.solicitado}/><Metric label="Em andamento" value={counts.ativo}/><Metric label="Devolvidos" value={counts.devolvido}/></div>
+  <section className="overflow-hidden rounded-2xl border border-[#E7EAF0] bg-white"><div className="grid gap-3 border-b border-[#EDF0F4] p-4 sm:grid-cols-[1fr_220px]"><div className="relative"><Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"/><Input value={term} onChange={e=>setTerm(e.target.value)} placeholder="Buscar por estudante, matrícula ou material..." className="pl-9"/></div><select value={filter} onChange={e=>setFilter(e.target.value)} className="h-10 rounded-md border border-input bg-background px-3 text-sm"><option value="todos">Todos os empréstimos</option><option value="solicitado">Solicitados</option><option value="ativo">Em andamento</option><option value="devolvido">Devolvidos</option><option value="rejeitado">Recusados</option></select></div>
+  <div className="divide-y divide-[#EDF0F4]">{loans.isLoading?<p className="p-8 text-center text-sm text-muted-foreground">Carregando empréstimos...</p>:loans.isError?<p className="p-8 text-center text-sm text-destructive">Não foi possível carregar os empréstimos. Verifique as permissões do módulo.</p>:filtered.length===0?<div className="p-10 text-center"><Repeat className="mx-auto size-8 text-[#9AA3B4]"/><p className="mt-3 font-semibold text-[#263452]">Nenhum empréstimo encontrado</p><p className="mt-1 text-sm text-muted-foreground">As novas solicitações aparecerão aqui.</p></div>:filtered.map(l=><article key={l.id} className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5"><div className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#EEF1F7] text-[#43557E]"><PackageCheck className="size-5"/></div><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${l.status==="devolvido"?"bg-emerald-50 text-emerald-700":l.status==="solicitado"?"bg-amber-50 text-amber-700":l.status==="ativo"?"bg-blue-50 text-blue-700":"bg-slate-100 text-slate-600"}`}>{labels[l.status]??l.status}</span><span className="text-xs text-muted-foreground">{fmtDateTime(l.created_at)}</span></div><h2 className="mt-2 font-semibold text-[#1D2643]">{l.materials?.name??"Material não identificado"} · {l.quantity} un.</h2><p className="mt-1 text-sm text-muted-foreground">{l.name} · Matrícula {l.registration}</p><p className="text-xs text-muted-foreground">{l.email}{l.phone?` · ${l.phone}`:""}{l.due_date?` · Devolução prevista: ${new Date(l.due_date+"T12:00:00").toLocaleDateString("pt-BR")}`:""}</p>{l.notes&&<p className="mt-2 text-sm text-[#536078]">{l.notes}</p>}</div><div className="flex flex-wrap gap-2">{l.status==="solicitado"&&<><Button size="sm" onClick={()=>{setSelected(l);setDue("");setNotes(l.notes??"");}}><Check className="mr-1.5 size-3.5"/>Registrar retirada</Button><Button size="sm" variant="outline" onClick={()=>void change(l,"rejeitado")}><X className="mr-1.5 size-3.5"/>Recusar</Button></>}{l.status==="ativo"&&<Button size="sm" onClick={()=>void change(l,"devolvido")}><RotateCcw className="mr-1.5 size-3.5"/>Confirmar devolução</Button>}</div></article>)}</div></section>
+  <Dialog open={!!selected} onOpenChange={v=>!v&&setSelected(null)}><DialogContent><DialogHeader><DialogTitle>Registrar retirada do material</DialogTitle></DialogHeader>{selected&&<div className="grid gap-4"><div className="rounded-lg bg-[#F5F6F9] p-3 text-sm"><p className="font-semibold">{selected.materials?.name} · {selected.quantity} unidade(s)</p><p className="mt-1 text-muted-foreground">{selected.name} · {selected.registration}</p></div><Field label="Data prevista para devolução"><Input type="date" value={due} onChange={e=>setDue(e.target.value)}/></Field><Field label="Observações da retirada"><Textarea value={notes} onChange={e=>setNotes(e.target.value)} rows={3} placeholder="Condições do material, acessórios entregues..."/></Field><div className="flex justify-end gap-2"><Button variant="outline" onClick={()=>setSelected(null)}>Cancelar</Button><Button disabled={busy} onClick={()=>void change(selected,"ativo")}>{busy?"Salvando...":"Confirmar retirada"}</Button></div></div>}</DialogContent></Dialog>
+ </div>;
 }
+function Field({label,children}:{label:string;children:ReactNode}){return <div className="grid gap-1.5"><Label>{label}</Label>{children}</div>}
+function Metric({label,value}:{label:string;value:number}){return <div className="rounded-xl border border-[#E7EAF0] bg-white p-4"><p className="text-xs text-muted-foreground">{label}</p><p className="mt-1 text-2xl font-bold tabular-nums text-[#1D2643]">{value}</p></div>}
