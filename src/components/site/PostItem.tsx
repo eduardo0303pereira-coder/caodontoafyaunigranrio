@@ -1,4 +1,5 @@
 import { FileText, ExternalLink, ArrowUpRight } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { fmtDate, fmtShortDate, type Row } from "@/lib/portal";
 
 export function PostItem({ p, full }: { p: Row<"posts">; full?: boolean }) {
@@ -18,7 +19,7 @@ export function PostItem({ p, full }: { p: Row<"posts">; full?: boolean }) {
           {p.link_url && <a href={p.link_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 font-medium text-primary hover:underline"><ExternalLink className="size-4" /> Acessar link</a>}
         </div>
       )}
-      {!full && <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">Ler comunicado <ArrowUpRight className="size-4" /></span>}
+      {!full && <Link to="/editais/$id" params={{ id: p.id }} className="mt-5 inline-flex w-fit items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">Ler comunicado <ArrowUpRight className="size-4" /></Link>}
     </article>
   );
 }
