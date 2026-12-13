@@ -35,11 +35,8 @@ where r.role='editor' and r.user_id not in (
 )
 on conflict(user_id) do nothing;
 
--- Ensure the second president appears in the team list and has the legacy admin marker.
-insert into public.user_roles(user_id,role)
-select id,'admin'::public.app_role
-from auth.users where lower(email)='thaynna.leite@outlook.com'
-on conflict(user_id,role) do nothing;
+-- The second president is represented by staff_positions only.
+-- Do not insert a legacy admin role: the existing CEO-only trigger forbids it.
 
 create or replace function public.my_staff_position()
 returns text language sql stable security definer set search_path=public
@@ -77,11 +74,24 @@ begin
  if not public.is_portal_owner() then raise exception 'Somente a Presidência pode gerenciar a equipe.'; end if;
  return query
  select r.id,r.user_id,u.email::text,r.role::text,
-  case when public.is_portal_owner() then array[]::text[] else array[]::text[] end,
+  coalesce(array_agg(mp.module_key order by mp.module_key) filter (where mp.module_key is not null),'{}'::text[]),
   r.created_at,coalesce(p.position,case when r.role='admin' then 'presidente' else 'diretor' end)
- from public.user_roles r join auth.users u on u.id=r.user_id
+ from public.user_roles r
+ join auth.users u on u.id=r.user_id
  left join public.staff_positions p on p.user_id=r.user_id
- order by case when coalesce(p.position,'')='presidente' then 0 else 1 end,r.created_at;
+ left join public.staff_module_permissions mp on mp.user_id=r.user_id
+ group by r.id,r.user_id,u.email,r.role,p.position,r.created_at
+ union all
+ select null::uuid,p.user_id,u.email::text,'position'::text,
+  coalesce(array_agg(mp.module_key order by mp.module_key) filter (where mp.module_key is not null),'{}'::text[]),
+  p.created_at,p.position
+ from public.staff_positions p
+ join auth.users u on u.id=p.user_id
+ left join public.user_roles r on r.user_id=p.user_id
+ left join public.staff_module_permissions mp on mp.user_id=p.user_id
+ where r.user_id is null
+ group by p.user_id,u.email,p.created_at,p.position
+ order by 7,6;
 end $$;
 
 create or replace function public.grant_staff_position(_email text,_position text)
@@ -103,8 +113,15 @@ begin
  end if;
  insert into public.staff_positions(user_id,position,created_by) values(target_user_id,_position,auth.uid())
  on conflict(user_id) do update set position=excluded.position;
- insert into public.user_roles(user_id,role) values(target_user_id,case when _position='presidente' then 'admin'::public.app_role else 'editor'::public.app_role end)
- on conflict(user_id,role) do nothing;
+ -- Only the original CEO account carries the legacy admin role.
+ -- Other board positions are authorized by staff_positions.
+ if _position <> 'presidente'
+    and lower(trim(_email)) <> 'thaynna.leite@outlook.com'
+    and target_user_id <> 'ac703542-1cf2-431b-9c97-8f2bbabf4d2f'::uuid then
+   insert into public.user_roles(user_id,role)
+   values(target_user_id,'editor'::public.app_role)
+   on conflict(user_id,role) do nothing;
+ end if;
  insert into public.staff_module_permissions(user_id,module_key,created_by)
  select target_user_id,modules.module_key,auth.uid() from unnest(
   case _position
