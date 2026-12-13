@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CalendarDays, Plus, Pencil, Trash2, Search, Eye, EyeOff, Users, Upload, Image as ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -68,6 +68,6 @@ function Page(){
   <Dialog open={!!showRegs} onOpenChange={v=>{if(!v)setShowRegs(null);}}><DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-xl"><DialogHeader><DialogTitle>Inscrições recebidas</DialogTitle></DialogHeader>{regs.isLoading?<p className="py-6 text-sm text-muted-foreground">Carregando inscrições...</p>:regs.isError?<p className="py-6 text-sm text-destructive">Não foi possível carregar inscrições.</p>:regs.data?.length?<div className="divide-y">{regs.data.map((r:any)=><div key={r.id} className="py-3"><p className="font-semibold text-[#1D2643]">{r.name}</p><p className="text-sm text-muted-foreground">{r.email} · Matrícula: {r.registration}</p><p className="text-xs text-muted-foreground">{r.phone||"Sem telefone"} · {new Date(r.created_at).toLocaleString("pt-BR")}</p></div>)}</div>:<p className="py-6 text-sm text-muted-foreground">Ainda não há inscrições para esta atividade.</p>}</DialogContent></Dialog>
  </div>;
 }
-function Field({label,children}:{label:string;children:React.ReactNode}){return <div className="grid gap-1.5"><Label>{label}</Label>{children}</div>}
+function Field({label,children}:{label:string;children:ReactNode}){return <div className="grid gap-1.5"><Label>{label}</Label>{children}</div>}
 function JsonField({label,value,onChange,hint}:{label:string;value:string;onChange:(v:string)=>void;hint:string}){return <Field label={label}><Textarea rows={4} value={value} onChange={e=>onChange(e.target.value)} className="font-mono text-xs"/><p className="text-xs text-muted-foreground">{hint}</p></Field>}
 function Metric({label,value}:{label:string;value:number}){return <div className="rounded-xl border border-[#E7EAF0] bg-white p-4"><p className="text-xs text-muted-foreground">{label}</p><p className="mt-1 text-2xl font-bold tabular-nums text-[#1D2643]">{value}</p></div>}
