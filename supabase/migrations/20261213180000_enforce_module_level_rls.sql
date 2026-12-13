@@ -23,6 +23,9 @@ as $$ select auth.uid()='ac703542-1cf2-431b-9c97-8f2bbabf4d2f'::uuid $$;
 revoke execute on function public.is_portal_owner() from public, anon;
 grant execute on function public.is_portal_owner() to authenticated;
 
+-- The portal has exactly one administrator: the designated CEO account.
+delete from public.user_roles where role='admin' and user_id<>'ac703542-1cf2-431b-9c97-8f2bbabf4d2f'::uuid;
+
 create or replace function public.has_module_access(_module text)
 returns boolean language sql stable security definer set search_path=public
 as $$
