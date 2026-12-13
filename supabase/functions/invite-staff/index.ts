@@ -28,7 +28,7 @@ Deno.serve(async (req) => {
     if (!Array.isArray(permissions) || permissions.length === 0 || permissions.some((m: unknown) => typeof m !== "string" || !ALLOWED_MODULES.has(m))) throw new Error("Selecione ao menos uma área válida.");
 
     const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
-    const siteUrl = (Deno.env.get("SITE_URL") ?? "https://caodontoafyaunigranio.lovable.app").replace(/\/$/, "");
+    const siteUrl = (Deno.env.get("SITE_URL") ?? "https://caodontoafyaunigranrio.lovable.app").replace(/\/$/, "");
     const { data: invited, error: inviteError } = await admin.auth.admin.inviteUserByEmail(email, { redirectTo: siteUrl + "/reset-password" });
     if (inviteError) throw new Error(inviteError.message);
     if (!invited.user) throw new Error("O convite não retornou uma conta válida.");
