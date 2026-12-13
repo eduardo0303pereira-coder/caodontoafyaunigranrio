@@ -283,9 +283,9 @@ create policy "auth read" on public.material_categories for select to authentica
 create policy "anon read" on public.materials for select to anon using (true);
 create policy "auth read" on public.materials for select to authenticated using (true);
 create policy "anon read" on public.events for select to anon using (published);
-create policy "auth read" on public.events for select to authenticated using (published or (select public.is_staff((select auth.uid()))));
+create policy "auth read" on public.events for select to authenticated using (published);
 create policy "anon read" on public.leagues for select to anon using (published);
-create policy "auth read" on public.leagues for select to authenticated using (published or (select public.is_staff((select auth.uid()))));
+create policy "auth read" on public.leagues for select to authenticated using (published);
 create policy "anon read" on public.posts for select to anon using (published);
 create policy "auth read" on public.posts for select to authenticated using (published or (select public.is_staff((select auth.uid()))));
 
