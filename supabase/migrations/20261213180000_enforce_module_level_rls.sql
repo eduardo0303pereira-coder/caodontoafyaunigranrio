@@ -63,7 +63,7 @@ grant execute on function public.my_module_permissions() to authenticated;
 create or replace function public.list_staff_access()
 returns table(role_id uuid,user_id uuid,email text,role public.app_role,permissions text[],created_at timestamptz)
 language plpgsql stable security definer set search_path=public
-as $
+as $fn$
 begin
  if not public.is_portal_owner() then raise exception 'Somente a conta CEO pode consultar os acessos.'; end if;
  return query
@@ -74,11 +74,12 @@ begin
  left join public.staff_module_permissions p on p.user_id=r.user_id
  group by r.id,r.user_id,u.email,r.role,r.created_at
  order by r.created_at;
-end $;
+end
+$fn$;
 
 create or replace function public.grant_staff_access(_email text,_permissions text[])
 returns void language plpgsql security definer set search_path=public
-as $
+as $fn$
 declare target_user_id uuid;
 allowed_modules text[]:=array['dashboard','agendamentos','materiais','emprestimos','odonto_day','eventos','ligas','inscricoes','editais','diretoria','configuracoes'];
 begin
@@ -96,17 +97,19 @@ begin
  select target_user_id,x.module_key,auth.uid()
  from unnest(coalesce(_permissions,'{}'::text[])) x(module_key)
  on conflict(user_id,module_key) do nothing;
-end $;
+end
+$fn$;
 
 create or replace function public.revoke_staff_access(_user_id uuid)
 returns void language plpgsql security definer set search_path=public
-as $
+as $fn$
 begin
  if not public.is_portal_owner() then raise exception 'Somente a conta CEO pode remover acessos.'; end if;
  if _user_id='ac703542-1cf2-431b-9c97-8f2bbabf4d2f'::uuid then raise exception 'A conta CEO não pode perder o próprio acesso.'; end if;
  delete from public.staff_module_permissions where user_id=_user_id;
  delete from public.user_roles where user_id=_user_id and role='editor';
-end $;
+end
+$fn$;
 
 revoke execute on function public.list_staff_access() from public,anon;
 revoke execute on function public.grant_staff_access(text,text[]) from public,anon;
