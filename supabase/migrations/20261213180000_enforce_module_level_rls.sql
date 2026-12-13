@@ -41,8 +41,8 @@ as $$
        and r.role='editor'::public.app_role
        and p.module_key=_module
    )
- end
-$$;
+ end;
+$;
 revoke execute on function public.has_module_access(text) from public, anon;
 grant execute on function public.has_module_access(text) to authenticated;
 
@@ -74,7 +74,7 @@ begin
  left join public.staff_module_permissions p on p.user_id=r.user_id
  group by r.id,r.user_id,u.email,r.role,r.created_at
  order by r.created_at;
-end
+end;
 $fn$;
 
 create or replace function public.grant_staff_access(_email text,_permissions text[])
@@ -97,7 +97,7 @@ begin
  select target_user_id,x.module_key,auth.uid()
  from unnest(coalesce(_permissions,'{}'::text[])) x(module_key)
  on conflict(user_id,module_key) do nothing;
-end
+end;
 $fn$;
 
 create or replace function public.revoke_staff_access(_user_id uuid)
@@ -108,7 +108,7 @@ begin
  if _user_id='ac703542-1cf2-431b-9c97-8f2bbabf4d2f'::uuid then raise exception 'A conta CEO não pode perder o próprio acesso.'; end if;
  delete from public.staff_module_permissions where user_id=_user_id;
  delete from public.user_roles where user_id=_user_id and role='editor';
-end
+end;
 $fn$;
 
 revoke execute on function public.list_staff_access() from public,anon;
