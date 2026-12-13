@@ -62,7 +62,7 @@ function AdminLayout() {
   const groups = ["Principal", "Acessos e equipe", "Operações", "Eventos e comunicação", "Acadêmico", "Administração"];
 
   const nav = (
-    <nav className="space-y-5 px-3 py-5">
+    <nav className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-3 py-5 pb-8 [touch-action:pan-y]">
       {groups.map(group => {
         const items = visibleMenu.filter(item => item.group === group);
         if (!items.length) return null;
@@ -100,7 +100,7 @@ function AdminLayout() {
         <header className="sticky top-0 z-30 flex h-[68px] items-center gap-3 border-b border-[#E8EAF0] bg-white/95 px-4 backdrop-blur-md sm:px-6">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger aria-label="Abrir menu" className="inline-flex size-10 items-center justify-center rounded-xl border border-[#E8EAF0] text-[#263452] hover:bg-[#F5F6F9] lg:hidden"><Menu className="size-5" /></SheetTrigger>
-            <SheetContent side="left" className="w-[290px] border-0 bg-[#18213B] p-0"><SheetTitle className="sr-only">Menu do painel</SheetTitle>{brand}{nav}</SheetContent>
+            <SheetContent side="left" className="flex h-[100dvh] max-h-[100dvh] w-[290px] flex-col overflow-hidden border-0 bg-[#18213B] p-0 pb-[env(safe-area-inset-bottom)]"><SheetTitle className="sr-only">Menu do painel</SheetTitle><div className="shrink-0">{brand}</div>{nav}</SheetContent>
           </Sheet>
           <div className="min-w-0">
             <p className="truncate text-[10px] font-semibold uppercase tracking-[.16em] text-[#8991A2]">Centro Acadêmico · ELO</p>
