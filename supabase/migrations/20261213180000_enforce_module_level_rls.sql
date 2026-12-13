@@ -336,6 +336,8 @@ on conflict(id) do update set public=false,file_size_limit=10485760,allowed_mime
 drop policy if exists "student proofs upload" on storage.objects;
 drop policy if exists "student proofs staff read" on storage.objects;
 drop policy if exists "student proofs staff delete" on storage.objects;
+drop policy if exists "student proofs module read" on storage.objects;
+drop policy if exists "student proofs module delete" on storage.objects;
 create policy "student proofs upload" on storage.objects
  for insert to anon,authenticated with check(
   bucket_id='student-proofs'
