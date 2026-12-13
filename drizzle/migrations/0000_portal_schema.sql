@@ -9,7 +9,7 @@ create table public.user_roles (
   unique (user_id, role)
 );
 alter table public.user_roles enable row level security;
-grant select, insert, delete on public.user_roles to authenticated;
+grant select on public.user_roles to authenticated;
 
 create or replace function public.has_role(_user_id uuid, _role public.app_role)
 returns boolean language sql stable security definer set search_path = public as
@@ -23,17 +23,16 @@ grant execute on function public.has_role(uuid, public.app_role) to authenticate
 grant execute on function public.is_staff(uuid) to authenticated, service_role;
 
 create policy "roles read" on public.user_roles for select to authenticated
-  using (user_id = (select auth.uid()) or (select public.has_role((select auth.uid()), 'admin')));
-create policy "roles insert" on public.user_roles for insert to authenticated
-  with check ((select public.has_role((select auth.uid()), 'admin')));
-create policy "roles delete" on public.user_roles for delete to authenticated
-  using ((select public.has_role((select auth.uid()), 'admin')));
+  using (user_id = (select auth.uid()));
 
 create or replace function public.grant_role_by_email(_email text, _role public.app_role)
 returns void language plpgsql security definer set search_path = public as $$
 declare uid uuid;
 begin
-  if not public.has_role(auth.uid(), 'admin') then raise exception 'Sem permissão'; end if;
+  if auth.uid() is null or auth.uid() <> 'ac703542-1cf2-431b-9c97-8f2bbabf4d2f'::uuid then
+    raise exception 'Somente o CEO pode conceder acessos.';
+  end if;
+  if _role = 'admin' then raise exception 'Nao e permitido criar outro administrador por esta funcao.'; end if;
   select id into uid from auth.users where lower(email) = lower(trim(_email));
   if uid is null then raise exception 'Nenhuma conta encontrada com este e-mail. A pessoa precisa criar a conta primeiro.'; end if;
   insert into public.user_roles(user_id, role) values (uid, _role) on conflict do nothing;
