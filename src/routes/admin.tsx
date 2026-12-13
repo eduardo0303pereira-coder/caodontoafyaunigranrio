@@ -24,7 +24,7 @@ const MENU = [
   { to: "/admin/ligas", label: "Ligas acadêmicas", icon: Users, module: "ligas", group: "Acadêmico" },
   { to: "/admin/inscricoes", label: "Inscrições", icon: ClipboardList, module: "inscricoes", group: "Acadêmico" },
   { to: "/admin/editais", label: "Editais e comunicados", icon: FileText, module: "editais", group: "Acadêmico" },
-  { to: "/admin/diretoria", label: "Diretoria e usuários", icon: UserCog, module: "diretoria", group: "Administração" },
+  { to: "/admin/diretoria", label: "Acessos e equipe", icon: UserCog, module: "diretoria", group: "Acessos e equipe" },
   { to: "/admin/configuracoes", label: "Configurações", icon: Settings, module: "configuracoes", group: "Administração" },
 ];
 
@@ -54,7 +54,7 @@ function AdminLayout() {
     ? staff.permissions.includes("dashboard")
     : Boolean(current && staff.permissions.includes(current.module));
   const visibleMenu = isCEO ? MENU : MENU.filter((m) => staff.permissions.includes(m.module));
-  const groups = ["Principal", "Operações", "Eventos e comunicação", "Acadêmico", "Administração"];
+  const groups = ["Principal", "Acessos e equipe", "Operações", "Eventos e comunicação", "Acadêmico", "Administração"];
 
   const nav = (
     <nav className="space-y-5 px-3 py-5">
