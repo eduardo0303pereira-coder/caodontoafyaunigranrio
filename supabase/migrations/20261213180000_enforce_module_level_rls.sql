@@ -358,6 +358,10 @@ drop policy if exists "media staff read" on storage.objects;
 drop policy if exists "media staff insert" on storage.objects;
 drop policy if exists "media staff update" on storage.objects;
 drop policy if exists "media staff delete" on storage.objects;
+drop policy if exists "media public read" on storage.objects;
+drop policy if exists "media authorized upload" on storage.objects;
+drop policy if exists "media authorized update" on storage.objects;
+drop policy if exists "media authorized delete" on storage.objects;
 create policy "media public read" on storage.objects
  for select to anon,authenticated using(bucket_id='media');
 create policy "media authorized upload" on storage.objects
