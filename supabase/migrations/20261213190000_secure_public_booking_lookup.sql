@@ -39,7 +39,7 @@ begin
   raise exception 'Voce nao pode alterar o status do seu proprio registro.';
  end if;
  return new;
-end
+end;
 $fn$;
 
 create or replace function public.cancel_booking(_code text,_email text)
@@ -62,8 +62,8 @@ begin
  if not found then
    raise exception 'Solicitação não encontrada, protocolo inválido ou reserva não pode mais ser cancelada.';
  end if;
-end
-$$;
+end;
+$;
 revoke execute on function public.cancel_booking(text,text) from public;
 grant execute on function public.cancel_booking(text,text) to anon,authenticated;
 
