@@ -20,6 +20,9 @@ const POSITIONS: { value: Position; label: string; description: string }[] = [
   { value: "secretario", label: "Secretário", description: "Acompanha e administra todas as demandas e solicitações." },
   { value: "diretor", label: "Diretor", description: "Publica eventos e editais e atua na comunicação com os alunos." },
 ];
+const PORTAL_OWNER_ID = "ac703542-1cf2-431b-9c97-8f2bbabf4d2f";
+const effectivePosition = (member: StaffMember): Position =>
+  member.user_id === PORTAL_OWNER_ID ? "presidente" : member.staff_position;
 const positionLabel = (position: Position) => POSITIONS.find(p => p.value === position)?.label ?? "Diretor";
 
 function Page() {
@@ -67,7 +70,7 @@ function Page() {
   }
   if (!isPresident) return <div><h1 className="text-3xl font-semibold text-navy">Acessos e equipe</h1><p className="mt-3 text-muted-foreground">Área exclusiva da Presidência.</p></div>;
   const visible = (members.data ?? []).filter(m => m.email.toLowerCase().includes(search.toLowerCase()));
-  const presidents = (members.data ?? []).filter(m => m.staff_position === "presidente").length;
+  const presidents = (members.data ?? []).filter(m => effectivePosition(m) === "presidente").length;
   return (
     <div className="mx-auto max-w-6xl space-y-7 pb-10">
       <header className="rounded-2xl bg-[#1D2643] px-6 py-7 text-white sm:px-8">
@@ -94,7 +97,7 @@ function Page() {
           <div className="divide-y">
             {members.isLoading ? <div className="flex items-center gap-2 p-6 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin"/>Carregando equipe…</div>
             : members.error ? <p className="p-6 text-sm text-destructive">Não foi possível carregar a equipe. A migração de cargos precisa ser aplicada no banco.</p>
-            : visible.map(member=><article key={member.user_id} className="flex items-center justify-between gap-3 p-4"><div className="min-w-0"><p className="break-all text-sm font-semibold text-[#1D2643]">{member.email}</p><span className={`mt-1 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${member.staff_position==="presidente" ? "bg-[#F7F2E6] text-[#80652D]" : "bg-[#F1F3F7] text-[#31487A]"}`}>{member.staff_position==="presidente" && <Crown className="size-3"/>}{positionLabel(member.staff_position)}</span></div>{member.staff_position!=="presidente" && <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={()=>void removeMember(member)} className="shrink-0 text-muted-foreground hover:text-destructive"><UserX className="mr-1.5 size-4"/>Remover</Button>}</article>)}
+            : visible.map(member=><article key={member.user_id} className="flex items-center justify-between gap-3 p-4"><div className="min-w-0"><p className="break-all text-sm font-semibold text-[#1D2643]">{member.email}</p><span className={`mt-1 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold ${effectivePosition(member)==="presidente" ? "bg-[#F7F2E6] text-[#80652D]" : "bg-[#F1F3F7] text-[#31487A]"}`}>{effectivePosition(member)==="presidente" && <Crown className="size-3"/>}{positionLabel(effectivePosition(member))}</span></div>{effectivePosition(member)!=="presidente" && <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={()=>void removeMember(member)} className="shrink-0 text-muted-foreground hover:text-destructive"><UserX className="mr-1.5 size-4"/>Remover</Button>}</article>)}
             {!members.isLoading && !members.error && visible.length===0 && <div className="p-8 text-center"><Users className="mx-auto size-7 text-muted-foreground/50"/><p className="mt-2 text-sm font-medium">Nenhuma conta encontrada</p></div>}
           </div>
         </section>
