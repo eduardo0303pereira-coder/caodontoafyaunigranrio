@@ -13,7 +13,6 @@ export const Route = createFileRoute("/admin")({
   component: AdminLayout,
 });
 
-const CEO_ID = "ac703542-1cf2-431b-9c97-8f2bbabf4d2f";
 const MENU = [
   { to: "/admin", label: "Visão geral", icon: LayoutDashboard, module: "dashboard", group: "Principal" },
   { to: "/admin/agendamentos", label: "Reservas de espaços", icon: CalendarClock, module: "agendamentos", group: "Operações" },
@@ -36,7 +35,7 @@ function AdminLayout() {
   if (staff.loading) return <div className="grid min-h-screen place-items-center bg-[#F5F6F9] text-sm text-muted-foreground">Carregando painel…</div>;
   if (!staff.session) return <LoginForm />;
 
-  const isCEO = staff.session.user.id === CEO_ID;
+  const isCEO = staff.position === "presidente";
   const hasAdminAccess = isCEO || (staff.roles.includes("editor") && staff.permissions.length > 0);
   if (!hasAdminAccess) return (
     <div className="grid min-h-screen place-items-center bg-[#F5F6F9] px-4">
@@ -120,7 +119,7 @@ function AdminLayout() {
               <div className="mx-auto mt-12 max-w-lg rounded-2xl border border-[#E5E8EF] bg-white p-8 text-center shadow-sm">
                 <ShieldCheck className="mx-auto size-9 text-[#9AA5B8]" />
                 <h1 className="mt-4 text-xl font-semibold text-[#1D2643]">Acesso não autorizado</h1>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">O CEO ainda não liberou este módulo para sua conta.</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">A Presidência ainda não liberou este módulo para sua conta.</p>
               </div>
             )}
           </div>
