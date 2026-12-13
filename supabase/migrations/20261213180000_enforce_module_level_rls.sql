@@ -29,20 +29,18 @@ delete from public.user_roles where role='admin' and user_id<>'ac703542-1cf2-431
 
 create or replace function public.has_module_access(_module text)
 returns boolean language sql stable security definer set search_path=public
-as $$
+as $fn$
  select case
    when auth.uid() is null then false
    when public.is_portal_owner() then true
    else exists (
-     select 1
-     from public.user_roles r
+     select 1 from public.user_roles r
      join public.staff_module_permissions p on p.user_id=r.user_id
-     where r.user_id=auth.uid()
-       and r.role='editor'::public.app_role
+     where r.user_id=auth.uid() and r.role='editor'::public.app_role
        and p.module_key=_module
    )
- end;
-$;
+ end
+$fn$;
 revoke execute on function public.has_module_access(text) from public, anon;
 grant execute on function public.has_module_access(text) to authenticated;
 
