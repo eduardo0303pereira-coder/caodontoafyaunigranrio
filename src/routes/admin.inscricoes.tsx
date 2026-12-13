@@ -11,7 +11,7 @@ function Page() {
         <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#C7D2E8]">ELO · Painel administrativo</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-[34px]">Inscrições</h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/70">Acompanhe inscrições e processos de participação nas atividades do CA.</p>
-      </header>
+      </div></header>
       <section className="overflow-hidden rounded-2xl border border-[#E3E7EF] bg-white shadow-[0_5px_20px_rgba(24,33,59,.05)]">
         <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:p-8">
           <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[#EEF1F7] text-[#43557E]"><Icon className="size-7" /></div>
