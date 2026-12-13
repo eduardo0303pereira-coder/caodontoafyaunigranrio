@@ -25,6 +25,23 @@ $$;
 revoke execute on function public.my_space_bookings(text,text) from public;
 grant execute on function public.my_space_bookings(text,text) to anon,authenticated;
 
+-- Allow only the validated cancel_booking RPC to change a student's own booking status.
+create or replace function public.prevent_self_status_change()
+returns trigger language plpgsql security definer set search_path=public
+as $
+declare caller_email text;
+begin
+ if tg_table_name='bookings' and current_setting('app.allow_booking_cancel',true)='true' then
+  return new;
+ end if;
+ caller_email:=lower(coalesce(auth.jwt()->>'email',''));
+ if caller_email<>'' and caller_email=lower(coalesce(old.email,'')) and new.status is distinct from old.status then
+  raise exception 'Voce nao pode alterar o status do seu proprio registro.';
+ end if;
+ return new;
+end
+$;
+
 create or replace function public.cancel_booking(_code text,_email text)
 returns void language plpgsql security definer set search_path=public
 as $$
@@ -32,6 +49,7 @@ begin
  if coalesce(trim(_code),'')='' or coalesce(trim(_email),'')='' then
    raise exception 'Informe o protocolo e o e-mail usados na solicitação.';
  end if;
+ perform set_config('app.allow_booking_cancel','true',true);
  update public.bookings
  set status='cancelado'
  where code=upper(trim(_code))
