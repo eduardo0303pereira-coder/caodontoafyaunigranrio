@@ -3,7 +3,9 @@
 alter table public.bookings
   alter column code set default upper(replace(gen_random_uuid()::text,'-',''));
 
-create or replace function public.my_space_bookings(_email text,_code text)
+drop function if exists public.my_space_bookings(text,text);
+
+create function public.my_space_bookings(_email text,_code text)
 returns table(
  code text,space_name text,starts_at timestamptz,ends_at timestamptz,status text,
  created_at timestamptz,organization text,activity text,review_note text
