@@ -13,6 +13,8 @@ export const Route = createFileRoute("/admin")({
   component: AdminLayout,
 });
 
+const CEO_EMAIL = "eduardo0303pereira@gmail.com";
+
 const MENU = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { to: "/admin/agendamentos", label: "Reservas de espaços", icon: CalendarClock },
@@ -32,12 +34,14 @@ function AdminLayout() {
   const [open, setOpen] = useState(false);
   if (staff.loading) return <div className="grid min-h-screen place-items-center text-sm text-muted-foreground">Carregando…</div>;
   if (!staff.session) return <LoginForm />;
-  if (staff.roles.length === 0)
+  const isCEO = staff.session.user.email?.toLowerCase() === CEO_EMAIL;
+  const hasAdminAccess = isCEO || staff.roles.length > 0;
+  if (!hasAdminAccess)
     return (
       <div className="grid min-h-screen place-items-center px-4">
         <div className="max-w-md text-center">
           <h1 className="text-3xl font-semibold text-navy">Acesso pendente</h1>
-          <p className="mt-2 text-muted-foreground">Sua conta ({staff.session.user.email}) ainda não tem permissão. Peça a um administrador da diretoria para liberar seu acesso em “Diretoria e usuários”.</p>
+          <p className="mt-2 text-muted-foreground">Sua conta ({staff.session.user.email}) não está autorizada para acessar a administração. Somente a conta CEO ou e-mails liberados por ela podem entrar no painel.</p>
           <Button className="mt-6" variant="outline" onClick={() => supabase.auth.signOut()}>Sair</Button>
         </div>
       </div>
@@ -69,7 +73,7 @@ function AdminLayout() {
             <SheetTrigger aria-label="Abrir menu" className="inline-flex size-9 items-center justify-center rounded-md hover:bg-muted lg:hidden"><Menu className="size-5" /></SheetTrigger>
             <SheetContent side="left" className="w-64 bg-sidebar p-0"><SheetTitle className="sr-only">Menu</SheetTitle>{brand}{nav}</SheetContent>
           </Sheet>
-          <span className="min-w-0 truncate text-sm text-muted-foreground">{staff.session.user.email} · {staff.roles.includes("admin") ? "Administrador" : "Editor"}</span>
+          <span className="min-w-0 truncate text-sm text-muted-foreground">{staff.session.user.email} · {isCEO ? "CEO" : staff.roles.includes("admin") ? "Administrador" : "Integrante autorizado"}</span>
           <div className="ml-auto flex items-center gap-1">
             <Link to="/" className="inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-sm text-primary hover:bg-muted"><ExternalLink className="size-4" /> <span className="hidden sm:inline">Ver portal</span></Link>
             <Button variant="ghost" size="sm" onClick={() => supabase.auth.signOut()}><LogOut className="size-4" /> Sair</Button>
