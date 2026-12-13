@@ -25,6 +25,21 @@ select id,'presidente','ac703542-1cf2-431b-9c97-8f2bbabf4d2f'::uuid
 from auth.users where lower(email)='thaynna.leite@outlook.com'
 on conflict(user_id) do update set position='presidente';
 
+-- Preserve the existing invited team while converting the old editor role to Director.
+insert into public.staff_positions(user_id,position,created_by)
+select r.user_id,'diretor','ac703542-1cf2-431b-9c97-8f2bbabf4d2f'::uuid
+from public.user_roles r
+where r.role='editor' and r.user_id not in (
+ select user_id from public.staff_positions
+)
+on conflict(user_id) do nothing;
+
+-- Ensure the second president appears in the team list and has the legacy admin marker.
+insert into public.user_roles(user_id,role)
+select id,'admin'::public.app_role
+from auth.users where lower(email)='thaynna.leite@outlook.com'
+on conflict(user_id,role) do nothing;
+
 create or replace function public.my_staff_position()
 returns text language sql stable security definer set search_path=public
 as $$
