@@ -57,3 +57,7 @@ as $$
  where false
 $$;
 revoke execute on function public.my_bookings(text,text) from public,anon,authenticated;
+
+-- Disable legacy public booking RPCs that are no longer used by the current portal flow.
+revoke execute on function public.submit_booking(uuid,text,text,text,text,text) from public,anon,authenticated;
+revoke execute on function public.submit_space_booking(uuid,text,text,text,text,text,text,integer,text) from public,anon,authenticated;
