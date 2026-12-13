@@ -14,6 +14,7 @@ export function LoginForm() {
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
     const fd = new FormData(e.currentTarget);
     const email = String(fd.get("email") ?? "").trim();
     const password = String(fd.get("password") ?? "");
@@ -39,7 +40,7 @@ export function LoginForm() {
             ? "Cadastro recebido! Sua solicitação está aguardando aprovação da Presidência."
             : "Cadastro iniciado! Confira seu e-mail para confirmar a conta. Depois, a Presidência poderá aprovar seu acesso.",
         });
-        e.currentTarget.reset();
+        form.reset();
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
         if (error) throw error;
