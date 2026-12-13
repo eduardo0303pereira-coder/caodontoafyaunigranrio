@@ -12,11 +12,12 @@ returns table(
 )
 language sql stable security definer set search_path=public
 as $$
- select b.code,sp.name,s.starts_at,s.ends_at,b.status,b.created_at,
-        b.organization,b.activity,b.review_note
+ select b.code,coalesce(sp.name,'Ambiente a definir'),
+        coalesce(s.starts_at,b.preferred_date::timestamp at time zone 'America/Sao_Paulo'),
+        s.ends_at,b.status,b.created_at,b.organization,b.activity,b.review_note
  from public.bookings b
- join public.availability_slots s on s.id=b.slot_id
- join public.reservation_spaces sp on sp.id=s.space_id
+ left join public.availability_slots s on s.id=b.slot_id
+ left join public.reservation_spaces sp on sp.id=s.space_id
  where b.email=lower(trim(_email))
    and b.code=upper(trim(_code))
  limit 1
@@ -36,8 +37,9 @@ begin
  where code=upper(trim(_code))
    and email=lower(trim(_email))
    and status in ('pendente','confirmado')
-   and slot_id in (
-     select id from public.availability_slots where starts_at>now()
+   and (
+     (slot_id is null and preferred_date>=current_date)
+     or exists(select 1 from public.availability_slots s where s.id=bookings.slot_id and s.starts_at>now())
    );
  if not found then
    raise exception 'Solicitação não encontrada, protocolo inválido ou reserva não pode mais ser cancelada.';
