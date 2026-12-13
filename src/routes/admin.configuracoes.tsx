@@ -6,13 +6,13 @@ export const Route = createFileRoute("/admin/configuracoes")({ component: Page }
 function Page() {
   const Icon = Settings;
   return (
-    <div className="mx-auto max-w-5xl space-y-7">
-      <header>
-        <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#657493]">ELO · Painel administrativo</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#1D2643] sm:text-[34px]">Configurações</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#778198]">Consulte as opções administrativas e as definições gerais do portal.</p>
+    <div className="mx-auto max-w-5xl space-y-6 pb-8">
+      <header className="relative overflow-hidden rounded-2xl bg-[#1D2643] px-5 py-6 text-white shadow-[0_12px_30px_rgba(29,38,67,.12)] sm:px-8 sm:py-8"><div className="pointer-events-none absolute -right-8 -top-16 size-56 rounded-full border border-white/10"/><div className="relative">
+        <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#C7D2E8]">ELO · Painel administrativo</p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-[34px]">Configurações</h1>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/70">Consulte as opções administrativas e as definições gerais do portal.</p>
       </header>
-      <section className="overflow-hidden rounded-2xl border border-[#E7EAF0] bg-white shadow-[0_2px_10px_rgba(24,33,59,0.025)]">
+      <section className="overflow-hidden rounded-2xl border border-[#E3E7EF] bg-white shadow-[0_5px_20px_rgba(24,33,59,.05)]">
         <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:p-8">
           <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[#EEF1F7] text-[#43557E]"><Icon className="size-7" /></div>
           <div className="min-w-0 flex-1">
