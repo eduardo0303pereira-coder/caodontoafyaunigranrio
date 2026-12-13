@@ -44,7 +44,7 @@ $fn$;
 
 create or replace function public.cancel_booking(_code text,_email text)
 returns void language plpgsql security definer set search_path=public
-as $$
+as $fn$
 begin
  if coalesce(trim(_code),'')='' or coalesce(trim(_email),'')='' then
    raise exception 'Informe o protocolo e o e-mail usados na solicitação.';
@@ -63,7 +63,8 @@ begin
    raise exception 'Solicitação não encontrada, protocolo inválido ou reserva não pode mais ser cancelada.';
  end if;
 end;
-$;
+$fn$;
+
 revoke execute on function public.cancel_booking(text,text) from public;
 grant execute on function public.cancel_booking(text,text) to anon,authenticated;
 
