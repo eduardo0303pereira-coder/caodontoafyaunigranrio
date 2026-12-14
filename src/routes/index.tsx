@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, ArrowUpRight, CalendarClock, Package, Sparkles, Mic, FileText } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarClock, CalendarDays, Package, Sparkles, Mic, FileText, Bell, Clock3 } from "lucide-react";
 import { PublicPage, Container, EmptyState } from "@/components/site/PublicPage";
 import { EventCard } from "@/components/site/EventCard";
 import { PostItem } from "@/components/site/PostItem";
@@ -135,52 +135,60 @@ function Index() {
         </section>
       )}
 
-      <section className="bg-white py-8 sm:py-10">
+      <section className="bg-[#F7F5F0] py-10 sm:py-14">
         <Container>
-          <div className="flex flex-col gap-4 border-b border-[#1D2643]/15 pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-6 flex items-end justify-between gap-4 border-b border-[#1D2643]/15 pb-5">
             <div>
-              <p className="text-[9px] font-extrabold uppercase tracking-[.2em] text-[#43557E]">Agenda acadêmica</p>
-              <h2 className="mt-2 text-[26px] font-semibold leading-[1.12] tracking-[-.045em] text-[#1D2643] sm:text-3xl">Encontros que movimentam.</h2>
+              <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#43557E]">Agenda acadêmica</p>
+              <h2 className="mt-2 text-[27px] font-semibold leading-[1.08] tracking-[-.045em] text-[#1D2643] sm:text-4xl">Encontros que movimentam.</h2>
+              <p className="mt-2 max-w-md text-sm leading-6 text-[#70798A]">Palestras, atividades e experiências para viver a Odontologia além da sala de aula.</p>
             </div>
-            <Link to="/eventos" className="inline-flex w-fit items-center gap-2 text-[10px] font-bold uppercase tracking-[.12em] text-[#31487A] hover:underline">Ver agenda <ArrowRight className="size-3.5" /></Link>
+            <Link to="/eventos" className="mb-1 inline-flex shrink-0 items-center gap-2 rounded-full border border-[#D5D9E1] bg-white px-4 py-2.5 text-[10px] font-bold uppercase tracking-[.12em] text-[#31487A] transition-colors hover:bg-[#EEF1F6]">Ver agenda <ArrowRight className="size-3.5" /></Link>
           </div>
-          <div className="mt-4">
-            {(events.data ?? []).length === 0 ? (
-              <div className="flex flex-col gap-1 border-b border-[#1D2643]/10 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-                <p className="text-sm font-semibold text-[#1D2643]">Nenhum evento agendado</p>
-                <p className="max-w-md text-xs leading-5 text-[#667085]">Os próximos eventos aparecerão aqui assim que forem publicados pela diretoria.</p>
+          {(events.data ?? []).length === 0 ? (
+            <div className="relative isolate overflow-hidden rounded-[24px] bg-[#1D2643] px-6 py-8 text-white shadow-[0_16px_38px_rgba(29,38,67,.12)] sm:px-10 sm:py-10">
+              <div className="pointer-events-none absolute -right-14 -top-24 -z-10 size-72 rounded-full border border-white/10 sm:size-96" />
+              <div className="pointer-events-none absolute -right-2 -top-12 -z-10 size-52 rounded-full border border-white/10 sm:size-72" />
+              <div className="flex max-w-2xl flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
+                <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-[#D9E2F4]"><CalendarDays className="size-7" /></div>
+                <div>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-1 text-[9px] font-bold uppercase tracking-[.16em] text-[#D9E2F4]"><Clock3 className="size-3" /> Programação em atualização</span>
+                  <h3 className="mt-3 text-2xl font-semibold tracking-[-.035em] sm:text-3xl">Novos encontros em breve.</h3>
+                  <p className="mt-2 max-w-lg text-sm leading-6 text-white/65">Assim que a diretoria divulgar as próximas atividades, elas estarão disponíveis nesta agenda.</p>
+                </div>
               </div>
-            ) : (
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {(events.data ?? []).map((e) => <EventCard key={e.id} e={e} />)}
-              </div>
-            )}
-          </div>
+            </div>
+          ) : (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {(events.data ?? []).map((e) => <EventCard key={e.id} e={e} />)}
+            </div>
+          )}
         </Container>
       </section>
 
-      <section className="relative overflow-hidden bg-[#F2F1EC] py-10 sm:py-14">
+      <section className="bg-white py-10 sm:py-14">
         <Container>
-          <div className="flex flex-col gap-3 border-b border-[#1D2643]/15 pb-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-6 flex flex-col gap-4 border-b border-[#1D2643]/15 pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#43557E]">Informação oficial</p>
-              <h2 className="mt-2 text-[26px] font-semibold leading-[1.08] tracking-[-.045em] text-[#1D2643] sm:text-3xl">Da diretoria para você.</h2>
-              <p className="mt-2 max-w-md text-xs leading-5 text-[#70798A]">Avisos, editais e informações importantes para a comunidade acadêmica.</p>
+              <h2 className="mt-2 text-[27px] font-semibold leading-[1.08] tracking-[-.045em] text-[#1D2643] sm:text-4xl">Da diretoria para você.</h2>
+              <p className="mt-2 max-w-md text-sm leading-6 text-[#70798A]">Comunicados, editais e avisos importantes em um só lugar.</p>
             </div>
-            <Link to="/editais" className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-[#D5D9E1] bg-white/70 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[.12em] text-[#31487A] transition-colors hover:bg-white">Todos os comunicados <ArrowRight className="size-3.5" /></Link>
+            <Link to="/editais" className="inline-flex w-fit shrink-0 items-center gap-2 text-[10px] font-bold uppercase tracking-[.13em] text-[#31487A] transition-colors hover:text-[#657AA8]">Ver todos os comunicados <ArrowRight className="size-4" /></Link>
           </div>
-          <div className="mt-4">
-            {(posts.data ?? []).length === 0 ? (
-              <div className="flex flex-col gap-1 border-b border-[#1D2643]/10 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-                <p className="text-sm font-semibold text-[#1D2643]">Nenhum comunicado publicado</p>
-                <p className="max-w-md text-xs leading-5 text-[#667085]">Os comunicados oficiais da diretoria aparecerão aqui.</p>
+          {(posts.data ?? []).length === 0 ? (
+            <div className="flex flex-col gap-4 rounded-[22px] border border-[#E1E5EC] bg-[#F7F5F0] p-6 sm:flex-row sm:items-center sm:p-8">
+              <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#E8ECF4] text-[#43557E]"><Bell className="size-6" /></div>
+              <div>
+                <h3 className="text-lg font-semibold tracking-[-.02em] text-[#1D2643]">Fique por dentro.</h3>
+                <p className="mt-1 text-sm leading-6 text-[#70798A]">As próximas informações oficiais da diretoria serão publicadas aqui.</p>
               </div>
-            ) : (
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {(posts.data ?? []).map((p) => <PostItem key={p.id} p={p} />)}
-              </div>
-            )}
-          </div>
+            </div>
+          ) : (
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {(posts.data ?? []).map((p) => <PostItem key={p.id} p={p} />)}
+            </div>
+          )}
         </Container>
       </section>
     </PublicPage>
