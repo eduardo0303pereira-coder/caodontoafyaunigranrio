@@ -13,7 +13,7 @@ import foto0760 from "@/assets/diretoria-0760.jpeg.asset.json";
 import foto0761 from "@/assets/diretoria-0761.jpeg.asset.json";
 import foto0762 from "@/assets/diretoria-0762.jpeg.asset.json";
 import foto0763 from "@/assets/diretoria-0763.jpeg.asset.json";
-import heroFoto from "@/assets/elo-diretoria-capa.jpeg.asset.json";
+import heroFoto from "@/assets/elo-diretoria-capa-2.jpeg.asset.json";
 import { ArrowDown, ArrowUpRight, BookOpen, Handshake, Users } from "lucide-react";
 
 export const Route = createFileRoute("/sobre")({
