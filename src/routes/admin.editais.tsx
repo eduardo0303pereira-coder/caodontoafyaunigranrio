@@ -76,7 +76,7 @@ function Page() {
         </article>)}
       </div>
     </section>
-    <Dialog open={!!edit} onOpenChange={open=>{if(!open){setEdit(null);setAttachment(null);setImage(null);}}}><DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-2xl"><DialogHeader><DialogTitle>{edit?.id?"Editar publicação":"Nova publicação"}</DialogTitle></DialogHeader>{edit&&<div className="grid gap-4">
+    <Dialog open={!!edit} onOpenChange={open=>{if(!open){setEdit(null);setAttachment(null);setImage(null);}}}><DialogContent page className="max-h-[92vh] overflow-y-auto sm:max-w-2xl"><DialogHeader><DialogTitle>{edit?.id?"Editar publicação":"Nova publicação"}</DialogTitle></DialogHeader>{edit&&<div className="grid gap-4">
       <Field label="Título *"><Input value={edit.title??""} maxLength={180} onChange={e=>setEdit({...edit,title:e.target.value})} placeholder="Ex.: Edital de seleção — Liga Acadêmica"/></Field>
       <Field label="Categoria"><Select value={edit.category??"Comunicado"} onValueChange={v=>setEdit({...edit,category:v})}><SelectTrigger><SelectValue/></SelectTrigger><SelectContent>{POST_CATEGORIES.map(c=><SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent></Select></Field>
       <Field label="Texto / descrição"><Textarea rows={6} value={edit.body??""} onChange={e=>setEdit({...edit,body:e.target.value})} placeholder="Escreva as informações importantes, orientações e prazos..."/></Field>
