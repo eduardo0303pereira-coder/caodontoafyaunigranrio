@@ -756,6 +756,84 @@ export type Database = {
         }
         Relationships: []
       }
+      staff_access_requests: {
+        Row: {
+          assigned_position: string | null
+          email: string
+          requested_at: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          assigned_position?: string | null
+          email: string
+          requested_at?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          assigned_position?: string | null
+          email?: string
+          requested_at?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      staff_module_permissions: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          module_key: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          id?: string
+          module_key: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          module_key?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      staff_positions: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          position: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          position: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          position?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -783,6 +861,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      approve_staff_access_request: {
+        Args: { _position: string; _user_id: string }
+        Returns: undefined
+      }
       cancel_booking: {
         Args: { _code: string; _email: string }
         Returns: undefined
@@ -792,6 +874,15 @@ export type Database = {
         Args: { _email: string; _role: Database["public"]["Enums"]["app_role"] }
         Returns: undefined
       }
+      grant_staff_access: {
+        Args: { _email: string; _permissions: string[] }
+        Returns: undefined
+      }
+      grant_staff_position: {
+        Args: { _email: string; _position: string }
+        Returns: undefined
+      }
+      has_module_access: { Args: { _module: string }; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -799,6 +890,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_portal_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       list_staff: {
         Args: Record<PropertyKey, never>
@@ -807,6 +899,27 @@ export type Database = {
           email: string
           role: Database["public"]["Enums"]["app_role"]
           role_id: string
+          user_id: string
+        }[]
+      }
+      list_staff_access: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          email: string
+          permissions: string[]
+          role: string
+          role_id: string
+          staff_position: string
+          user_id: string
+        }[]
+      }
+      list_staff_access_requests: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          email: string
+          requested_at: string
+          status: string
           user_id: string
         }[]
       }
@@ -820,6 +933,10 @@ export type Database = {
           starts_at: string
           status: string
         }[]
+      }
+      my_module_permissions: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
       }
       my_space_bookings: {
         Args: { _email: string; _registration: string }
@@ -835,6 +952,12 @@ export type Database = {
           status: string
         }[]
       }
+      my_staff_position: { Args: Record<PropertyKey, never>; Returns: string }
+      reject_staff_access_request: {
+        Args: { _user_id: string }
+        Returns: undefined
+      }
+      revoke_staff_access: { Args: { _user_id: string }; Returns: undefined }
       submit_booking: {
         Args: {
           _email: string
