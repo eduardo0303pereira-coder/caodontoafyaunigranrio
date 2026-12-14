@@ -6,7 +6,6 @@ import { EventCard } from "@/components/site/EventCard";
 import { PostItem } from "@/components/site/PostItem";
 import { supabase, registrationState } from "@/lib/portal";
 import { seo } from "@/lib/seo";
-import heroFoto from "@/assets/elo-diretoria-capa-2.jpeg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => seo("Início", "Portal do Centro Acadêmico de Odontologia da AFYA UNIGRANRIO – Duque de Caxias: agendamentos, materiais, eventos, ligas e comunicados."),
@@ -55,7 +54,7 @@ function Index() {
 
           </div>
           <div className="relative bg-[#101522]">
-            <img src={heroFoto.url} alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="block h-auto w-full object-contain" />
+            <img src="/foto-equipe.jpeg" alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="block h-auto w-full object-contain" />
           </div>
         </div>
       </section>

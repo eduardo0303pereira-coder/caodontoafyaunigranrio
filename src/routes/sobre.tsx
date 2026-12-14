@@ -13,7 +13,6 @@ import foto0760 from "@/assets/diretoria-0760.jpeg.asset.json";
 import foto0761 from "@/assets/diretoria-0761.jpeg.asset.json";
 import foto0762 from "@/assets/diretoria-0762.jpeg.asset.json";
 import foto0763 from "@/assets/diretoria-0763.jpeg.asset.json";
-import heroFoto from "@/assets/elo-diretoria-capa-2.jpeg.asset.json";
 import { ArrowDown, ArrowUpRight, BookOpen, Handshake, Users } from "lucide-react";
 
 export const Route = createFileRoute("/sobre")({
@@ -55,7 +54,7 @@ function Page() {
             <a href="#diretoria" className="mt-7 inline-flex w-fit items-center gap-2 border-b border-white/40 pb-2 text-[10px] font-bold uppercase tracking-[.14em] text-white hover:border-white">Nossa diretoria <ArrowDown className="size-3.5" /></a>
           </div>
           <div className="relative bg-[#101522]">
-            <img src={heroFoto.url} alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="block h-auto w-full object-contain" />
+            <img src="/foto-equipe.jpeg" alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="block h-auto w-full object-contain" />
           </div>
         </div>
       </section>
