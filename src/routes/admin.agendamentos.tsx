@@ -62,7 +62,7 @@ function Page(){
    const slotsList=allSlots??[];
    const linkedSlotIds=new Set((linkedBookings??[]).map((b:any)=>b.slot_id).filter(Boolean));
    const modelSpace=currentSpaces.find(s=>slotsList.some((slot:any)=>slot.space_id===s.id))??currentSpaces[0];
-   const modelSlot=slotsList.find((slot:any)=>slot.space_id===modelSpace.id&&!linkedSlotIds.has(slot.id))??slotsList.find((slot:any)=>slot.space_id===modelSpace.id)??null;
+   const modelSlot=slotsList.find((slot:any)=>slot.space_id===modelSpace?.id&&!linkedSlotIds.has(slot.id))??slotsList.find((slot:any)=>slot.space_id===modelSpace?.id)??null;
    let removedSlots=0,keptLinkedSlots=0,removedSpaces=0,keptLinkedSpaces=0,failed=0;
    for(const slot of slotsList){
     if(modelSlot&&slot.id===modelSlot.id)continue;
@@ -71,7 +71,7 @@ function Page(){
     if(error){failed++;}else removedSlots++;
    }
    for(const space of currentSpaces){
-    if(space.id===modelSpace.id)continue;
+    if(space.id===modelSpace?.id)continue;
     const linkedForSpace=slotsList.some((slot:any)=>slot.space_id===space.id&&linkedSlotIds.has(slot.id));
     if(linkedForSpace){keptLinkedSpaces++;continue;}
     const{data:remaining,error:remainingError}=await db.from("availability_slots").select("id").eq("space_id",space.id).limit(1);
@@ -89,7 +89,8 @@ function Page(){
  async function removeSpace(s:Space){if(!confirm("Excluir este espaço? Só será possível se não houver horários vinculados."))return;const{error}=await db.from("reservation_spaces").delete().eq("id",s.id);if(error)return void toast.error(errorMessage(error));toast.success("Espaço excluído.");await refresh();}
  async function removeSlot(s:any){if(s.booked_count>0)return void toast.error("Este horário possui reservas vinculadas.");if(!confirm("Excluir este horário?"))return;const{error}=await db.from("availability_slots").delete().eq("id",s.id);if(error)return void toast.error(errorMessage(error));toast.success("Horário excluído.");await refresh();}
  const pending=(bookings.data??[]).filter((b:any)=>b.status==="pendente").length;
- const confirmed=(bookings.data??[]).filter((b:any)=>b.status==="confirmado").length;\n const visibleBookings=(bookings.data??[]).filter((b:any)=>bookingFilter==="todos"||b.status===bookingFilter);
+ const confirmed=(bookings.data??[]).filter((b:any)=>b.status==="confirmado").length;
+ const visibleBookings=(bookings.data??[]).filter((b:any)=>bookingFilter==="todos"||b.status===bookingFilter);
  return <div className="space-y-6 pb-8">
   <header className="relative overflow-hidden rounded-2xl bg-[#1D2643] px-5 py-6 text-white shadow-[0_12px_30px_rgba(29,38,67,.12)] sm:px-8 sm:py-8"><div className="pointer-events-none absolute -right-8 -top-16 size-56 rounded-full border border-white/10"/><div className="relative"><p className="text-xs font-bold uppercase tracking-[.18em] text-[#C7D2E8]">ELO · gestão de espaços</p><h1 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">Agendamentos</h1><p className="mt-1 text-sm text-white/70">Cadastre ambientes, publique horários e responda aos pedidos.</p></div></header>
   <div className="grid grid-cols-1 gap-3 sm:grid-cols-3"><Metric label="Ambientes" value={spaces.data?.length??0}/><Metric label="Pendentes" value={pending}/><Metric label="Confirmadas" value={confirmed}/></div>

@@ -62,7 +62,7 @@ export function useStaff(): StaffState {
               return !error && data === true ? module : null;
             }),
           );
-          permissions = checks.filter((module): module is string => module !== null);
+          permissions = checks.filter((module): module is NonNullable<typeof module> => module !== null);
         }
 
         if (active) setState({

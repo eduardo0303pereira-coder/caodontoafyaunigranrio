@@ -28,6 +28,7 @@ import { Route as AdminInscricoesRouteImport } from './routes/admin.inscricoes'
 import { Route as AdminLigasRouteImport } from './routes/admin.ligas'
 import { Route as AdminMateriaisRouteImport } from './routes/admin.materiais'
 import { Route as AdminOdontoDayRouteImport } from './routes/admin.odonto-day'
+import { Route as EditaisIdRouteImport } from './routes/editais.$id'
 import { Route as EventosIndexRouteImport } from './routes/eventos.index'
 import { Route as EventosIdRouteImport } from './routes/eventos.$id'
 import { Route as LigasIndexRouteImport } from './routes/ligas.index'
@@ -130,6 +131,11 @@ const AdminOdontoDayRoute = AdminOdontoDayRouteImport.update({
   path: '/odonto-day',
   getParentRoute: () => AdminRoute,
 } as any)
+const EditaisIdRoute = EditaisIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => EditaisRoute,
+} as any)
 const EventosIndexRoute = EventosIndexRouteImport.update({
   id: '/eventos/',
   path: '/eventos/',
@@ -166,7 +172,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteWithChildren
   '/agendamentos': typeof AgendamentosRoute
   '/contato': typeof ContatoRoute
-  '/editais': typeof EditaisRoute
+  '/editais': typeof EditaisRouteWithChildren
   '/odonto-day': typeof OdontoDayRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
@@ -180,6 +186,7 @@ export interface FileRoutesByFullPath {
   '/admin/ligas': typeof AdminLigasRoute
   '/admin/materiais': typeof AdminMateriaisRoute
   '/admin/odonto-day': typeof AdminOdontoDayRoute
+  '/editais/$id': typeof EditaisIdRoute
   '/eventos/$id': typeof EventosIdRoute
   '/ligas/$id': typeof LigasIdRoute
   '/materiais/$id': typeof MateriaisIdRoute
@@ -192,7 +199,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/agendamentos': typeof AgendamentosRoute
   '/contato': typeof ContatoRoute
-  '/editais': typeof EditaisRoute
+  '/editais': typeof EditaisRouteWithChildren
   '/odonto-day': typeof OdontoDayRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
@@ -206,6 +213,7 @@ export interface FileRoutesByTo {
   '/admin/ligas': typeof AdminLigasRoute
   '/admin/materiais': typeof AdminMateriaisRoute
   '/admin/odonto-day': typeof AdminOdontoDayRoute
+  '/editais/$id': typeof EditaisIdRoute
   '/eventos/$id': typeof EventosIdRoute
   '/ligas/$id': typeof LigasIdRoute
   '/materiais/$id': typeof MateriaisIdRoute
@@ -220,7 +228,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteWithChildren
   '/agendamentos': typeof AgendamentosRoute
   '/contato': typeof ContatoRoute
-  '/editais': typeof EditaisRoute
+  '/editais': typeof EditaisRouteWithChildren
   '/odonto-day': typeof OdontoDayRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sobre': typeof SobreRoute
@@ -234,6 +242,7 @@ export interface FileRoutesById {
   '/admin/ligas': typeof AdminLigasRoute
   '/admin/materiais': typeof AdminMateriaisRoute
   '/admin/odonto-day': typeof AdminOdontoDayRoute
+  '/editais/$id': typeof EditaisIdRoute
   '/eventos/$id': typeof EventosIdRoute
   '/ligas/$id': typeof LigasIdRoute
   '/materiais/$id': typeof MateriaisIdRoute
@@ -263,6 +272,7 @@ export interface FileRouteTypes {
     | '/admin/ligas'
     | '/admin/materiais'
     | '/admin/odonto-day'
+    | '/editais/$id'
     | '/eventos/$id'
     | '/ligas/$id'
     | '/materiais/$id'
@@ -289,6 +299,7 @@ export interface FileRouteTypes {
     | '/admin/ligas'
     | '/admin/materiais'
     | '/admin/odonto-day'
+    | '/editais/$id'
     | '/eventos/$id'
     | '/ligas/$id'
     | '/materiais/$id'
@@ -316,6 +327,7 @@ export interface FileRouteTypes {
     | '/admin/ligas'
     | '/admin/materiais'
     | '/admin/odonto-day'
+    | '/editais/$id'
     | '/eventos/$id'
     | '/ligas/$id'
     | '/materiais/$id'
@@ -330,7 +342,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRouteWithChildren
   AgendamentosRoute: typeof AgendamentosRoute
   ContatoRoute: typeof ContatoRoute
-  EditaisRoute: typeof EditaisRoute
+  EditaisRoute: typeof EditaisRouteWithChildren
   OdontoDayRoute: typeof OdontoDayRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SobreRoute: typeof SobreRoute
@@ -477,6 +489,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminOdontoDayRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/editais/$id': {
+      id: '/editais/$id'
+      path: '/$id'
+      fullPath: '/editais/$id'
+      preLoaderRoute: typeof EditaisIdRouteImport
+      parentRoute: typeof EditaisRoute
+    }
     '/eventos/': {
       id: '/eventos/'
       path: '/eventos'
@@ -552,12 +571,23 @@ const AdminRouteChildren: AdminRouteChildren = {
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
+interface EditaisRouteChildren {
+  EditaisIdRoute: typeof EditaisIdRoute
+}
+
+const EditaisRouteChildren: EditaisRouteChildren = {
+  EditaisIdRoute: EditaisIdRoute,
+}
+
+const EditaisRouteWithChildren =
+  EditaisRoute._addFileChildren(EditaisRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
   AgendamentosRoute: AgendamentosRoute,
   ContatoRoute: ContatoRoute,
-  EditaisRoute: EditaisRoute,
+  EditaisRoute: EditaisRouteWithChildren,
   OdontoDayRoute: OdontoDayRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SobreRoute: SobreRoute,
