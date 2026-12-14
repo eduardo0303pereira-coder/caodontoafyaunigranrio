@@ -137,14 +137,6 @@ function Index() {
 
       <section className="bg-[#F7F5F0] py-10 sm:py-14">
         <Container>
-          <div className="mb-6 flex items-end justify-between gap-4 border-b border-[#1D2643]/15 pb-5">
-            <div>
-              <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#43557E]">Agenda acadêmica</p>
-              <h2 className="mt-2 text-[27px] font-semibold leading-[1.08] tracking-[-.045em] text-[#1D2643] sm:text-4xl">Encontros que movimentam.</h2>
-              <p className="mt-2 max-w-md text-sm leading-6 text-[#70798A]">Palestras, atividades e experiências para viver a Odontologia além da sala de aula.</p>
-            </div>
-            <Link to="/eventos" className="mb-1 inline-flex shrink-0 items-center gap-2 rounded-full border border-[#D5D9E1] bg-white px-4 py-2.5 text-[10px] font-bold uppercase tracking-[.12em] text-[#31487A] transition-colors hover:bg-[#EEF1F6]">Ver agenda <ArrowRight className="size-3.5" /></Link>
-          </div>
           {(events.data ?? []).length === 0 ? (
             <div className="relative isolate overflow-hidden rounded-[24px] bg-[#1D2643] px-6 py-8 text-white shadow-[0_16px_38px_rgba(29,38,67,.12)] sm:px-10 sm:py-10">
               <div className="pointer-events-none absolute -right-14 -top-24 -z-10 size-72 rounded-full border border-white/10 sm:size-96" />
