@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { CalendarClock, Package, Repeat, Sparkles, Mic, Users, ClipboardList, Activity, ArrowUpRight } from "lucide-react";
+import { CalendarClock, Package, Repeat, Sparkles, Mic, Users, ClipboardList, Activity } from "lucide-react";
 import { supabase, fmtDateTime } from "@/lib/portal";
 
 export const Route = createFileRoute("/admin/")({ component: Page });
@@ -21,14 +21,7 @@ const COLORS: Record<string, string> = {
   violet: "bg-[#F0EEF7] text-[#6A5A91]", green: "bg-[#EAF3ED] text-[#47745A]",
   rose: "bg-[#F8ECEB] text-[#A45E59]",
 };
-const SHORTCUTS = [
-  { to: "/admin/agendamentos", label: "Reservas", detail: "Gerenciar espaços", icon: CalendarClock },
-  { to: "/admin/materiais", label: "Materiais", detail: "Acervo do CA", icon: Package },
-  { to: "/admin/emprestimos", label: "Empréstimos", detail: "Retiradas e devoluções", icon: Repeat },
-  { to: "/admin/odonto-day", label: "Odonto Day", detail: "Organização do evento", icon: Sparkles },
-  { to: "/admin/eventos", label: "Eventos", detail: "Palestras e atividades", icon: Mic },
-  { to: "/admin/ligas", label: "Ligas", detail: "Gestão acadêmica", icon: Users },
-];
+
 
 function Page() {
   const stats = useQuery({ queryKey: ["admin", "stats"], queryFn: async () => { const { data, error } = await supabase.rpc("dashboard_stats"); if (error) throw error; return data as Record<string, number>; } });
@@ -48,16 +41,6 @@ function Page() {
             <p className="mt-3 text-[11px] leading-snug text-[#7A8498]">{item.label}</p>
             <p className="mt-0.5 text-[26px] font-semibold tracking-tight text-[#1D2643] tabular-nums">{stats.isLoading ? <span className="inline-block h-7 w-10 animate-pulse rounded bg-[#EEF0F4]" /> : stats.data?.[item.key] ?? "—"}</p>
           </article>)}
-        </div>
-      </section>
-      <section>
-        <div className="mb-3 flex items-center justify-between"><h2 className="text-[13px] font-semibold text-[#34415D]">Acesso rápido</h2><span className="text-[11px] text-[#929BAD]">Módulos do painel</span></div>
-        <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
-          {SHORTCUTS.map(item => <Link key={item.to} to={item.to} className="group flex items-center gap-3 rounded-xl border border-[#E8E8E3] bg-white p-3.5 transition-all hover:border-[#C9CFDA] hover:shadow-sm">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#F0F2F6] text-[#43557E]"><item.icon className="size-[18px]" /></span>
-            <span className="min-w-0 flex-1"><span className="block text-[13px] font-semibold text-[#263452]">{item.label}</span><span className="mt-0.5 block text-[11px] text-[#8A92A1]">{item.detail}</span></span>
-            <ArrowUpRight className="size-4 text-[#A5ACB8] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </Link>)}
         </div>
       </section>
       <section className="overflow-hidden rounded-xl border border-[#E8E8E3] bg-white">
