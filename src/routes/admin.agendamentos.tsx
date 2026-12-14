@@ -48,29 +48,43 @@ function Page(){
  async function status(b:any,value:string){const{error}=await db.from("bookings").update({status:value,reviewed_at:new Date().toISOString()}).eq("id",b.id);if(error)return void toast.error(errorMessage(error));await logAction("alterou status","reserva",b.code+" · "+value);toast.success("Solicitação atualizada.");await refresh();}
  async function assignSpace(b:any){const slotId=assignment[b.id];if(!slotId)return void toast.error("Escolha um horário e ambiente para confirmar.");const{error}=await db.from("bookings").update({slot_id:slotId,status:"confirmado",reviewed_at:new Date().toISOString()}).eq("id",b.id);if(error)return void toast.error(errorMessage(error));await logAction("atribuiu ambiente","reserva",b.code+" · "+slotId);toast.success("Ambiente atribuído e solicitação confirmada.");await refresh();}
  async function cleanupModels(){
-  const allSpaces=spaces.data??[];const allSlots=slots.data??[];
-  if(!allSpaces.length){toast.error("Não há ambientes cadastrados.");return;}
-  if(!confirm("Manter apenas um ambiente e um horário como modelos? Cadastros com reservas vinculadas serão preservados."))return;
+  if(!spaces.data?.length){toast.error("Aguarde o carregamento dos ambientes.");return;}
+  if(!confirm("Manter um ambiente e um horário como modelos? Horários e ambientes que tenham reservas vinculadas serão preservados."))return;
   setBusy(true);
-  const modelSpace=allSpaces.find(s=>allSlots.some((slot:any)=>slot.space_id===s.id))??allSpaces[0];
-  const modelSlot=allSlots.find((slot:any)=>slot.space_id===modelSpace.id)??null;
-  let removedSlots=0;let keptLinkedSlots=0;let removedSpaces=0;let keptLinkedSpaces=0;
-  for(const slot of allSlots){
-   if(modelSlot&&slot.id===modelSlot.id)continue;
-   if(Number(slot.booked_count??0)>0){keptLinkedSlots++;continue;}
-   const{error}=await db.from("availability_slots").delete().eq("id",slot.id);
-   if(error)keptLinkedSlots++;else removedSlots++;
-  }
-  for(const space of allSpaces){
-   if(space.id===modelSpace.id)continue;
-   const remaining=await db.from("availability_slots").select("id").eq("space_id",space.id).limit(1);
-   if(remaining.error||remaining.data?.length){keptLinkedSpaces++;continue;}
-   const{error}=await db.from("reservation_spaces").delete().eq("id",space.id);
-   if(error)keptLinkedSpaces++;else removedSpaces++;
-  }
-  setBusy(false);await refresh();
-  const note=keptLinkedSlots||keptLinkedSpaces? " Registros vinculados a reservas foram preservados.": "";
-  toast.success(`Modelo mantido. ${removedSpaces} ambiente(s) e ${removedSlots} horário(s) extra(s) removido(s).${note}`);
+  try{
+   const [{data:allSlots,error:slotsError},{data:linkedBookings,error:bookingsError}]=await Promise.all([
+    db.from("availability_slots").select("id,space_id,starts_at"),
+    db.from("bookings").select("slot_id").not("slot_id","is",null)
+   ]);
+   if(slotsError)throw slotsError;
+   if(bookingsError)throw bookingsError;
+   const currentSpaces=spaces.data??[];
+   const slotsList=allSlots??[];
+   const linkedSlotIds=new Set((linkedBookings??[]).map((b:any)=>b.slot_id).filter(Boolean));
+   const modelSpace=currentSpaces.find(s=>slotsList.some((slot:any)=>slot.space_id===s.id))??currentSpaces[0];
+   const modelSlot=slotsList.find((slot:any)=>slot.space_id===modelSpace.id&&!linkedSlotIds.has(slot.id))??slotsList.find((slot:any)=>slot.space_id===modelSpace.id)??null;
+   let removedSlots=0,keptLinkedSlots=0,removedSpaces=0,keptLinkedSpaces=0,failed=0;
+   for(const slot of slotsList){
+    if(modelSlot&&slot.id===modelSlot.id)continue;
+    if(linkedSlotIds.has(slot.id)){keptLinkedSlots++;continue;}
+    const{error}=await db.from("availability_slots").delete().eq("id",slot.id);
+    if(error){failed++;}else removedSlots++;
+   }
+   for(const space of currentSpaces){
+    if(space.id===modelSpace.id)continue;
+    const linkedForSpace=slotsList.some((slot:any)=>slot.space_id===space.id&&linkedSlotIds.has(slot.id));
+    if(linkedForSpace){keptLinkedSpaces++;continue;}
+    const{data:remaining,error:remainingError}=await db.from("availability_slots").select("id").eq("space_id",space.id).limit(1);
+    if(remainingError){failed++;continue;}
+    if(remaining?.length){keptLinkedSpaces++;continue;}
+    const{error}=await db.from("reservation_spaces").delete().eq("id",space.id);
+    if(error){failed++;}else removedSpaces++;
+   }
+   await refresh();
+   if(failed)toast.error(`Limpeza parcial: ${removedSpaces} ambiente(s) e ${removedSlots} horário(s) removido(s). ${failed} operação(ões) não puderam ser concluídas.`);
+   else toast.success(`Modelo mantido. ${removedSpaces} ambiente(s) e ${removedSlots} horário(s) extra(s) removido(s). ${keptLinkedSlots+keptLinkedSpaces} registro(s) com reservas foram preservados.`);
+  }catch(error){toast.error("Não foi possível organizar os modelos: "+errorMessage(error));}
+  finally{setBusy(false);}
  }
  async function removeSpace(s:Space){if(!confirm("Excluir este espaço? Só será possível se não houver horários vinculados."))return;const{error}=await db.from("reservation_spaces").delete().eq("id",s.id);if(error)return void toast.error(errorMessage(error));toast.success("Espaço excluído.");await refresh();}
  async function removeSlot(s:any){if(s.booked_count>0)return void toast.error("Este horário possui reservas vinculadas.");if(!confirm("Excluir este horário?"))return;const{error}=await db.from("availability_slots").delete().eq("id",s.id);if(error)return void toast.error(errorMessage(error));toast.success("Horário excluído.");await refresh();}
