@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
-import { LayoutDashboard, CalendarClock, Package, Repeat, Sparkles, Mic, Users, ClipboardList, FileText, UserCog, Settings, LogOut, Menu, ExternalLink, ShieldCheck, ChevronRight } from "lucide-react";
+import { LayoutDashboard, CalendarClock, Package, Repeat, Sparkles, Mic, Users, FileText, UserCog, LogOut, Menu, ExternalLink, ShieldCheck, ChevronRight } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Brasao } from "@/components/site/Brasao";
@@ -21,12 +21,10 @@ const MENU = [
   { to: "/admin/odonto-day", label: "Odonto Day", icon: Sparkles, module: "odonto_day", group: "Eventos" },
   { to: "/admin/eventos", label: "Eventos", icon: Mic, module: "eventos", group: "Eventos" },
   { to: "/admin/ligas", label: "Ligas acadêmicas", icon: Users, module: "ligas", group: "Acadêmico" },
-  { to: "/admin/inscricoes", label: "Inscrições", icon: ClipboardList, module: "inscricoes", group: "Acadêmico" },
-  { to: "/admin/editais", label: "Editais", icon: FileText, module: "editais", group: "Acadêmico" },
-  { to: "/admin/diretoria", label: "Equipe e acessos", icon: UserCog, module: "diretoria", group: "Sistema" },
-  { to: "/admin/configuracoes", label: "Configurações", icon: Settings, module: "configuracoes", group: "Sistema" },
+  { to: "/admin/editais", label: "Editais e comunicados", icon: FileText, module: "editais", group: "Comunicação" },
+  { to: "/admin/diretoria", label: "Equipe e acessos", icon: UserCog, module: "diretoria", group: "Administração" },
 ];
-const GROUPS = ["Início", "Operação", "Eventos", "Acadêmico", "Sistema"];
+const GROUPS = ["Início", "Operação", "Eventos", "Acadêmico", "Comunicação", "Administração"];
 
 function AdminLayout() {
   const staff = useStaff();
