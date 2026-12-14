@@ -54,7 +54,7 @@ function Index() {
 
           </div>
           <div className="relative bg-[#101522]">
-            <img src="/foto-equipe.jpeg" alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="block h-auto w-full object-contain" />
+            <img src="/foto-equipe-2.jpeg" alt="Diretoria Acadêmica ELO de Odontologia reunida" fetchPriority="high" className="block h-auto w-full object-contain" />
           </div>
         </div>
       </section>
