@@ -158,18 +158,18 @@ function Index() {
         </Container>
       </section>
 
-      <section className="bg-white py-10 sm:py-14">
+      <section className="bg-[#F2F1EC] py-10 sm:py-14">
         <Container>
-          <div className="mb-6 flex flex-col gap-4 border-b border-[#1D2643]/15 pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-6 flex items-end justify-between gap-4 border-b border-[#1D2643]/15 pb-5">
             <div>
-              <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#43557E]">Informação oficial</p>
-              <h2 className="mt-2 text-[27px] font-semibold leading-[1.08] tracking-[-.045em] text-[#1D2643] sm:text-4xl">Da diretoria para você.</h2>
-              <p className="mt-2 max-w-md text-sm leading-6 text-[#70798A]">Comunicados, editais e avisos importantes em um só lugar.</p>
+              <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#43557E]">Central de informações</p>
+              <h2 className="mt-2 text-[27px] font-semibold leading-[1.08] tracking-[-.045em] text-[#1D2643] sm:text-4xl">Informação que importa.</h2>
+              <p className="mt-2 max-w-md text-sm leading-6 text-[#70798A]">Comunicados e editais oficiais do Centro Acadêmico.</p>
             </div>
-            <Link to="/editais" className="inline-flex w-fit shrink-0 items-center gap-2 text-[10px] font-bold uppercase tracking-[.13em] text-[#31487A] transition-colors hover:text-[#657AA8]">Ver todos os comunicados <ArrowRight className="size-4" /></Link>
+            <Link to="/editais" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#D5D9E1] bg-white px-4 py-2.5 text-[10px] font-bold uppercase tracking-[.12em] text-[#31487A] transition-colors hover:bg-[#EEF1F6]">Ver todos <ArrowRight className="size-3.5" /></Link>
           </div>
           {(posts.data ?? []).length === 0 ? (
-            <div className="flex flex-col gap-4 rounded-[22px] border border-[#E1E5EC] bg-[#F7F5F0] p-6 sm:flex-row sm:items-center sm:p-8">
+            <div className="flex flex-col gap-4 rounded-[22px] border border-[#E1E5EC] bg-white p-6 sm:flex-row sm:items-center sm:p-8">
               <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#E8ECF4] text-[#43557E]"><Bell className="size-6" /></div>
               <div>
                 <h3 className="text-lg font-semibold tracking-[-.02em] text-[#1D2643]">Fique por dentro.</h3>
@@ -177,7 +177,7 @@ function Index() {
               </div>
             </div>
           ) : (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {(posts.data ?? []).map((p) => <PostItem key={p.id} p={p} />)}
             </div>
           )}
