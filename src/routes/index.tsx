@@ -134,7 +134,7 @@ function Index() {
         </section>
       )}
 
-      <section className="bg-[#F7F5F0] py-10 sm:py-14">
+      <section className="bg-[#F7F5F0] pt-8 pb-3 sm:pt-10 sm:pb-4">
         <Container>
           {(events.data ?? []).length === 0 ? (
             <div className="relative isolate overflow-hidden rounded-[24px] bg-[#1D2643] px-6 py-8 text-white shadow-[0_16px_38px_rgba(29,38,67,.12)] sm:px-10 sm:py-10">
@@ -157,33 +157,30 @@ function Index() {
         </Container>
       </section>
 
-      <section className="bg-[#F7F5F0] py-10 sm:py-14">
+      <section className="bg-[#F7F5F0] pt-5 pb-8 sm:pt-6 sm:pb-10">
         <Container>
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-4 flex items-center justify-between gap-3 border-b border-[#D9DDE5] pb-3">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#43557E]">Fique por dentro</p>
-              <h2 className="mt-2 text-2xl font-bold tracking-[-.04em] text-[#1D2643] sm:text-3xl">Comunicados e editais</h2>
-              <p className="mt-2 max-w-md text-sm leading-6 text-[#737D90]">Informações, avisos e oportunidades importantes para a comunidade acadêmica.</p>
+              <p className="text-[9px] font-bold uppercase tracking-[.18em] text-[#66738D]">Informação acadêmica</p>
+              <h2 className="mt-1 text-xl font-bold tracking-[-.035em] text-[#1D2643] sm:text-2xl">Comunicados e editais</h2>
             </div>
-            <Link to="/editais" className="inline-flex w-fit items-center gap-2 border-b border-[#31487A]/35 pb-1.5 text-[10px] font-extrabold uppercase tracking-[.14em] text-[#31487A] transition-colors hover:border-[#1D2643] hover:text-[#1D2643]">Acessar todas as publicações <ArrowUpRight className="size-4" /></Link>
+            <Link to="/editais" className="inline-flex shrink-0 items-center gap-1.5 text-[9px] font-bold uppercase tracking-[.1em] text-[#43557E] hover:text-[#1D2643]">Ver todos <ArrowRight className="size-3.5" /></Link>
           </div>
           {(posts.data ?? []).length === 0 ? (
-            <div className="mt-7 border-y border-[#D9DDE5] py-6 text-sm text-[#70798A]">As informações oficiais da diretoria serão publicadas aqui.</div>
+            <p className="py-3 text-sm text-[#70798A]">As informações oficiais da diretoria serão publicadas aqui.</p>
           ) : (
-            <div className="mt-7 border-y border-[#D9DDE5]">
-              {(posts.data ?? []).map((p, index) => (
-                <Link key={p.id} to="/editais/$id" params={{ id: p.id }} className="group grid grid-cols-[42px_minmax(0,1fr)_auto] items-center gap-3 border-b border-[#D9DDE5] py-5 last:border-b-0 sm:grid-cols-[54px_minmax(0,1fr)_auto] sm:gap-5 sm:py-6">
-                  <span className="flex size-10 items-center justify-center rounded-full bg-[#E9EAF0] text-[#43557E] sm:size-12"><FileText className="size-4 sm:size-[18px]" /></span>
+            <div className="divide-y divide-[#E3E5E9] rounded-lg border border-[#E1E4E9] bg-white px-4 sm:px-5">
+              {(posts.data ?? []).map((p) => (
+                <Link key={p.id} to="/editais/$id" params={{ id: p.id }} className="group flex items-center justify-between gap-3 py-4">
                   <span className="min-w-0">
-                    <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[9px] font-bold uppercase tracking-[.14em] text-[#66738D]">
-                      <span>{p.category}</span>
-                      <span className="text-[#A0A7B4]">·</span>
+                    <span className="flex flex-wrap items-center gap-x-2 text-[9px] font-bold uppercase tracking-[.12em] text-[#66738D]">
+                      <span>{p.category}</span><span className="text-[#B0B6C1]">·</span>
                       <span className="font-medium normal-case tracking-normal">{p.published_at ? new Date(p.published_at).toLocaleDateString("pt-BR") : ""}</span>
                     </span>
-                    <span className="mt-1.5 block truncate text-[15px] font-semibold leading-snug text-[#1D2643] transition-colors group-hover:text-[#43557E] sm:text-lg">{p.title}</span>
-                    {p.body && <span className="mt-1 block line-clamp-1 text-xs leading-5 text-[#737D90] sm:text-sm">{p.body}</span>}
+                    <span className="mt-1 block truncate text-sm font-semibold leading-snug text-[#1D2643] group-hover:text-[#43557E] sm:text-base">{p.title}</span>
+                    {p.body && <span className="mt-1 block truncate text-xs text-[#7A8393]">{p.body}</span>}
                   </span>
-                  <ArrowUpRight className="size-4 shrink-0 text-[#7B8494] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#31487A] sm:size-5" />
+                  <ArrowUpRight className="size-4 shrink-0 text-[#7B8494] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#31487A]" />
                 </Link>
               ))}
             </div>
