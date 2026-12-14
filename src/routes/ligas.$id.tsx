@@ -30,7 +30,7 @@ function Page() {
           <div className="mt-6 grid gap-8 rounded-md border border-[#1D2643]/10 bg-white p-4 sm:p-6 lg:grid-cols-[1.5fr_1fr]">
             <div>
               <div className="flex items-center gap-5">
-                {l.logo_url ? <div className="relative size-20 shrink-0 overflow-hidden rounded-full border border-border bg-white"><img src={l.logo_url} alt="" className="absolute inset-0 h-full w-full rounded-full object-cover" style={{objectPosition:`${l.logo_position_x??50}% ${l.logo_position_y??50}%`,transform:`scale(${(l.logo_zoom??100)/100})`,transformOrigin:"center"}} /></div> : <span className="grid size-20 place-items-center rounded-full bg-accent font-serif text-2xl text-primary">{l.name.slice(0, 2)}</span>}
+                {l.logo_url ? <div className="relative size-20 shrink-0 overflow-hidden rounded-full border border-border bg-white"><img src={l.logo_url} alt="" className="absolute inset-0 h-full w-full rounded-full object-cover" style={{transform:`translate(${(50-(l.logo_position_x??50))*2*(l.logo_zoom??100)/100}%, ${(50-(l.logo_position_y??50))*2*(l.logo_zoom??100)/100}%) scale(${(l.logo_zoom??100)/100})`,transformOrigin:"center"}} /></div> : <span className="grid size-20 place-items-center rounded-full bg-accent font-serif text-2xl text-primary">{l.name.slice(0, 2)}</span>}
                 <div>
                   <h1 className="text-3xl font-bold tracking-[-.04em] text-[#1D2643] sm:text-4xl">{l.name}</h1>
                   {l.area && <p className="text-muted-foreground">{l.area}</p>}
