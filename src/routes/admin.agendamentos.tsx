@@ -47,43 +47,23 @@ function Page(){
  }
  async function status(b:any,value:string){const{error}=await db.from("bookings").update({status:value,reviewed_at:new Date().toISOString()}).eq("id",b.id);if(error)return void toast.error(errorMessage(error));await logAction("alterou status","reserva",b.code+" · "+value);toast.success("Solicitação atualizada.");await refresh();}
  async function assignSpace(b:any){const slotId=assignment[b.id];if(!slotId)return void toast.error("Escolha um horário e ambiente para confirmar.");const{error}=await db.from("bookings").update({slot_id:slotId,status:"confirmado",reviewed_at:new Date().toISOString()}).eq("id",b.id);if(error)return void toast.error(errorMessage(error));await logAction("atribuiu ambiente","reserva",b.code+" · "+slotId);toast.success("Ambiente atribuído e solicitação confirmada.");await refresh();}
- async function cleanupModels(){
-  if(!spaces.data?.length){toast.error("Aguarde o carregamento dos ambientes.");return;}
-  if(!confirm("Manter um ambiente e um horário como modelos? Horários e ambientes que tenham reservas vinculadas serão preservados."))return;
+ async function resetSpaces(){
+  if(busy)return;
+  if(!confirm("Isso apagará TODOS os ambientes e TODOS os horários. Os pedidos de reserva serão preservados, mas ficarão sem ambiente/horário associado. Ao final será criado um único ambiente-modelo inativo para duplicação. Deseja continuar?"))return;
+  if(!confirm("Confirma a exclusão definitiva de todos os ambientes e horários?"))return;
   setBusy(true);
   try{
-   const [{data:allSlots,error:slotsError},{data:linkedBookings,error:bookingsError}]=await Promise.all([
-    db.from("availability_slots").select("id,space_id,starts_at"),
-    db.from("bookings").select("slot_id").not("slot_id","is",null)
-   ]);
+   const {error:detachError}=await db.from("bookings").update({slot_id:null}).not("slot_id","is",null);
+   if(detachError)throw detachError;
+   const {error:slotsError}=await db.from("availability_slots").delete().not("id","is",null);
    if(slotsError)throw slotsError;
-   if(bookingsError)throw bookingsError;
-   const currentSpaces=spaces.data??[];
-   const slotsList=allSlots??[];
-   const linkedSlotIds=new Set((linkedBookings??[]).map((b:any)=>b.slot_id).filter(Boolean));
-   const modelSpace=currentSpaces.find(s=>slotsList.some((slot:any)=>slot.space_id===s.id))??currentSpaces[0];
-   const modelSlot=slotsList.find((slot:any)=>slot.space_id===modelSpace?.id&&!linkedSlotIds.has(slot.id))??slotsList.find((slot:any)=>slot.space_id===modelSpace?.id)??null;
-   let removedSlots=0,keptLinkedSlots=0,removedSpaces=0,keptLinkedSpaces=0,failed=0;
-   for(const slot of slotsList){
-    if(modelSlot&&slot.id===modelSlot.id)continue;
-    if(linkedSlotIds.has(slot.id)){keptLinkedSlots++;continue;}
-    const{error}=await db.from("availability_slots").delete().eq("id",slot.id);
-    if(error){failed++;}else removedSlots++;
-   }
-   for(const space of currentSpaces){
-    if(space.id===modelSpace?.id)continue;
-    const linkedForSpace=slotsList.some((slot:any)=>slot.space_id===space.id&&linkedSlotIds.has(slot.id));
-    if(linkedForSpace){keptLinkedSpaces++;continue;}
-    const{data:remaining,error:remainingError}=await db.from("availability_slots").select("id").eq("space_id",space.id).limit(1);
-    if(remainingError){failed++;continue;}
-    if(remaining?.length){keptLinkedSpaces++;continue;}
-    const{error}=await db.from("reservation_spaces").delete().eq("id",space.id);
-    if(error){failed++;}else removedSpaces++;
-   }
+   const {error:spacesError}=await db.from("reservation_spaces").delete().not("id","is",null);
+   if(spacesError)throw spacesError;
+   const {error:seedError}=await db.from("reservation_spaces").insert({name:"Ambiente modelo",kind:"sala",description:"Modelo-base para duplicar e editar. Não fica disponível aos alunos.",location:null,capacity:null,rules:null,equipment:null,active:false});
+   if(seedError)throw seedError;
+   toast.success("Cadastro reiniciado. Os pedidos foram preservados e um ambiente-modelo foi criado.");
    await refresh();
-   if(failed)toast.error(`Limpeza parcial: ${removedSpaces} ambiente(s) e ${removedSlots} horário(s) removido(s). ${failed} operação(ões) não puderam ser concluídas.`);
-   else toast.success(`Modelo mantido. ${removedSpaces} ambiente(s) e ${removedSlots} horário(s) extra(s) removido(s). ${keptLinkedSlots+keptLinkedSpaces} registro(s) com reservas foram preservados.`);
-  }catch(error){toast.error("Não foi possível organizar os modelos: "+errorMessage(error));}
+  }catch(error){toast.error("Não foi possível concluir a limpeza: "+errorMessage(error));await refresh();}
   finally{setBusy(false);}
  }
  async function removeSpace(s:Space){if(!confirm("Excluir este espaço? Só será possível se não houver horários vinculados."))return;const{error}=await db.from("reservation_spaces").delete().eq("id",s.id);if(error)return void toast.error(errorMessage(error));toast.success("Espaço excluído.");await refresh();}
@@ -94,7 +74,7 @@ function Page(){
  return <div className="space-y-6 pb-8">
   <header className="relative overflow-hidden rounded-2xl bg-[#1D2643] px-5 py-6 text-white shadow-[0_12px_30px_rgba(29,38,67,.12)] sm:px-8 sm:py-8"><div className="pointer-events-none absolute -right-8 -top-16 size-56 rounded-full border border-white/10"/><div className="relative"><p className="text-xs font-bold uppercase tracking-[.18em] text-[#C7D2E8]">ELO · gestão de espaços</p><h1 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">Agendamentos</h1><p className="mt-1 text-sm text-white/70">Cadastre ambientes, publique horários e responda aos pedidos.</p></div></header>
   <div className="grid grid-cols-1 gap-3 sm:grid-cols-3"><Metric label="Ambientes" value={spaces.data?.length??0}/><Metric label="Pendentes" value={pending}/><Metric label="Confirmadas" value={confirmed}/></div>
-  <section><div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-bold text-[#1D2643]">Ambientes</h2><p className="text-xs text-muted-foreground">Salas e laboratórios disponíveis.</p></div><div className="flex flex-wrap gap-2"><Button size="sm" variant="outline" disabled={busy||!spaces.data?.length} onClick={()=>void cleanupModels()}><Trash2 className="mr-1 size-4"/>Manter só 1 modelo</Button><Button size="sm" onClick={()=>setSpaceEdit({kind:"sala",active:true})}><Plus className="mr-1 size-4"/>Novo ambiente</Button></div></div>
+  <section><div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-bold text-[#1D2643]">Ambientes</h2><p className="text-xs text-muted-foreground">Salas e laboratórios disponíveis.</p></div><div className="flex flex-wrap gap-2"><Button size="sm" variant="outline" disabled={busy||spaces.isLoading||slots.isLoading} onClick={()=>void resetSpaces()}><Trash2 className="mr-1 size-4"/>{busy?"Limpando...":"Apagar cadastros e criar modelo"}</Button><Button size="sm" onClick={()=>setSpaceEdit({kind:"sala",active:true})}><Plus className="mr-1 size-4"/>Novo ambiente</Button></div></div>
    <div className="mt-3 grid gap-3 sm:grid-cols-2">{(spaces.data??[]).map(s=><article key={s.id} className="overflow-hidden rounded-xl border border-border bg-card"><div className="grid h-14 place-items-center bg-[#F1F3F7] text-[#43557E]"><Building2 className="size-5"/></div><div className="p-3"><div className="flex items-start justify-between gap-2"><div><p className="font-semibold text-[#1D2643]">{s.name}</p><p className="text-xs text-muted-foreground">{s.kind==="sala"?"Sala":"Laboratório"}{s.location?" · "+s.location:""}</p></div><StatusPill tone={s.active?"ok":"off"}>{s.active?"Ativo":"Inativo"}</StatusPill></div><div className="mt-2 flex items-center gap-1 text-xs text-muted-foreground">{s.capacity&&<><Users className="size-3"/>Até {s.capacity} pessoas</>}</div><div className="mt-3 flex justify-end gap-1"><Button size="sm" variant="outline" onClick={()=>setSpaceEdit(s)}><Pencil className="mr-1 size-3"/>Editar</Button><Button size="sm" variant="outline" onClick={()=>setSpaceEdit({...s,id:undefined,name:`${s.name} (cópia)`})}><Copy className="mr-1 size-3"/>Duplicar</Button><Button size="sm" variant="ghost" onClick={()=>void removeSpace(s)}><Trash2 className="size-4 text-destructive"/></Button></div></div></article>)}{spaces.data?.length===0&&<p className="rounded-lg border border-dashed p-5 text-sm text-muted-foreground sm:col-span-2">Cadastre os ambientes para que apareçam na página pública.</p>}</div>
   </section>
   <section><div className="flex items-center justify-between gap-3"><div><h2 className="font-bold text-[#1D2643]">Horários</h2><p className="text-xs text-muted-foreground">Você pode criar um horário ou repetir semanalmente.</p></div><Button size="sm" variant="outline" disabled={!spaces.data?.some(s=>s.active)} onClick={()=>setSlotEdit({capacity:1,blocked:false,repeatWeekly:false})}><Plus className="mr-1 size-4"/>Novo horário</Button></div>
