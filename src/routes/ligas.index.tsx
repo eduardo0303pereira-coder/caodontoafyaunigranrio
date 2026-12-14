@@ -62,7 +62,7 @@ function Page() {
               const instagram = item.instagram;
               return (
                 <article key={item.id ?? acronym} className="flex min-h-[112px] items-center gap-3 rounded-md border border-[#1D2643]/10 bg-white p-3.5 transition-colors hover:border-[#43557E]/40">
-                  {item.logo_url ? <img src={item.logo_url} alt={`Logotipo ${item.name}`} loading="lazy" className="size-[62px] shrink-0 rounded-full object-contain" style={{objectPosition:`${item.logo_position_x??50}% ${item.logo_position_y??50}%`,transform:`scale(${(item.logo_zoom??100)/100})`}} /> : <div className="grid size-[62px] shrink-0 place-items-center rounded-full border border-[#1D2643]/15 bg-[#F7F5F0] text-center text-[11px] font-bold tracking-wide text-[#31487A]">{acronym}</div>}
+                  {item.logo_url ? <img src={item.logo_url} alt={`Logotipo ${item.name}`} loading="lazy" className="size-[62px] shrink-0 rounded-full object-cover" style={{objectPosition:`${item.logo_position_x??50}% ${item.logo_position_y??50}%`,transform:`scale(${(item.logo_zoom??100)/100})`}} /> : <div className="grid size-[62px] shrink-0 place-items-center rounded-full border border-[#1D2643]/15 bg-[#F7F5F0] text-center text-[11px] font-bold tracking-wide text-[#31487A]">{acronym}</div>}
                   <div className="min-w-0 flex-1">
                     <p className="text-[9px] font-bold uppercase tracking-[.14em] text-[#667085]">{item.area ?? acronym}</p>
                     <h3 className="mt-1 text-sm font-semibold leading-snug text-[#1D2643]">{item.name}</h3>
