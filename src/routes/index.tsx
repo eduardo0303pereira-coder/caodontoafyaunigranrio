@@ -157,17 +157,35 @@ function Index() {
         </Container>
       </section>
 
-      <section className="bg-[#F2F1EC] py-6 sm:py-9">
+      <section className="bg-[#F7F5F0] py-10 sm:py-14">
         <Container>
-          <div className="mb-3 flex items-center justify-between border-b border-[#1D2643]/10 pb-3">
-            <span className="text-[11px] font-semibold tracking-[.04em] text-[#43557E]">Comunicados e editais</span>
-            <Link to="/editais" className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[.1em] text-[#43557E] transition-colors hover:text-[#1D2643]">Ver todos <ArrowRight className="size-3.5" /></Link>
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#43557E]">Fique por dentro</p>
+              <h2 className="mt-2 text-2xl font-bold tracking-[-.04em] text-[#1D2643] sm:text-3xl">Comunicados e editais</h2>
+              <p className="mt-2 max-w-md text-sm leading-6 text-[#737D90]">Informações, avisos e oportunidades importantes para a comunidade acadêmica.</p>
+            </div>
+            <Link to="/editais" className="inline-flex w-fit items-center gap-2 border-b border-[#31487A]/35 pb-1.5 text-[10px] font-extrabold uppercase tracking-[.14em] text-[#31487A] transition-colors hover:border-[#1D2643] hover:text-[#1D2643]">Acessar todas as publicações <ArrowUpRight className="size-4" /></Link>
           </div>
           {(posts.data ?? []).length === 0 ? (
-            <div className="py-5 text-sm text-[#70798A]">As informações oficiais da diretoria serão publicadas aqui.</div>
+            <div className="mt-7 border-y border-[#D9DDE5] py-6 text-sm text-[#70798A]">As informações oficiais da diretoria serão publicadas aqui.</div>
           ) : (
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {(posts.data ?? []).map((p) => <PostItem key={p.id} p={p} />)}
+            <div className="mt-7 border-y border-[#D9DDE5]">
+              {(posts.data ?? []).map((p, index) => (
+                <Link key={p.id} to="/editais/$id" params={{ id: p.id }} className="group grid grid-cols-[42px_minmax(0,1fr)_auto] items-center gap-3 border-b border-[#D9DDE5] py-5 last:border-b-0 sm:grid-cols-[54px_minmax(0,1fr)_auto] sm:gap-5 sm:py-6">
+                  <span className="flex size-10 items-center justify-center rounded-full bg-[#E9EAF0] text-[#43557E] sm:size-12"><FileText className="size-4 sm:size-[18px]" /></span>
+                  <span className="min-w-0">
+                    <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[9px] font-bold uppercase tracking-[.14em] text-[#66738D]">
+                      <span>{p.category}</span>
+                      <span className="text-[#A0A7B4]">·</span>
+                      <span className="font-medium normal-case tracking-normal">{p.published_at ? new Date(p.published_at).toLocaleDateString("pt-BR") : ""}</span>
+                    </span>
+                    <span className="mt-1.5 block truncate text-[15px] font-semibold leading-snug text-[#1D2643] transition-colors group-hover:text-[#43557E] sm:text-lg">{p.title}</span>
+                    {p.body && <span className="mt-1 block line-clamp-1 text-xs leading-5 text-[#737D90] sm:text-sm">{p.body}</span>}
+                  </span>
+                  <ArrowUpRight className="size-4 shrink-0 text-[#7B8494] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#31487A] sm:size-5" />
+                </Link>
+              ))}
             </div>
           )}
         </Container>
