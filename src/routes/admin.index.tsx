@@ -6,15 +6,15 @@ import { supabase, fmtDateTime } from "@/lib/portal";
 export const Route = createFileRoute("/admin/")({ component: Page });
 
 const STATS = [
-  { key: "bookings_total", label: "Reservas", icon: CalendarClock, color: "blue" },
-  { key: "bookings_pending", label: "Reservas pendentes", icon: ClipboardList, color: "amber" },
-  { key: "loans_pending", label: "Empréstimos solicitados", icon: Repeat, color: "violet" },
-  { key: "loans_active", label: "Empréstimos ativos", icon: Package, color: "green" },
-  { key: "loans_late", label: "Em atraso", icon: Activity, color: "rose" },
-  { key: "materials_available", label: "Materiais disponíveis", icon: Package, color: "blue" },
-  { key: "event_regs", label: "Inscrições em eventos", icon: Users, color: "violet" },
-  { key: "events_published", label: "Eventos publicados", icon: Mic, color: "green" },
-  { key: "league_apps", label: "Inscrições em ligas", icon: Sparkles, color: "amber" },
+  { key: "bookings_total", label: "Reservas", to: "/admin/agendamentos", icon: CalendarClock, color: "blue" },
+  { key: "bookings_pending", label: "Reservas pendentes", to: "/admin/agendamentos", icon: ClipboardList, color: "amber" },
+  { key: "loans_pending", label: "Empréstimos solicitados", to: "/admin/emprestimos", icon: Repeat, color: "violet" },
+  { key: "loans_active", label: "Empréstimos ativos", to: "/admin/emprestimos", icon: Package, color: "green" },
+  { key: "loans_late", label: "Em atraso", to: "/admin/emprestimos", icon: Activity, color: "rose" },
+  { key: "materials_available", label: "Materiais disponíveis", to: "/admin/materiais", icon: Package, color: "blue" },
+  { key: "event_regs", label: "Inscrições em eventos", to: "/admin/inscricoes", icon: Users, color: "violet" },
+  { key: "events_published", label: "Eventos publicados", to: "/admin/eventos", icon: Mic, color: "green" },
+  { key: "league_apps", label: "Inscrições em ligas", to: "/admin/ligas", icon: Sparkles, color: "amber" },
 ] as const;
 const COLORS: Record<string, string> = {
   blue: "bg-[#EEF1F7] text-[#43557E]", amber: "bg-[#F8F2E5] text-[#92743C]",
@@ -36,11 +36,11 @@ function Page() {
       <section>
         <div className="mb-3 flex items-center justify-between"><h2 className="text-[13px] font-semibold text-[#34415D]">Indicadores</h2><span className="text-[11px] text-[#929BAD]">Resumo do portal</span></div>
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-5">
-          {STATS.map(item => <article key={item.key} className="rounded-xl border border-[#E8E8E3] bg-white p-3.5 shadow-[0_2px_8px_rgba(24,33,59,0.025)] transition-all hover:-translate-y-0.5 hover:shadow-sm sm:p-4">
-            <div className="flex items-center justify-between gap-2"><div className={`grid size-8 place-items-center rounded-lg ${COLORS[item.color]}`}><item.icon className="size-4" /></div></div>
+          {STATS.map(item => <Link key={item.key} to={item.to} className="group block rounded-xl border border-[#E8E8E3] bg-white p-3.5 shadow-[0_2px_8px_rgba(24,33,59,0.025)] transition-all hover:-translate-y-0.5 hover:border-[#C9CFDA] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#43557E] sm:p-4">
+            <div className="flex items-center justify-between gap-2"><div className={`grid size-8 place-items-center rounded-lg ${COLORS[item.color]}`}><item.icon className="size-4" /></div><span className="text-xs text-[#A5ACB8] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span></div>
             <p className="mt-3 text-[11px] leading-snug text-[#7A8498]">{item.label}</p>
             <p className="mt-0.5 text-[26px] font-semibold tracking-tight text-[#1D2643] tabular-nums">{stats.isLoading ? <span className="inline-block h-7 w-10 animate-pulse rounded bg-[#EEF0F4]" /> : stats.data?.[item.key] ?? "—"}</p>
-          </article>)}
+          </Link>)}
         </div>
       </section>
       <section className="overflow-hidden rounded-xl border border-[#E8E8E3] bg-white">
