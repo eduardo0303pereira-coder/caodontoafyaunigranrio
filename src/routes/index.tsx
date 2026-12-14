@@ -157,34 +157,33 @@ function Index() {
         </Container>
       </section>
 
-      <section className="bg-[#F7F5F0] pt-3 pb-5 sm:pt-4 sm:pb-6">
+      <section className="bg-[#F7F5F0] pt-3 pb-6 sm:pt-4 sm:pb-8">
         <Container>
-          <div className="mb-2 flex items-center justify-between gap-3 border-b border-[#D9DDE5] pb-2">
-            <div>
-              <p className="text-[9px] font-bold uppercase tracking-[.18em] text-[#66738D]">Informação acadêmica</p>
-              <h2 className="mt-0.5 text-lg font-bold tracking-[-.035em] text-[#1D2643] sm:text-xl">Comunicados e editais</h2>
+          <div className="overflow-hidden rounded-xl border border-[#DDE2EA] bg-white">
+            <div className="flex items-center justify-between gap-3 border-b border-[#E5E8EE] bg-[#F9FAFC] px-4 py-3.5 sm:px-5">
+              <h2 className="text-base font-bold tracking-[-.025em] text-[#1D2643] sm:text-lg">Comunicados e editais</h2>
+              <Link to="/editais" className="inline-flex shrink-0 items-center gap-1.5 text-[9px] font-bold uppercase tracking-[.1em] text-[#43557E] hover:text-[#1D2643]">Ver todos <ArrowRight className="size-3.5" /></Link>
             </div>
-            <Link to="/editais" className="inline-flex shrink-0 items-center gap-1.5 text-[9px] font-bold uppercase tracking-[.1em] text-[#43557E] hover:text-[#1D2643]">Ver todos <ArrowRight className="size-3.5" /></Link>
-          </div>
-          {(posts.data ?? []).length === 0 ? (
-            <p className="py-3 text-sm text-[#70798A]">As informações oficiais da diretoria serão publicadas aqui.</p>
-          ) : (
-            <div className="divide-y divide-[#E3E5E9] rounded-lg border border-[#E1E4E9] bg-white px-4 sm:px-5">
-              {(posts.data ?? []).map((p) => (
-                <Link key={p.id} to="/editais/$id" params={{ id: p.id }} className="group flex items-center justify-between gap-3 py-2.5">
-                  <span className="min-w-0">
-                    <span className="flex flex-wrap items-center gap-x-2 text-[9px] font-bold uppercase tracking-[.12em] text-[#66738D]">
-                      <span>{p.category}</span><span className="text-[#B0B6C1]">·</span>
-                      <span className="font-medium normal-case tracking-normal">{p.published_at ? new Date(p.published_at).toLocaleDateString("pt-BR") : ""}</span>
+            {(posts.data ?? []).length === 0 ? (
+              <p className="px-4 py-4 text-sm text-[#70798A]">As informações oficiais da diretoria serão publicadas aqui.</p>
+            ) : (
+              <div className="divide-y divide-[#E8EBF0] px-4 sm:px-5">
+                {(posts.data ?? []).map((p) => (
+                  <Link key={p.id} to="/editais/$id" params={{ id: p.id }} className="group flex items-center justify-between gap-3 py-3.5">
+                    <span className="min-w-0">
+                      <span className="flex flex-wrap items-center gap-x-2 text-[9px] font-bold uppercase tracking-[.12em] text-[#66738D]">
+                        <span>{p.category}</span><span className="text-[#B0B6C1]">·</span>
+                        <span className="font-medium normal-case tracking-normal">{p.published_at ? new Date(p.published_at).toLocaleDateString("pt-BR") : ""}</span>
+                      </span>
+                      <span className="mt-1 block truncate text-sm font-semibold leading-snug text-[#1D2643] group-hover:text-[#43557E] sm:text-base">{p.title}</span>
+                      {p.body && <span className="mt-1 block truncate text-xs text-[#7A8393]">{p.body}</span>}
                     </span>
-                    <span className="mt-1 block truncate text-sm font-semibold leading-snug text-[#1D2643] group-hover:text-[#43557E] sm:text-base">{p.title}</span>
-                    {p.body && <span className="mt-1 block truncate text-xs text-[#7A8393]">{p.body}</span>}
-                  </span>
-                  <ArrowUpRight className="size-4 shrink-0 text-[#7B8494] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#31487A]" />
-                </Link>
-              ))}
-            </div>
-          )}
+                    <ArrowUpRight className="size-4 shrink-0 text-[#7B8494] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#31487A]" />
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
         </Container>
       </section>
     </PublicPage>
