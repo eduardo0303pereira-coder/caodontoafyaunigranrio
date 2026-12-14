@@ -31,7 +31,7 @@ revoke execute on function public.submit_space_request(text,text,text,text,text,
 grant execute on function public.submit_space_request(text,text,text,text,text,text,text,integer,text,text,text,date,text) to anon,authenticated;
 
 drop function if exists public.my_space_bookings(text,text);
-create function public.my_space_bookings(_email text,_registration text)
+create function public.my_space_bookings(_email text,_code text)
 returns table(code text,space_name text,starts_at timestamptz,ends_at timestamptz,status text,created_at timestamptz,organization text,activity text,review_note text,preferred_date date,preferred_time text,space_kind text)
 language sql stable security definer set search_path=public as $$
  select b.code,coalesce(sp.name,'Ambiente a definir'),
@@ -40,7 +40,7 @@ language sql stable security definer set search_path=public as $$
  from public.bookings b
  left join public.availability_slots s on s.id=b.slot_id
  left join public.reservation_spaces sp on sp.id=s.space_id
- where b.email=lower(trim(_email)) and b.registration=trim(_registration)
+ where b.email=lower(trim(_email)) and b.code=upper(trim(_code))
  order by b.created_at desc
 $$;
 revoke execute on function public.my_space_bookings(text,text) from public;
