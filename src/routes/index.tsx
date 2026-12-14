@@ -59,9 +59,9 @@ function Index() {
         </div>
       </section>
 
-      <section id="servicos" className="scroll-mt-20 bg-[#F7F5F0] py-9 sm:py-12">
+      <section id="servicos" className="scroll-mt-20 bg-[#F7F5F0] py-5 sm:py-7">
         <Container>
-          <div className="mb-5 flex items-end justify-between gap-4">
+          <div className="mb-3 flex items-end justify-between gap-3">
             <div>
               <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#43557E]">Acesso rápido</p>
               <h2 className="mt-1 text-2xl font-bold tracking-[-.04em] text-[#1D2643] sm:text-3xl">Explore o portal</h2>
@@ -69,7 +69,7 @@ function Index() {
             <span className="hidden text-[10px] font-semibold uppercase tracking-wider text-[#667085] sm:block">Serviços · Comunidade · Informação</span>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
             <Link to="/agendamentos" className="group flex min-h-[112px] flex-col items-start justify-between gap-3 rounded-md border border-[#1D2643]/10 bg-white p-3.5 text-[#1D2643] transition-all hover:-translate-y-0.5 hover:border-[#43557E]/40 hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#31487A]">
               <CalendarClock className="size-5 shrink-0 text-[#43557E]" />
               <div className="min-w-0 flex-1"><span className="block text-[8px] font-semibold uppercase tracking-[.15em] text-[#667085]">01 / Atendimento</span><h3 className="mt-1 text-[13px] font-semibold leading-tight text-[#1D2643]">Agendamentos</h3><p className="hidden">Reserve um horário com o Centro Acadêmico.</p></div>
@@ -105,9 +105,9 @@ function Index() {
       </section>
 
       {(openEvents.length > 0 || (leagues.data ?? []).length > 0) && (
-        <section className="bg-[#F7F5F0] py-8 text-[#1D2643] md:py-10">
+        <section className="bg-[#F7F5F0] py-4 text-[#1D2643] md:py-5">
           <Container>
-            <div className="grid gap-6 md:grid-cols-[.7fr_1.3fr] md:items-center">
+            <div className="grid gap-3 md:grid-cols-[.7fr_1.3fr] md:items-center">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#43557E]">Participe</p>
                 <h2 className="mt-2 text-2xl font-semibold leading-tight tracking-[-.04em] sm:text-3xl">O próximo passo começa aqui.</h2>
@@ -134,18 +134,18 @@ function Index() {
         </section>
       )}
 
-      <section className="bg-[#F7F5F0] pt-8 pb-3 sm:pt-10 sm:pb-4">
+      <section className="bg-[#F7F5F0] pt-3 pb-2 sm:pt-4 sm:pb-3">
         <Container>
           {(events.data ?? []).length === 0 ? (
-            <div className="relative isolate overflow-hidden rounded-[24px] bg-[#1D2643] px-6 py-8 text-white shadow-[0_16px_38px_rgba(29,38,67,.12)] sm:px-10 sm:py-10">
+            <div className="relative isolate overflow-hidden rounded-[20px] bg-[#1D2643] px-5 py-5 text-white shadow-[0_10px_24px_rgba(29,38,67,.10)] sm:px-7 sm:py-6">
               <div className="pointer-events-none absolute -right-14 -top-24 -z-10 size-72 rounded-full border border-white/10 sm:size-96" />
               <div className="pointer-events-none absolute -right-2 -top-12 -z-10 size-52 rounded-full border border-white/10 sm:size-72" />
-              <div className="flex max-w-2xl flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
-                <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-[#D9E2F4]"><CalendarDays className="size-7" /></div>
+              <div className="flex max-w-2xl flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#D9E2F4]"><CalendarDays className="size-5" /></div>
                 <div>
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-1 text-[9px] font-bold uppercase tracking-[.16em] text-[#D9E2F4]"><Clock3 className="size-3" /> Programação em atualização</span>
-                  <h3 className="mt-3 text-2xl font-semibold tracking-[-.035em] sm:text-3xl">Novos encontros em breve.</h3>
-                  <p className="mt-2 max-w-lg text-sm leading-6 text-white/65">Assim que a diretoria divulgar as próximas atividades, elas estarão disponíveis nesta agenda.</p>
+                  <h3 className="mt-2 text-xl font-semibold tracking-[-.035em] sm:text-2xl">Novos encontros em breve.</h3>
+                  <p className="mt-1.5 max-w-lg text-xs leading-5 text-white/65">Assim que a diretoria divulgar as próximas atividades, elas estarão disponíveis nesta agenda.</p>
                 </div>
               </div>
             </div>
@@ -157,12 +157,12 @@ function Index() {
         </Container>
       </section>
 
-      <section className="bg-[#F7F5F0] pt-5 pb-8 sm:pt-6 sm:pb-10">
+      <section className="bg-[#F7F5F0] pt-3 pb-5 sm:pt-4 sm:pb-6">
         <Container>
-          <div className="mb-4 flex items-center justify-between gap-3 border-b border-[#D9DDE5] pb-3">
+          <div className="mb-2 flex items-center justify-between gap-3 border-b border-[#D9DDE5] pb-2">
             <div>
               <p className="text-[9px] font-bold uppercase tracking-[.18em] text-[#66738D]">Informação acadêmica</p>
-              <h2 className="mt-1 text-xl font-bold tracking-[-.035em] text-[#1D2643] sm:text-2xl">Comunicados e editais</h2>
+              <h2 className="mt-0.5 text-lg font-bold tracking-[-.035em] text-[#1D2643] sm:text-xl">Comunicados e editais</h2>
             </div>
             <Link to="/editais" className="inline-flex shrink-0 items-center gap-1.5 text-[9px] font-bold uppercase tracking-[.1em] text-[#43557E] hover:text-[#1D2643]">Ver todos <ArrowRight className="size-3.5" /></Link>
           </div>
@@ -171,7 +171,7 @@ function Index() {
           ) : (
             <div className="divide-y divide-[#E3E5E9] rounded-lg border border-[#E1E4E9] bg-white px-4 sm:px-5">
               {(posts.data ?? []).map((p) => (
-                <Link key={p.id} to="/editais/$id" params={{ id: p.id }} className="group flex items-center justify-between gap-3 py-4">
+                <Link key={p.id} to="/editais/$id" params={{ id: p.id }} className="group flex items-center justify-between gap-3 py-2.5">
                   <span className="min-w-0">
                     <span className="flex flex-wrap items-center gap-x-2 text-[9px] font-bold uppercase tracking-[.12em] text-[#66738D]">
                       <span>{p.category}</span><span className="text-[#B0B6C1]">·</span>
