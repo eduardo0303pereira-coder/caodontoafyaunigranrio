@@ -31,16 +31,17 @@ DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
->(({ className, children, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & { page?: boolean }
+>(({ className, children, page = false, ...props }, ref) => (
   <DialogPortal>
     <DialogOverlay />
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed left-[50%] top-[50%] z-50 grid w-[calc(100%-1rem)] max-w-lg translate-x-[-50%] translate-y-[-50%] gap-0 overflow-y-auto rounded-[24px] border border-[#E4DACC] bg-[#FAF2E8] p-0 shadow-[0_24px_80px_rgba(29,38,67,.24)] duration-200 max-h-[min(92dvh,900px)] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 sm:w-full sm:rounded-[24px] [&>div:nth-child(2)]:px-5 [&>div:nth-child(2)]:pb-6 [&>div:nth-child(2)]:pt-5 sm:[&>div:nth-child(2)]:px-7",
+        page ? "fixed inset-0 z-50 flex h-[100dvh] w-screen max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-y-auto rounded-none border-0 bg-[#FAF2E8] p-0 shadow-none duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 [&>div:nth-child(2)]:mx-auto [&>div:nth-child(2)]:w-full [&>div:nth-child(2)]:max-w-4xl [&>div:nth-child(2)]:px-5 [&>div:nth-child(2)]:pb-10 [&>div:nth-child(2)]:pt-6 sm:[&>div:nth-child(2)]:px-8" : "fixed left-[50%] top-[50%] z-50 grid w-[calc(100%-1rem)] max-w-lg translate-x-[-50%] translate-y-[-50%] gap-0 overflow-y-auto rounded-[24px] border border-[#E4DACC] bg-[#FAF2E8] p-0 shadow-[0_24px_80px_rgba(29,38,67,.24)] duration-200 max-h-[min(92dvh,900px)] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 sm:w-full sm:rounded-[24px] [&>div:nth-child(2)]:px-5 [&>div:nth-child(2)]:pb-6 [&>div:nth-child(2)]:pt-5 sm:[&>div:nth-child(2)]:px-7",
         className,
       )}
+      onOpenAutoFocus={(event) => { if (page) event.preventDefault(); }}
       {...props}
     >
       {children}
