@@ -161,10 +161,10 @@ function Index() {
 
       <section className="relative overflow-hidden bg-[#F2F1EC] py-10 sm:py-14">
         <Container>
-          <div className="flex flex-col gap-4 border-b border-[#1D2643]/15 pb-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-3 border-b border-[#1D2643]/15 pb-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#43557E]">Informação oficial</p>
-              <h2 className="mt-2 text-[28px] font-semibold leading-[1.08] tracking-[-.045em] text-[#1D2643] sm:text-3xl">Da diretoria para você.</h2>
+              <h2 className="mt-2 text-[26px] font-semibold leading-[1.08] tracking-[-.045em] text-[#1D2643] sm:text-3xl">Da diretoria para você.</h2>
               <p className="mt-2 max-w-md text-xs leading-5 text-[#70798A]">Avisos, editais e informações importantes para a comunidade acadêmica.</p>
             </div>
             <Link to="/editais" className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-[#D5D9E1] bg-white/70 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[.12em] text-[#31487A] transition-colors hover:bg-white">Todos os comunicados <ArrowRight className="size-3.5" /></Link>
