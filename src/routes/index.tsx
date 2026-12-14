@@ -157,33 +157,34 @@ function Index() {
         </Container>
       </section>
 
-      <section className="bg-[#F7F5F0] pt-3 pb-6 sm:pt-4 sm:pb-8">
+      <section className="bg-[#F7F5F0] py-4 sm:py-5">
         <Container>
-          <div className="overflow-hidden rounded-xl border border-[#DDE2EA] bg-white">
-            <div className="flex items-center justify-between gap-3 border-b border-[#E5E8EE] bg-[#F9FAFC] px-4 py-3.5 sm:px-5">
-              <h2 className="text-base font-bold tracking-[-.025em] text-[#1D2643] sm:text-lg">Comunicados e editais</h2>
-              <Link to="/editais" className="inline-flex shrink-0 items-center gap-1.5 text-[9px] font-bold uppercase tracking-[.1em] text-[#43557E] hover:text-[#1D2643]">Ver todos <ArrowRight className="size-3.5" /></Link>
+          <div className="mb-3 flex items-end justify-between gap-3">
+            <div>
+              <p className="text-[9px] font-bold uppercase tracking-[.16em] text-[#66738D]">Fique por dentro</p>
+              <h2 className="mt-0.5 text-lg font-bold tracking-[-.035em] text-[#1D2643] sm:text-xl">Comunicados e editais</h2>
             </div>
-            {(posts.data ?? []).length === 0 ? (
-              <p className="px-4 py-4 text-sm text-[#70798A]">As informações oficiais da diretoria serão publicadas aqui.</p>
-            ) : (
-              <div className="divide-y divide-[#E8EBF0] px-4 sm:px-5">
-                {(posts.data ?? []).map((p) => (
-                  <Link key={p.id} to="/editais/$id" params={{ id: p.id }} className="group flex items-center justify-between gap-3 py-3.5">
-                    <span className="min-w-0">
-                      <span className="flex flex-wrap items-center gap-x-2 text-[9px] font-bold uppercase tracking-[.12em] text-[#66738D]">
-                        <span>{p.category}</span><span className="text-[#B0B6C1]">·</span>
-                        <span className="font-medium normal-case tracking-normal">{p.published_at ? new Date(p.published_at).toLocaleDateString("pt-BR") : ""}</span>
-                      </span>
-                      <span className="mt-1 block truncate text-sm font-semibold leading-snug text-[#1D2643] group-hover:text-[#43557E] sm:text-base">{p.title}</span>
-                      {p.body && <span className="mt-1 block truncate text-xs text-[#7A8393]">{p.body}</span>}
-                    </span>
-                    <ArrowUpRight className="size-4 shrink-0 text-[#7B8494] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#31487A]" />
-                  </Link>
-                ))}
-              </div>
-            )}
+            <Link to="/editais" className="inline-flex shrink-0 items-center gap-1 text-[9px] font-bold uppercase tracking-[.1em] text-[#43557E] hover:text-[#1D2643]">Ver todos <ArrowRight className="size-3.5" /></Link>
           </div>
+          {(posts.data ?? []).length === 0 ? (
+            <p className="rounded-lg border border-[#DDE2EA] bg-white px-4 py-4 text-sm text-[#70798A]">As informações oficiais da diretoria serão publicadas aqui.</p>
+          ) : (
+            <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {(posts.data ?? []).map((p) => (
+                <Link key={p.id} to="/editais/$id" params={{ id: p.id }} className="group w-[190px] shrink-0 snap-start overflow-hidden rounded-lg border border-[#DDE2EA] bg-white transition-shadow hover:shadow-md sm:w-[220px]">
+                  <div className="relative aspect-[16/9] overflow-hidden bg-[#E9EDF4]">
+                    {p.image_url ? <img src={p.image_url} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]" /> : <div className="flex h-full items-center justify-center text-[#43557E]"><FileText className="size-7" /></div>}
+                    <span className="absolute left-2 top-2 rounded bg-white/95 px-2 py-1 text-[8px] font-bold uppercase tracking-[.1em] text-[#43557E]">{p.category}</span>
+                  </div>
+                  <div className="p-3">
+                    <p className="text-[9px] text-[#7B8494]">{p.published_at ? new Date(p.published_at).toLocaleDateString("pt-BR") : ""}</p>
+                    <h3 className="mt-1 line-clamp-2 text-[13px] font-semibold leading-snug text-[#1D2643] group-hover:text-[#43557E]">{p.title}</h3>
+                    <span className="mt-2 inline-flex items-center gap-1 text-[8px] font-bold uppercase tracking-[.1em] text-[#43557E]">Abrir <ArrowUpRight className="size-3" /></span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
         </Container>
       </section>
     </PublicPage>
